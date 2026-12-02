@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { Dpad } from "./Dpad";
+import { ScreenRouter } from "./ScreenRouter";
 import { FaceButtons } from "./FaceButtons";
 import { Stick } from "./Stick";
 import { SystemButtons } from "./SystemButtons";
@@ -40,7 +41,9 @@ export function GamePad({ children }: { children: ReactNode }) {
                 className="vignette glass absolute inset-0 @container overflow-hidden bg-screen md:inset-[7px] md:rounded-[9px]"
               >
                 <Wallpaper />
-                <div className="relative z-[1] h-full">{children}</div>
+                <div className="relative z-[1] h-full">
+                  <ScreenRouter>{children}</ScreenRouter>
+                </div>
               </div>
             </div>
 

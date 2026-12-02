@@ -24,7 +24,13 @@ export type Curseur = { zone: Zone; index: number };
 export type Direction = "haut" | "bas" | "gauche" | "droite";
 
 /** Position d'une icône au moment de l'ouverture, pour le zoom. */
-export type Origine = { x: number; y: number; width: number; height: number } | null;
+export type Origine = {
+  x: number;
+  y: number;
+  width: number;
+  /** Largeur de la dalle au moment de la mesure, pour en déduire l'échelle. */
+  dalleW: number;
+} | null;
 
 type Navigation = {
   page: number;
@@ -67,7 +73,7 @@ function mesurerIcone(slug: string): Origine {
   if (!tuile || !dalle) return null;
   const t = tuile.getBoundingClientRect();
   const d = dalle.getBoundingClientRect();
-  return { x: t.left - d.left, y: t.top - d.top, width: t.width, height: t.height };
+  return { x: t.left - d.left, y: t.top - d.top, width: t.width, dalleW: d.width };
 }
 
 export function NavigationProvider({ children }: { children: ReactNode }) {
