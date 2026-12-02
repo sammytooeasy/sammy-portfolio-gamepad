@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { DeviceShell } from "@/components/device/DeviceShell";
@@ -12,7 +12,27 @@ const description =
   profile.firstName +
   ", présenté comme une console à deux écrans : chaque section est une app de l'écran d'accueil.";
 
+/**
+ * L'adresse publique du site, pour que l'image Open Graph porte une URL
+ * absolue. Sur Vercel elle est déduite du déploiement ; en local on retombe
+ * sur le serveur de développement.
+ */
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3210");
+
+export const viewport: Viewport = {
+  themeColor: "#0d1222",
+  colorScheme: "light",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: { default: profile.backdrop, template: `%s · ${profile.backdrop}` },
   description,
   applicationName: profile.backdrop,

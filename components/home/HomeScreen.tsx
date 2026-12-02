@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { doux } from "@/lib/motion";
 import { useNavigation } from "@/lib/navigation";
 import { AppIcon } from "./AppIcon";
@@ -11,15 +11,9 @@ import { WeatherWidget } from "./WeatherWidget";
 
 /** L'écran d'accueil, affiché sur la dalle tactile quand aucune app n'est ouverte. */
 export function HomeScreen() {
-  const { appsDeLaPage, page, nbPages, allerPage, curseur, gesteManette } = useNavigation();
+  const { appsDeLaPage, page, nbPages, allerPage, curseur, gesteManette, sensPage } =
+    useNavigation();
   const reduit = useReducedMotion();
-  const sens = useRef(1);
-  const pagePrecedente = useRef(page);
-
-  if (page !== pagePrecedente.current) {
-    sens.current = page > pagePrecedente.current ? 1 : -1;
-    pagePrecedente.current = page;
-  }
 
   // Le focus suit la croix et le stick : l'anneau de focus montre toujours la
   // sélection. On ne touche pas au focus quand c'est la souris qui bouge.
@@ -47,9 +41,9 @@ export function HomeScreen() {
             <AnimatePresence initial={false} mode="popLayout">
               <motion.ul
                 key={page}
-                initial={{ opacity: 0, x: decalage * sens.current }}
+                initial={{ opacity: 0, x: decalage * sensPage }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -decalage * sens.current }}
+                exit={{ opacity: 0, x: -decalage * sensPage }}
                 transition={doux}
                 drag={nbPages > 1 ? "x" : false}
                 dragConstraints={{ left: 0, right: 0 }}

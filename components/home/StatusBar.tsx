@@ -1,31 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useHorloge } from "@/lib/useHorloge";
 
-/** Horloge en direct, à l'heure du visiteur. */
-function useHeure() {
-  const [heure, setHeure] = useState<string | null>(null);
-
-  useEffect(() => {
-    const format = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit" });
-    const tic = () => setHeure(format.format(new Date()));
-    tic();
-    const timer = window.setInterval(tic, 10_000);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  return heure;
-}
+const formatHeure = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit" });
 
 /** Barre haute de la dalle : heure à gauche, témoins à droite. */
 export function StatusBar({ titre }: { titre?: string }) {
-  const heure = useHeure();
+  const heure = useHorloge(formatHeure);
 
   return (
-    <div className="flex items-center justify-between px-1 text-white/85">
+    <div className="flex shrink-0 items-center justify-between px-1 text-white/85">
       <span className="min-w-14 text-xs font-semibold tabular-nums" aria-label="Heure">
-        {/* Rien au premier rendu : l'heure du serveur n'est pas celle du visiteur. */}
-        {heure ?? " "}
+        {/* Vide au premier rendu : l'heure du serveur n'est pas celle du visiteur. */}
+        {heure || " "}
       </span>
 
       {titre ? (

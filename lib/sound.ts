@@ -1,29 +1,72 @@
 /**
  * Sons de l'appareil. Tout est synthétisé à la volée par WebAudio : aucun
  * fichier audio, donc rien d'emprunté à personne. Coupé par défaut.
+ *
+ * Ce module est aussi le dépôt de l'état « son actif » : il s'abonne comme un
+ * store externe, ce qui évite de recopier la valeur dans un état React et de
+ * désynchroniser le rendu serveur (toujours coupé) du rendu client.
  */
 
 export type Blip = "move" | "page" | "open" | "back" | "home" | "toggle" | "refus";
 
-let context: AudioContext | null = null;
-let enabled = false;
-
 export const STOCKAGE_SON = "gamepad:son";
 
-export function setSoundEnabled(value: boolean) {
-  enabled = value;
-  if (value) void resume();
+let context: AudioContext | null = null;
+let actif: boolean | null = null;
+const abonnes = new Set<() => void>();
+
+function lireStockage(): boolean {
+  try {
+    return window.localStorage.getItem(STOCKAGE_SON) === "1";
+  } catch {
+    // Navigation privée ou stockage bloqué : on reste sur « coupé ».
+    return false;
+  }
 }
 
-async function resume() {
-  const ctx = ensureContext();
+/** Lu à chaque rendu client : la valeur retenue, sinon « coupé ». */
+export function sonActif(): boolean {
+  if (typeof window === "undefined") return false;
+  if (actif === null) actif = lireStockage();
+  return actif;
+}
+
+/** Le serveur ne connaît pas le choix du visiteur : il rend toujours « coupé ». */
+export const sonActifServeur = (): boolean => false;
+
+export function abonnerSon(onChange: () => void): () => void {
+  abonnes.add(onChange);
+  return () => {
+    abonnes.delete(onChange);
+  };
+}
+
+export function basculerSon() {
+  const suivant = !sonActif();
+  actif = suivant;
+  try {
+    window.localStorage.setItem(STOCKAGE_SON, suivant ? "1" : "0");
+  } catch {
+    // Le son marche quand même pour la session en cours.
+  }
+  if (suivant) {
+    void reprendre();
+    play("toggle");
+  }
+  for (const onChange of abonnes) onChange();
+}
+
+async function reprendre() {
+  const ctx = ouvrirContexte();
   if (ctx && ctx.state === "suspended") await ctx.resume();
 }
 
-function ensureContext(): AudioContext | null {
+function ouvrirContexte(): AudioContext | null {
   if (typeof window === "undefined") return null;
   if (context) return context;
-  const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  const Ctor =
+    window.AudioContext ??
+    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!Ctor) return null;
   context = new Ctor();
   return context;
@@ -59,25 +102,25 @@ const partitions: Record<Blip, Note[]> = {
 };
 
 export function play(kind: Blip) {
-  if (!enabled) return;
-  const ctx = ensureContext();
+  if (!sonActif()) return;
+  const ctx = ouvrirContexte();
   if (!ctx) return;
   if (ctx.state === "suspended") void ctx.resume();
 
-  const start = ctx.currentTime;
+  const debut = ctx.currentTime;
   for (const note of partitions[kind]) {
     const osc = ctx.createOscillator();
     const amp = ctx.createGain();
     osc.type = note.type;
-    osc.frequency.setValueAtTime(note.freq, start + note.at);
+    osc.frequency.setValueAtTime(note.freq, debut + note.at);
 
     // Enveloppe courte : attaque immédiate, extinction douce, zéro clic.
-    amp.gain.setValueAtTime(0.0001, start + note.at);
-    amp.gain.exponentialRampToValueAtTime(note.gain, start + note.at + 0.008);
-    amp.gain.exponentialRampToValueAtTime(0.0001, start + note.at + note.duration);
+    amp.gain.setValueAtTime(0.0001, debut + note.at);
+    amp.gain.exponentialRampToValueAtTime(note.gain, debut + note.at + 0.008);
+    amp.gain.exponentialRampToValueAtTime(0.0001, debut + note.at + note.duration);
 
     osc.connect(amp).connect(ctx.destination);
-    osc.start(start + note.at);
-    osc.stop(start + note.at + note.duration + 0.02);
+    osc.start(debut + note.at);
+    osc.stop(debut + note.at + note.duration + 0.02);
   }
 }

@@ -9,12 +9,13 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import { APPS_PAR_PAGE, appBySlug, apps, pageCount } from "@/content/apps";
 import type { AppDef } from "@/content/types";
 import { resolveDock } from "./links";
-import { play, setSoundEnabled, STOCKAGE_SON } from "./sound";
+import { abonnerSon, basculerSon, play, sonActif, sonActifServeur } from "./sound";
 
 /** La grille d'accueil fait quatre colonnes ; les lignes en découlent. */
 export const COLONNES = 4;
@@ -44,6 +45,8 @@ type Navigation = {
   /** Compteur des déplacements à la croix, au stick ou au clavier. */
   gesteManette: number;
   origine: Origine;
+  /** Sens du dernier changement de page, pour l'animation de la grille. */
+  sensPage: 1 | -1;
   sonActif: boolean;
   basculerSon: () => void;
   allerPage: (page: number) => void;
@@ -95,25 +98,12 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     return { zone: "grille", index: Math.max(0, index) % APPS_PAR_PAGE };
   });
   const [origine, setOrigine] = useState<Origine>(null);
-  const [sonActif, setSonActif] = useState(false);
   const [gesteManette, setGesteManette] = useState(0);
+  const [sensPage, setSensPage] = useState<1 | -1>(1);
 
-  // Le son est coupé par défaut ; on ne restaure que si Sammy l'a déjà activé.
-  useEffect(() => {
-    const retenu = window.localStorage.getItem(STOCKAGE_SON) === "1";
-    setSonActif(retenu);
-    setSoundEnabled(retenu);
-  }, []);
-
-  const basculerSon = useCallback(() => {
-    setSonActif((actif) => {
-      const suivant = !actif;
-      setSoundEnabled(suivant);
-      window.localStorage.setItem(STOCKAGE_SON, suivant ? "1" : "0");
-      if (suivant) play("toggle");
-      return suivant;
-    });
-  }, []);
+  // Coupé par défaut : le serveur rend toujours « coupé », le client relit le
+  // choix retenu une fois monté.
+  const son = useSyncExternalStore(abonnerSon, sonActif, sonActifServeur);
 
   const appsDeLaPage = useMemo(
     () => apps.slice(page * APPS_PAR_PAGE, page * APPS_PAR_PAGE + APPS_PAR_PAGE),
@@ -122,13 +112,16 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
 
   const dock = useMemo(() => resolveDock(), []);
 
-  const allerPage = useCallback((cible: number) => {
-    const borne = Math.min(Math.max(cible, 0), pageCount - 1);
-    setPage((actuelle) => {
-      if (borne !== actuelle) play("page");
-      return borne;
-    });
-  }, []);
+  const allerPage = useCallback(
+    (cible: number) => {
+      const borne = Math.min(Math.max(cible, 0), pageCount - 1);
+      if (borne === page) return;
+      setSensPage(borne > page ? 1 : -1);
+      setPage(borne);
+      play("page");
+    },
+    [page],
+  );
 
   const pointer = useCallback((suivant: Curseur) => setCurseur(suivant), []);
 
@@ -250,9 +243,12 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     else window.location.href = cible.href;
   }, [appsDeLaPage, curseur, dock, ouvrir, slugOuvert]);
 
-  // Les mêmes actions au clavier qu'avec les boutons de la manette.
+  // Les mêmes actions au clavier qu'avec les boutons de la manette. Le ref
+  // garde la dernière version des actions sans réinstaller l'écouteur.
   const actions = useRef({ deplacer, valider, retour, accueil });
-  actions.current = { deplacer, valider, retour, accueil };
+  useEffect(() => {
+    actions.current = { deplacer, valider, retour, accueil };
+  });
 
   useEffect(() => {
     const touches: Record<string, () => void> = {
@@ -299,7 +295,8 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     nbPages: pageCount,
     gesteManette,
     origine,
-    sonActif,
+    sensPage,
+    sonActif: son,
     basculerSon,
     allerPage,
     pointer,

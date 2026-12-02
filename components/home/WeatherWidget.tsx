@@ -1,24 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { profile } from "@/content/profile";
+import { useHorloge } from "@/lib/useHorloge";
 import { useWeather } from "@/lib/useWeather";
 import { CielArt } from "./IconArt";
 
 const arrondi = (valeur: number) => `${Math.round(valeur)}°`;
 
-/** Date du jour en toutes lettres, côté client seulement. */
-function useJour() {
-  const [jour, setJour] = useState<string | null>(null);
-  useEffect(() => {
-    setJour(
-      new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long" }).format(
-        new Date(),
-      ),
-    );
-  }, []);
-  return jour;
-}
+const formatJour = new Intl.DateTimeFormat("fr-FR", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+});
 
 /**
  * Météo de Paris, widget à la mode des écrans d'accueil. Quand Open-Meteo ne
@@ -27,7 +20,7 @@ function useJour() {
 export function WeatherWidget({ className = "" }: { className?: string }) {
   const { name, latitude, longitude, timezone } = profile.city;
   const etat = useWeather(latitude, longitude, timezone);
-  const jour = useJour();
+  const jour = useHorloge(formatJour);
 
   return (
     <section
@@ -41,7 +34,7 @@ export function WeatherWidget({ className = "" }: { className?: string }) {
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="truncate text-[11px] font-semibold tracking-wide text-white/90">{name}</p>
-          <p className="truncate text-[10px] text-white/50 first-letter:uppercase">{jour ?? " "}</p>
+          <p className="truncate text-[10px] text-white/50 first-letter:uppercase">{jour || " "}</p>
         </div>
         {etat.statut === "ok" ? (
           <CielArt name={etat.meteo.ciel} className="h-8 w-8 shrink-0 text-white/85" />

@@ -31,7 +31,7 @@ export function ScreenRouter({ children }: { children: ReactNode }) {
     : { opacity: 0 };
 
   return (
-    <AnimatePresence mode="popLayout" initial={false}>
+    <AnimatePresence initial={false}>
       <motion.div
         key={pathname}
         className="absolute inset-0 overflow-hidden"

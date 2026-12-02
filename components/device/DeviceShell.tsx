@@ -18,7 +18,7 @@ export function DeviceShell({ children }: { children: ReactNode }) {
         href="#dalle-tactile"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:shadow-lg"
       >
-        Aller au contenu de l'écran
+        Aller au contenu de l&apos;écran
       </a>
 
       <main className="relative flex h-dvh w-full flex-col items-center justify-center gap-[2.2vh] overflow-hidden md:p-4">

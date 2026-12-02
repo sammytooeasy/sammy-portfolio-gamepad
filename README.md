@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sammy's GamePad
 
-## Getting Started
+Portfolio personnel présenté comme une console à deux écrans : une
+manette-tablette au centre, une « TV » au-dessus sur grand écran, et une app
+par section. Chaque app a son URL.
 
-First, run the development server:
+Tout est dessiné en CSS et en SVG. Aucun asset, logo, son ni nom de marque
+emprunté à qui que ce soit : les icônes, la coque, les pictogrammes météo et
+les quelques bips sont originaux, et les bips sont synthétisés à la volée par
+WebAudio.
+
+## Lancer
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3210
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Commande | Effet |
+|---|---|
+| `npm run dev` | serveur de développement sur le port 3210 |
+| `npm run build` | construction de production |
+| `npm start` | sert la construction |
+| `npm run lint` | ESLint |
+| `npx tsc --noEmit` | vérification des types |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Écrire le contenu
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Tout le contenu éditorial vit dans `/content`. Il n'y a aucun texte dans les
+composants.**
 
-## Learn More
+| Fichier | Ce qu'il contient |
+|---|---|
+| `content/profile.ts` | ton nom, le mot géant du fond, ton e-mail, les liens du dock |
+| `content/apps.ts` | l'ordre des icônes et le nombre d'icônes par page |
+| `content/tints.ts` | les couleurs des icônes et des aperçus TV |
+| `content/about.ts`, `projects.ts`, … | une app par fichier |
+| `content/types.ts` | les types, c'est-à-dire ce qui est permis |
 
-To learn more about Next.js, take a look at the following resources:
+Chaque app est une liste de **sections typées** : `intro`, `timeline`, `cards`,
+`gallery`, `figures`, `links`, `note`, `soon`. Ajouter une ligne d'expérience
+ou une fiche projet, c'est éditer un tableau. Ajouter une app, c'est créer un
+fichier et l'ajouter à la liste de `content/apps.ts` : la route, la page et
+l'icône suivent toutes seules.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Les « à compléter »
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Rien n'a été inventé sur toi. Partout où un texte manque, le contenu appelle
+`todo("ce qu'il faut mettre")`, et le site affiche un encadré ambre bien
+visible au lieu de meubler. Remplacer l'appel par une chaîne de caractères
+suffit :
 
-## Deploy on Vercel
+```ts
+// avant
+title: todo("intitulé du poste"),
+// après
+title: "Ingénieur recherche",
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Pour la galerie, dépose les images dans `/public/photos` puis renseigne `src`
+dans `content/photos.ts`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Trois choses t'attendent en particulier :
+
+1. `profile.email` est vide — tant qu'il l'est, la tuile e-mail du dock est
+   affichée mais désactivée, avec une pastille ambre.
+2. `profile.dock` n'a pas d'URL LinkedIn.
+3. Les dix apps sont pleines de `todo(...)`.
+
+## Commandes du site
+
+| Entrée | Effet |
+|---|---|
+| flèches, croix, stick | déplacent la sélection |
+| Entrée, bouton A | ouvre l'app sélectionnée |
+| Échap, bouton B | revient à l'accueil |
+| bouton Home | revient à l'accueil |
+| bouton X | coupe ou active les sons (coupés par défaut) |
+| bouton Y | page suivante de l'accueil |
+
+Le son n'est jamais joué sans une action explicite, et le choix est retenu
+dans le navigateur. `prefers-reduced-motion` est respecté : plus de zoom ni de
+glissement, seulement des fondus très courts.
+
+## Comment c'est bâti
+
+- **Next.js 16** en App Router, **TypeScript** strict, **Tailwind v4**,
+  **Framer Motion**.
+- La coquille (`components/device/DeviceShell.tsx`) ne se remonte jamais d'une
+  page à l'autre : la dalle garde son état et l'ouverture peut s'animer depuis
+  l'icône.
+- L'app ouverte se **déduit de l'URL**, jamais d'un état parallèle, donc le
+  bouton retour du navigateur fait ce qu'on attend et chaque page est
+  pré-rendue.
+- La géométrie est bornée par la hauteur disponible (coque au ratio 1,9, dalle
+  au ratio 16/9) pour que l'appareil tienne dans la fenêtre sans défilement.
+- En portrait, la dalle prend tout l'écran, la TV disparaît et les commandes
+  se rangent dans une barre discrète en bas. C'est la **même** dalle : rien
+  n'est dupliqué dans le DOM.
+- La météo vient d'**Open-Meteo**, sans clé ni compte.
+
+## Mettre en ligne
+
+Le projet se déploie sur Vercel sans configuration. Une seule variable est
+utile, pour que l'image Open Graph porte une URL absolue :
+
+```
+NEXT_PUBLIC_SITE_URL=https://ton-domaine.fr
+```
+
+Sans elle, l'URL est déduite du déploiement Vercel.
