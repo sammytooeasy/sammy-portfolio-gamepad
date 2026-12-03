@@ -1,8 +1,8 @@
 # Sammy's GamePad
 
-Portfolio personnel présenté comme une console à deux écrans : une
-manette-tablette au centre, une « TV » au-dessus sur grand écran, et une app
-par section. Chaque app a son URL.
+Portfolio personnel présenté comme une console portable : une manette-tablette
+blanche au centre de l'écran, son menu sur la dalle tactile, et une app par
+section. Chaque app a son URL.
 
 Tout est dessiné en CSS et en SVG. Aucun asset, logo, son ni nom de marque
 emprunté à qui que ce soit : les icônes, la coque, les pictogrammes météo et
@@ -33,7 +33,7 @@ composants.**
 |---|---|
 | `content/profile.ts` | ton nom, le mot géant du fond, ton e-mail, les liens du dock |
 | `content/apps.ts` | l'ordre des icônes et le nombre d'icônes par page |
-| `content/tints.ts` | les couleurs des icônes et des aperçus TV |
+| `content/tints.ts` | les couleurs des icônes et des bandeaux d'app |
 | `content/about.ts`, `projects.ts`, … | une app par fichier |
 | `content/types.ts` | les types, c'est-à-dire ce qui est permis |
 
@@ -71,12 +71,13 @@ Trois choses t'attendent en particulier :
 
 | Entrée | Effet |
 |---|---|
-| flèches, croix, stick | déplacent la sélection |
-| Entrée, bouton A | ouvre l'app sélectionnée |
-| Échap, bouton B | revient à l'accueil |
+| flèches, croix, sticks | déplacent la sélection |
+| Entrée, bouton A, bouton + | ouvre l'app sélectionnée |
+| Échap, bouton B, bouton − | revient à l'accueil |
 | bouton Home | revient à l'accueil |
-| bouton X | coupe ou active les sons (coupés par défaut) |
+| bouton X, bouton Son | coupe ou active les sons (coupés par défaut) |
 | bouton Y | page suivante de l'accueil |
+| bouton Veille | éteint la dalle ; un clic la rallume |
 
 Le son n'est jamais joué sans une action explicite, et le choix est retenu
 dans le navigateur. `prefers-reduced-motion` est respecté : plus de zoom ni de
@@ -89,14 +90,20 @@ glissement, seulement des fondus très courts.
 - La coquille (`components/device/DeviceShell.tsx`) ne se remonte jamais d'une
   page à l'autre : la dalle garde son état et l'ouverture peut s'animer depuis
   l'icône.
+- Sur grand écran, chaque pièce de la coque est posée en pourcentage dans une
+  boîte au ratio 1,9 : la manette garde exactement les mêmes proportions quelle
+  que soit la taille de la fenêtre.
 - L'app ouverte se **déduit de l'URL**, jamais d'un état parallèle, donc le
   bouton retour du navigateur fait ce qu'on attend et chaque page est
   pré-rendue.
 - La géométrie est bornée par la hauteur disponible (coque au ratio 1,9, dalle
   au ratio 16/9) pour que l'appareil tienne dans la fenêtre sans défilement.
-- En portrait, la dalle prend tout l'écran, la TV disparaît et les commandes
-  se rangent dans une barre discrète en bas. C'est la **même** dalle : rien
-  n'est dupliqué dans le DOM.
+- En portrait, la dalle prend tout l'écran et les commandes se rangent dans une
+  barre discrète en bas. C'est la **même** dalle : rien n'est dupliqué dans le
+  DOM.
+- Les animations du menu — cascade des tuiles, bulle du nom, glissement des
+  pages, ouverture en zoom depuis l'icône, dérive du fond — sont toutes
+  coupées par `prefers-reduced-motion`.
 - La météo vient d'**Open-Meteo**, sans clé ni compte.
 
 ## Mettre en ligne

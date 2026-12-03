@@ -4,12 +4,11 @@ import type { ReactNode } from "react";
 import { NavigationProvider } from "@/lib/navigation";
 import { BackdropTitle } from "./BackdropTitle";
 import { GamePad } from "./GamePad";
-import { Tv } from "./Tv";
 
 /**
- * La pièce : le mot géant en fond, la TV, la manette. Cette coquille ne se
- * remonte jamais d'une page à l'autre, ce qui permet au zoom d'ouverture et à
- * la TV de suivre la navigation sans à-coup.
+ * La pièce : le mot géant en fond et la manette, rien d'autre. Cette coquille
+ * ne se remonte jamais d'une page à l'autre, ce qui permet à l'ouverture
+ * d'une app de s'animer depuis son icône.
  */
 export function DeviceShell({ children }: { children: ReactNode }) {
   return (
@@ -23,7 +22,6 @@ export function DeviceShell({ children }: { children: ReactNode }) {
 
       <main className="relative flex h-dvh w-full flex-col items-center justify-center gap-[2.2vh] overflow-hidden md:p-4">
         <BackdropTitle />
-        <Tv />
         <GamePad>{children}</GamePad>
         <Legende />
       </main>

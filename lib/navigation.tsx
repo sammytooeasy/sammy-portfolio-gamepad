@@ -38,7 +38,7 @@ type Navigation = {
   curseur: Curseur;
   slugOuvert: string | null;
   appOuverte: AppDef | null;
-  /** Ce que la TV doit montrer : l'app ouverte, sinon celle sous le curseur. */
+  /** L'app ouverte, sinon celle sous le curseur : sert à l'infobulle. */
   appMiseEnAvant: AppDef | null;
   appsDeLaPage: AppDef[];
   nbPages: number;
@@ -49,6 +49,9 @@ type Navigation = {
   sensPage: 1 | -1;
   sonActif: boolean;
   basculerSon: () => void;
+  /** Dalle éteinte : le bouton d'alimentation de la coque. */
+  enVeille: boolean;
+  basculerVeille: () => void;
   allerPage: (page: number) => void;
   pointer: (curseur: Curseur) => void;
   deplacer: (direction: Direction) => void;
@@ -100,10 +103,18 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   const [origine, setOrigine] = useState<Origine>(null);
   const [gesteManette, setGesteManette] = useState(0);
   const [sensPage, setSensPage] = useState<1 | -1>(1);
+  const [enVeille, setEnVeille] = useState(false);
 
   // Coupé par défaut : le serveur rend toujours « coupé », le client relit le
   // choix retenu une fois monté.
   const son = useSyncExternalStore(abonnerSon, sonActif, sonActifServeur);
+
+  const basculerVeille = useCallback(() => {
+    setEnVeille((actuelle) => {
+      play(actuelle ? "home" : "back");
+      return !actuelle;
+    });
+  }, []);
 
   const appsDeLaPage = useMemo(
     () => apps.slice(page * APPS_PAR_PAGE, page * APPS_PAR_PAGE + APPS_PAR_PAGE),
@@ -298,6 +309,8 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     sensPage,
     sonActif: son,
     basculerSon,
+    enVeille,
+    basculerVeille,
     allerPage,
     pointer,
     deplacer,

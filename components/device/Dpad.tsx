@@ -2,27 +2,27 @@
 
 import { useNavigation, type Direction } from "@/lib/navigation";
 
-type Branche = {
-  direction: Direction;
-  aire: string;
-  libelle: string;
-  coins: string;
-  rotation: string;
-};
+type Branche = { direction: Direction; aire: string; libelle: string; coins: string };
 
 const branches: Branche[] = [
-  { direction: "haut", aire: "col-start-2 row-start-1", libelle: "Haut", coins: "rounded-t-[30%]", rotation: "rotate-0" },
-  { direction: "gauche", aire: "col-start-1 row-start-2", libelle: "Gauche", coins: "rounded-l-[30%]", rotation: "-rotate-90" },
-  { direction: "droite", aire: "col-start-3 row-start-2", libelle: "Droite", coins: "rounded-r-[30%]", rotation: "rotate-90" },
-  { direction: "bas", aire: "col-start-2 row-start-3", libelle: "Bas", coins: "rounded-b-[30%]", rotation: "rotate-180" },
+  { direction: "haut", aire: "col-start-2 row-start-1", libelle: "Haut", coins: "rounded-t-[36%]" },
+  { direction: "gauche", aire: "col-start-1 row-start-2", libelle: "Gauche", coins: "rounded-l-[36%]" },
+  { direction: "droite", aire: "col-start-3 row-start-2", libelle: "Droite", coins: "rounded-r-[36%]" },
+  { direction: "bas", aire: "col-start-2 row-start-3", libelle: "Bas", coins: "rounded-b-[36%]" },
 ];
 
 /**
- * La croix directionnelle : quatre branches cliquables et un moyeu inerte.
- * Chaque branche est un vrai bouton, donc atteignable à la tabulation.
+ * La croix directionnelle : un plus gris clair d'un seul tenant, posé en
+ * relief sur la coque. Chaque branche est un vrai bouton, donc atteignable à
+ * la tabulation.
  */
 export function Dpad({ className = "" }: { className?: string }) {
   const { deplacer } = useNavigation();
+
+  const relief =
+    "bg-[linear-gradient(170deg,#fbfbfc_0%,#eceef2_45%,#dadde4_100%)] " +
+    "shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(150,156,168,0.35),0_2px_4px_rgba(120,128,142,0.4)] " +
+    "transition-[filter,transform] active:brightness-95";
 
   return (
     <div
@@ -36,25 +36,12 @@ export function Dpad({ className = "" }: { className?: string }) {
           type="button"
           aria-label={branche.libelle}
           onClick={() => deplacer(branche.direction)}
-          className={
-            "relative bg-gradient-to-b from-shell-200 to-shell-400 text-shell-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_4px_rgba(20,26,45,0.28)] " +
-            "transition-transform active:translate-y-px active:brightness-95 " +
-            branche.aire +
-            " " +
-            branche.coins
-          }
-        >
-          <svg
-            viewBox="0 0 10 10"
-            aria-hidden="true"
-            className={"absolute inset-0 m-auto h-[34%] w-[34%] fill-shell-ink/40 " + branche.rotation}
-          >
-            <path d="M5 2.4 8 7.2H2Z" />
-          </svg>
-        </button>
+          className={relief + " " + branche.aire + " " + branche.coins}
+        />
       ))}
+      {/* Le moyeu, légèrement creusé. */}
       <span
-        className="col-start-2 row-start-2 bg-gradient-to-b from-shell-200 to-shell-400 shadow-[inset_0_2px_6px_rgba(20,26,45,0.3)]"
+        className="col-start-2 row-start-2 bg-[linear-gradient(170deg,#f2f3f6_0%,#e4e7ec_100%)] shadow-[inset_0_1px_3px_rgba(150,156,168,0.45)]"
         aria-hidden="true"
       />
     </div>

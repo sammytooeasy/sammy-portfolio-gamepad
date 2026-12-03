@@ -117,7 +117,7 @@ export default function OpenGraphImage() {
                 gap: 18,
                 alignContent: "center",
                 justifyContent: "center",
-                background: "linear-gradient(170deg, #1b2a55 0%, #121a33 45%, #0a1020 100%)",
+                background: "linear-gradient(165deg, #f7fcfe 0%, #eef5f9 52%, #e0edf3 100%)",
               }}
             >
               {huit.map((app) => {
@@ -128,11 +128,23 @@ export default function OpenGraphImage() {
                     style={{
                       width: 104,
                       height: 104,
-                      borderRadius: 28,
-                      background: `linear-gradient(155deg, ${tint.from}, ${tint.to})`,
+                      borderRadius: 26,
+                      padding: 8,
+                      background: "rgba(255,255,255,0.6)",
+                      border: "1px solid #ffffff",
                       display: "flex",
                     }}
-                  />
+                  >
+                    <div
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        borderRadius: 18,
+                        background: `linear-gradient(158deg, ${tint.from}, ${tint.to})`,
+                        display: "flex",
+                      }}
+                    />
+                  </div>
                 );
               })}
             </div>
