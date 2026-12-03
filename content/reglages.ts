@@ -37,6 +37,22 @@ export const reglages: AppDef = {
           interrupteur: "son",
         },
         {
+          nom: duo("Effects volume", "Volume des effets"),
+          detail: duo(
+            "The blips: cursor, pages, opening, going back. Moving this plays one, so you hear what you are setting.",
+            "Les bips : curseur, pages, ouverture, retour. Bouger le réglage en joue un, pour qu'on entende ce qu'on règle.",
+          ),
+          curseur: "effets",
+        },
+        {
+          nom: duo("Ambience volume", "Volume de l'ambiance"),
+          detail: duo(
+            "A synthesised pad, with no melody and no loop. It follows the device: full on the menu, halved inside an app, silent in sleep.",
+            "Une nappe synthétisée, sans mélodie ni boucle. Elle suit l'appareil : pleine sur le menu, à moitié dans une app, muette en veille.",
+          ),
+          curseur: "ambiance",
+        },
+        {
           nom: duo("Language", "Langue"),
           detail: duo(
             "English is the main language; French is the same site. The language is the first segment of the address, so every page can be shared in the language it was read in. Anything written in French and not translated yet is shown anyway, flagged.",
@@ -89,8 +105,8 @@ export const reglages: AppDef = {
       kind: "soon",
       title: duo("Not here yet", "Pas encore là"),
       body: duo(
-        "Separate volumes for music and effects, graphics quality, and switching the theme without going through the address: none of these exist yet, so none of them is shown as a dead button.",
-        "Volumes séparés pour la musique et les effets, qualité graphique, habillage sans passer par l'adresse : ces réglages n'existent pas encore et ne sont donc pas affichés comme des boutons morts.",
+        "Graphics quality, and switching the theme without going through the address: neither exists yet, so neither is shown as a dead button.",
+        "Qualité graphique, habillage sans passer par l'adresse : ces réglages n'existent pas encore et ne sont donc pas affichés comme des boutons morts.",
       ),
     },
   ],

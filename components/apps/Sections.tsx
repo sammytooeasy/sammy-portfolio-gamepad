@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 import { IconArt } from "@/components/home/IconArt";
 import { Txt, TxtBloc } from "@/components/ui/Txt";
 import type { Tint } from "@/content/tints";
@@ -17,6 +17,12 @@ import type {
 import { rejouer } from "@/lib/demarrage";
 import { useMots } from "@/lib/mots";
 import { useNavigation } from "@/lib/navigation";
+import {
+  abonnerSon,
+  reglerVolume,
+  volume,
+  volumeServeur,
+} from "@/lib/sound";
 
 /* ------------------------------------------------------------- provenance */
 
@@ -643,6 +649,42 @@ function Interrupteur() {
 }
 
 /**
+ * Un volume. Il agit sur le bus correspondant du moteur sonore, et le choix
+ * est retenu. Bouger les effets en joue un au passage : un volume qu'on règle
+ * sans l'entendre se règle à l'aveugle.
+ */
+function Curseur({ voie }: { voie: NonNullable<ReglageItem["curseur"]> }) {
+  const mots = useMots();
+  const niveau = useSyncExternalStore(
+    abonnerSon,
+    () => volume(voie),
+    () => volumeServeur(voie),
+  );
+
+  return (
+    <span className="flex shrink-0 items-center gap-2">
+      <input
+        type="range"
+        min={0}
+        max={100}
+        step={5}
+        value={Math.round(niveau * 100)}
+        onChange={(evenement) => reglerVolume(voie, Number(evenement.target.value) / 100)}
+        aria-label={voie === "effets" ? mots.volumeEffets : mots.volumeAmbiance}
+        className="h-1 w-[clamp(54px,8cqw,96px)] cursor-pointer appearance-none rounded-full
+          bg-[color:var(--menu-tuile-bord)] accent-[color:var(--menu-accent)]
+          [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-3
+          [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full
+          [&::-webkit-slider-thumb]:bg-[color:var(--menu-accent)]"
+      />
+      <span className="w-[3ch] text-right text-[10px] tabular-nums text-[color:var(--menu-texte-doux)]">
+        {Math.round(niveau * 100)}
+      </span>
+    </span>
+  );
+}
+
+/**
  * Les réglages qui déclenchent quelque chose au lieu de retenir un état. Pour
  * le démarrage, on repasse par l'accueil : la séquence annonce le menu, autant
  * qu'elle le livre.
@@ -701,6 +743,8 @@ function Reglages({
             droite={
               item.interrupteur ? (
                 <Interrupteur />
+              ) : item.curseur ? (
+                <Curseur voie={item.curseur} />
               ) : item.action ? (
                 <Declencheur action={item.action} />
               ) : (

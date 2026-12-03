@@ -186,6 +186,23 @@ glissement, seulement des fondus très courts.
   premier affichage.
 - Le canevas est en **rendu à la demande** : il ne dessine que pendant le
   balancement, et s'arrête dès que la page est au repos.
+- **Le moteur sonore** (`lib/sound.ts`) est entièrement synthétisé : aucun
+  fichier audio, donc rien d'emprunté à personne et rien à télécharger. La
+  réverbération elle-même est fabriquée à partir de bruit qui décroît, ce qui
+  pose les bips dans une pièce au lieu de les coller à l'oreille. Trois bus —
+  effets, ambiance, maître —, et les deux premiers ont leur volume, réglable
+  dans Réglages et retenu dans le navigateur.
+- **L'ambiance suit l'appareil** (`lib/ambiance.ts`) : une nappe de quatre voix
+  légèrement désaccordées dans un filtre qui respire, sans mélodie ni boucle,
+  et de loin en loin une note cristalline à un intervalle tiré au hasard — donc
+  jamais en rythme, donc jamais une boucle qu'on reconnaît. Son niveau est
+  déduit de l'état de la console : plein sur le menu et sur la place, à moitié
+  dans une app où l'on lit, muet en veille et pendant l'allumage.
+- Le son reste **coupé par défaut** et ne démarre jamais sans un geste : c'est
+  ce que les navigateurs exigent, et c'est de toute façon la politesse.
+- **Il n'y a pas de notifications.** Le brief en demandait ; le site n'a rien
+  à notifier — ni message, ni téléchargement, ni visiteur. Un son d'alerte sans
+  alerte serait un décor sonore.
 - **La place** (`components/home/Place.tsx`) est une carte de ce qui est
   écrit. Une console affichait là une foule de personnages portant ce que les
   joueurs disaient de chaque jeu ; ici il n'y a ni joueurs ni foule, et en

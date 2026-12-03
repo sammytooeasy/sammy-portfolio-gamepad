@@ -162,6 +162,8 @@ export type ReglageItem = {
   detail: Text;
   /** Le seul réglage que cette page pilote vraiment. */
   interrupteur?: "son";
+  /** Un volume réglable : les effets, ou l'ambiance. */
+  curseur?: "effets" | "ambiance";
   /** Une action que la page déclenche, au lieu d'un état qu'elle retient. */
   action?: "demarrage";
   commande?: Text;

@@ -34,6 +34,8 @@ export const UI = {
 
   /* ---------------------------------------------------------- commandes */
   son: duo("Sound", "Son"),
+  volumeEffets: duo("Effects volume", "Volume des effets"),
+  volumeAmbiance: duo("Ambience volume", "Volume de l'ambiance"),
   sonActif: duo("on", "actif"),
   sonCoupe: duo("off", "coupé"),
   activerSon: duo("Turn sound on", "Activer les sons"),
