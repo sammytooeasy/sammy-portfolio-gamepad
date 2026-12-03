@@ -33,7 +33,9 @@ export function Dock() {
           <span
             className={
               "mt-0.5 text-[clamp(7px,1cqw,10px)] leading-none font-medium transition-opacity " +
-              (selectionne ? "text-ink opacity-100" : "text-ink-soft opacity-0 group-hover:opacity-100")
+              (selectionne
+                ? "text-[color:var(--menu-texte)] opacity-100"
+                : "text-[color:var(--menu-texte-doux)] opacity-0 group-hover:opacity-100")
             }
           >
             {cible.link.label}

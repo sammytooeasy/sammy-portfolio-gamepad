@@ -133,3 +133,112 @@ body {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ------------------------------------------------------------------ pistes
+   Trois directions visuelles pour le menu. La piste active est posée en
+   attribut sur la dalle (`?piste=nuit`, `?piste=vitrail`) ; tout le reste du
+   menu ne lit que ces variables, donc choisir une piste revient à garder un
+   seul de ces blocs.                                                        */
+
+[data-piste] {
+  --menu-tuile-rayon: 12%;
+  --menu-tuile-flou: 0px;
+}
+
+[data-piste="vitrine"] {
+  --menu-fond:
+    radial-gradient(90% 70% at 18% 0%, #ffffff 0%, transparent 60%),
+    radial-gradient(80% 80% at 100% 100%, #d7ecf5 0%, transparent 62%),
+    linear-gradient(165deg, #f7fcfe 0%, #eef5f9 52%, #e3eef4 100%);
+  --menu-voile: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0) 38%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  --menu-trace: #ffffff;
+  --menu-trace-opacite: 0.6;
+  --menu-texte: #35414f;
+  --menu-texte-doux: #6c7a89;
+  --menu-accent: #16b6dd;
+  --menu-tuile-fond: rgba(255, 255, 255, 0.55);
+  --menu-tuile-bord: rgba(255, 255, 255, 0.9);
+  --menu-tuile-ombre: 0 3px 8px -3px rgba(60, 90, 110, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --menu-sel-fond: linear-gradient(175deg, #54d2f0 0%, #17b2dc 100%);
+  --menu-sel-bord: #ffffff;
+  --menu-sel-texte: #ffffff;
+  --menu-sel-ombre: 0 10px 20px -8px rgba(20, 120, 150, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --menu-bulle-fond: rgba(255, 255, 255, 0.92);
+  --menu-bulle-bord: #ffffff;
+  --menu-bulle-texte: #35414f;
+  --menu-barre-fond: rgba(255, 255, 255, 0.65);
+  --menu-barre-bord: #ffffff;
+  --menu-fleche: #ffffff;
+  --menu-fleche-trait: #9fc2d4;
+}
+
+[data-piste="nuit"] {
+  --menu-fond:
+    radial-gradient(85% 70% at 22% -8%, #27455e 0%, transparent 62%),
+    radial-gradient(90% 90% at 100% 108%, #113048 0%, transparent 60%),
+    linear-gradient(168deg, #16263a 0%, #0d1726 55%, #070c15 100%);
+  --menu-voile: linear-gradient(
+    180deg,
+    rgba(120, 200, 235, 0.08) 0%,
+    rgba(0, 0, 0, 0) 42%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+  --menu-trace: #67d6ff;
+  --menu-trace-opacite: 0.16;
+  --menu-texte: #e8f3fa;
+  --menu-texte-doux: #93aaba;
+  --menu-accent: #35d8ff;
+  --menu-tuile-fond: rgba(255, 255, 255, 0.07);
+  --menu-tuile-bord: rgba(255, 255, 255, 0.16);
+  --menu-tuile-ombre: 0 8px 18px -10px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --menu-tuile-flou: 6px;
+  --menu-sel-fond: linear-gradient(175deg, #49e2ff 0%, #0e9fd4 100%);
+  --menu-sel-bord: rgba(190, 245, 255, 0.95);
+  --menu-sel-texte: #05222f;
+  --menu-sel-ombre: 0 0 22px rgba(53, 216, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  --menu-bulle-fond: rgba(9, 22, 35, 0.9);
+  --menu-bulle-bord: rgba(120, 220, 255, 0.45);
+  --menu-bulle-texte: #e8f3fa;
+  --menu-barre-fond: rgba(10, 22, 36, 0.55);
+  --menu-barre-bord: rgba(255, 255, 255, 0.14);
+  --menu-fleche: rgba(140, 215, 245, 0.85);
+  --menu-fleche-trait: rgba(10, 30, 45, 0.6);
+}
+
+[data-piste="vitrail"] {
+  --menu-tuile-rayon: 26%;
+  --menu-fond:
+    radial-gradient(75% 60% at 12% 0%, #fffaf2 0%, transparent 58%),
+    radial-gradient(85% 85% at 102% 100%, #f0e2fa 0%, transparent 64%),
+    linear-gradient(162deg, #fff6ea 0%, #ffeedf 48%, #f6e7f4 100%);
+  --menu-voile: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0) 45%,
+    rgba(255, 240, 225, 0.4) 100%
+  );
+  --menu-trace: #e2b48a;
+  --menu-trace-opacite: 0.3;
+  --menu-texte: #4a382f;
+  --menu-texte-doux: #93796a;
+  --menu-accent: #f3762f;
+  --menu-tuile-fond: #ffffff;
+  --menu-tuile-bord: rgba(123, 86, 60, 0.1);
+  --menu-tuile-ombre: 0 8px 16px -9px rgba(120, 78, 44, 0.55);
+  --menu-sel-fond: linear-gradient(180deg, #ffffff 0%, #fff6ee 100%);
+  --menu-sel-bord: #f3762f;
+  --menu-sel-texte: #b8430c;
+  --menu-sel-ombre: 0 14px 26px -12px rgba(190, 95, 30, 0.7);
+  --menu-bulle-fond: #4a382f;
+  --menu-bulle-bord: #4a382f;
+  --menu-bulle-texte: #fff6ea;
+  --menu-barre-fond: rgba(255, 255, 255, 0.8);
+  --menu-barre-bord: rgba(123, 86, 60, 0.12);
+  --menu-fleche: rgba(255, 255, 255, 0.95);
+  --menu-fleche-trait: #e0b996;
+}

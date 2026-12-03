@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { profile } from "@/content/profile";
+import { usePiste } from "@/lib/piste";
 import { Dpad } from "./Dpad";
 import { FaceButtons } from "./FaceButtons";
 import { ScreenRouter } from "./ScreenRouter";
@@ -19,6 +20,8 @@ import { Wallpaper } from "./Wallpaper";
  * barre discrète. C'est la même dalle dans les deux cas : rien n'est dupliqué.
  */
 export function GamePad({ children }: { children: ReactNode }) {
+  const piste = usePiste();
+
   return (
     <div className="relative z-10 h-full w-full md:h-auto md:w-[min(94vw,1320px,168vh)]">
       <div
@@ -94,6 +97,7 @@ export function GamePad({ children }: { children: ReactNode }) {
           <div className="relative flex min-h-0 flex-1 flex-col bg-bezel md:block md:aspect-[16/9] md:flex-none md:rounded-[1.6%]">
             <div
               id="dalle-tactile"
+              data-piste={piste}
               className="glass @container relative min-h-0 flex-1 overflow-hidden bg-screen md:absolute md:inset-[1.1%] md:flex-none md:rounded-[1%]"
             >
               <Wallpaper />

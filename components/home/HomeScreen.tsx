@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
 import { useNavigation } from "@/lib/navigation";
 import { AppIcon } from "./AppIcon";
@@ -20,7 +20,7 @@ function PageArrow({ sens }: { sens: "gauche" | "droite" }) {
       aria-label={sens === "droite" ? "Page suivante" : "Page précédente"}
       className={
         "absolute top-1/2 z-10 flex h-[40%] w-[6%] -translate-y-1/2 items-center justify-center " +
-        "text-white transition hover:scale-105 active:scale-95 " +
+        "text-[color:var(--menu-fleche)] transition-transform hover:scale-105 active:scale-95 " +
         "[filter:drop-shadow(0_2px_4px_rgba(60,95,120,0.55))] " +
         (sens === "droite" ? "right-0" : "left-0")
       }
@@ -29,7 +29,7 @@ function PageArrow({ sens }: { sens: "gauche" | "droite" }) {
         viewBox="0 0 24 48"
         aria-hidden="true"
         className={
-          "h-full w-full fill-current stroke-[#9fc2d4] stroke-[0.9] " +
+          "h-full w-full fill-current stroke-[color:var(--menu-fleche-trait)] stroke-[0.9] " +
           (sens === "gauche" ? "rotate-180" : "")
         }
       >
@@ -53,7 +53,6 @@ const tuile = {
 /** L'écran d'accueil, affiché sur la dalle quand aucune app n'est ouverte. */
 export function HomeScreen() {
   const { appsDeLaPage, page, curseur, gesteManette, sensPage } = useNavigation();
-  const reduit = useReducedMotion();
 
   // Le focus suit la croix et le stick : l'anneau de focus montre toujours la
   // sélection. On ne touche pas au focus quand c'est la souris qui bouge.
@@ -66,7 +65,7 @@ export function HomeScreen() {
     document.querySelector<HTMLElement>(selecteur)?.focus({ preventScroll: true });
   }, [gesteManette, curseur, appsDeLaPage]);
 
-  const glissement = reduit ? 0 : 54;
+  const glissement = 54;
 
   return (
     <div className="flex h-full flex-col gap-[1%] px-[2.8%] pt-[1.8%] pb-[1.4%]">
@@ -78,17 +77,17 @@ export function HomeScreen() {
         <AnimatePresence initial={false} mode="popLayout">
           <motion.ul
             key={page}
-            variants={reduit ? undefined : grille}
-            initial={reduit ? { opacity: 0 } : { opacity: 0, x: glissement * sensPage }}
-            animate={reduit ? { opacity: 1 } : { opacity: 1, x: 0 }}
-            exit={reduit ? { opacity: 0 } : { opacity: 0, x: -glissement * sensPage }}
+            variants={grille}
+            initial={{ opacity: 0, x: glissement * sensPage }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -glissement * sensPage }}
             transition={{ type: "spring", stiffness: 380, damping: 34 }}
             className="col-start-1 row-start-1 grid w-full grid-cols-4 justify-items-center gap-x-[3%] gap-y-[5%] px-[6.5%]"
           >
             {appsDeLaPage.map((app, index) => (
               <motion.li
                 key={app.slug}
-                variants={reduit ? undefined : tuile}
+                variants={tuile}
                 initial="repos"
                 animate="entree"
                 exit="sortie"

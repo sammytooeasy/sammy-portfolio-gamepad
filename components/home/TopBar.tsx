@@ -14,8 +14,8 @@ function UserTile() {
   const initiale = profile.firstName.slice(0, 1).toUpperCase();
   return (
     <span className="flex items-center gap-2">
-      <span className="relative flex aspect-square w-[clamp(22px,4cqw,36px)] items-center justify-center rounded-[22%] border border-white bg-white/70 shadow-[0_2px_6px_-2px_rgba(60,90,110,0.45),inset_0_1px_0_rgba(255,255,255,1)]">
-        <span className="text-[clamp(10px,2cqw,16px)] leading-none font-extrabold text-cyan-deep">
+      <span className="relative flex aspect-square w-[clamp(22px,4cqw,36px)] items-center justify-center rounded-[22%] border border-[color:var(--menu-barre-bord)] bg-[color:var(--menu-barre-fond)] shadow-[0_2px_6px_-2px_rgba(20,40,55,0.3)]">
+        <span className="text-[clamp(10px,2cqw,16px)] leading-none font-extrabold text-[color:var(--menu-accent)]">
           {initiale}
         </span>
         <span
@@ -23,7 +23,7 @@ function UserTile() {
           aria-hidden="true"
         />
       </span>
-      <span className="hidden min-w-0 truncate text-[clamp(8px,1.2cqw,11px)] leading-tight font-semibold text-ink-soft @[460px]:block">
+      <span className="hidden min-w-0 truncate text-[clamp(8px,1.2cqw,11px)] leading-tight font-semibold text-[color:var(--menu-texte-doux)] @[460px]:block">
         {profile.firstName}
       </span>
     </span>
@@ -47,8 +47,8 @@ function PageDots() {
           className={
             "h-[7px] rounded-[2px] transition-all duration-200 " +
             (index === page
-              ? "w-5 bg-cyan shadow-[0_1px_3px_rgba(22,182,221,0.6)]"
-              : "w-[7px] bg-white/80 shadow-[inset_0_0_0_1px_rgba(120,150,165,0.35)] hover:bg-white")
+              ? "w-5 bg-[color:var(--menu-accent)]"
+              : "w-[7px] bg-[color:var(--menu-texte-doux)] opacity-40 hover:opacity-70")
           }
         />
       ))}
@@ -65,34 +65,34 @@ function ClockWeather() {
 
   return (
     <div
-      className="flex items-center gap-2 rounded-full border border-white bg-white/65 py-[3px] pr-2 pl-2.5 shadow-[0_2px_6px_-2px_rgba(60,90,110,0.35),inset_0_1px_0_rgba(255,255,255,1)]"
+      className="flex items-center gap-2 rounded-full border border-[color:var(--menu-barre-bord)] bg-[color:var(--menu-barre-fond)] py-[3px] pr-2 pl-2.5 shadow-[0_2px_6px_-2px_rgba(20,40,55,0.3)]"
       aria-label={`Heure et météo à ${name}`}
     >
       <span className="flex flex-col items-end leading-none">
-        <span className="text-[clamp(10px,1.7cqw,14px)] font-semibold tabular-nums text-ink">
+        <span className="text-[clamp(10px,1.7cqw,14px)] font-semibold tabular-nums text-[color:var(--menu-texte)]">
           {heure || " "}
         </span>
-        <span className="mt-0.5 text-[clamp(7px,1.1cqw,10px)] text-ink-soft first-letter:uppercase">
+        <span className="mt-0.5 text-[clamp(7px,1.1cqw,10px)] text-[color:var(--menu-texte-doux)] first-letter:uppercase">
           {jour || " "}
         </span>
       </span>
 
-      <span className="h-5 w-px bg-ink/10" aria-hidden="true" />
+      <span className="h-5 w-px bg-[color:var(--menu-texte-doux)] opacity-25" aria-hidden="true" />
 
       {etat.statut === "ok" ? (
         <span className="flex items-center gap-1">
-          <CielArt name={etat.meteo.ciel} className="h-[clamp(13px,2.1cqw,19px)] w-[clamp(13px,2.1cqw,19px)] text-cyan-deep" />
+          <CielArt name={etat.meteo.ciel} className="h-[clamp(13px,2.1cqw,19px)] w-[clamp(13px,2.1cqw,19px)] text-[color:var(--menu-accent)]" />
           <span className="flex flex-col leading-none">
-            <span className="text-[clamp(10px,1.7cqw,14px)] font-semibold tabular-nums text-ink">
+            <span className="text-[clamp(10px,1.7cqw,14px)] font-semibold tabular-nums text-[color:var(--menu-texte)]">
               {Math.round(etat.meteo.temperature)}°
             </span>
-            <span className="mt-0.5 text-[clamp(7px,1.1cqw,10px)] tabular-nums text-ink-soft">
+            <span className="mt-0.5 text-[clamp(7px,1.1cqw,10px)] tabular-nums text-[color:var(--menu-texte-doux)]">
               {Math.round(etat.meteo.min)}° / {Math.round(etat.meteo.max)}°
             </span>
           </span>
         </span>
       ) : (
-        <span className="text-[clamp(8px,1.2cqw,11px)] text-ink-soft">
+        <span className="text-[clamp(8px,1.2cqw,11px)] text-[color:var(--menu-texte-doux)]">
           {etat.statut === "chargement" ? "Météo…" : "Météo indispo."}
         </span>
       )}

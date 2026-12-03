@@ -1,5 +1,6 @@
 "use client";
 
+import { MotionConfig } from "framer-motion";
 import type { ReactNode } from "react";
 import { NavigationProvider } from "@/lib/navigation";
 import { BackdropTitle } from "./BackdropTitle";
@@ -9,6 +10,11 @@ import { GamePad } from "./GamePad";
  * La pièce : le mot géant en fond et la manette, rien d'autre. Cette coquille
  * ne se remonte jamais d'une page à l'autre, ce qui permet à l'ouverture
  * d'une app de s'animer depuis son icône.
+ *
+ * `reducedMotion="user"` coupe les déplacements et les changements d'échelle
+ * dès que le système demande moins d'animations. C'est fait dans le moteur,
+ * pas dans le balisage : les composants rendent la même chose des deux côtés,
+ * et le rendu serveur reste identique au rendu client.
  */
 export function DeviceShell({ children }: { children: ReactNode }) {
   return (
@@ -20,11 +26,13 @@ export function DeviceShell({ children }: { children: ReactNode }) {
         Aller au contenu de l&apos;écran
       </a>
 
-      <main className="relative flex h-dvh w-full flex-col items-center justify-center gap-[2.2vh] overflow-hidden md:p-4">
-        <BackdropTitle />
-        <GamePad>{children}</GamePad>
-        <Legende />
-      </main>
+      <MotionConfig reducedMotion="user">
+        <main className="relative flex h-dvh w-full flex-col items-center justify-center gap-[2.2vh] overflow-hidden md:p-4">
+          <BackdropTitle />
+          <GamePad>{children}</GamePad>
+          <Legende />
+        </main>
+      </MotionConfig>
     </NavigationProvider>
   );
 }
