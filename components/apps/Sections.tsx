@@ -4,7 +4,15 @@ import type { ReactNode } from "react";
 import { IconArt } from "@/components/home/IconArt";
 import { Txt, TxtBloc } from "@/components/ui/Txt";
 import type { Tint } from "@/content/tints";
-import type { AppDef, IconKey, Preuve, ReglageItem, Section } from "@/content/types";
+import { isTodo } from "@/content/types";
+import type {
+  AppDef,
+  EtatLecture,
+  IconKey,
+  Preuve,
+  ReglageItem,
+  Section,
+} from "@/content/types";
 import { rejouer } from "@/lib/demarrage";
 import { useNavigation } from "@/lib/navigation";
 
@@ -77,6 +85,16 @@ function Titre({ children, tint }: { children: ReactNode; tint: Tint }) {
       <span className="h-3 w-[3px] rounded-full" style={{ background: tint.to }} aria-hidden="true" />
       {children}
     </h2>
+  );
+}
+
+/** La ligne qui dit ce qu'on regarde, juste sous le titre d'une section. */
+function Legende({ children }: { children?: string }) {
+  if (!children) return null;
+  return (
+    <p className="mb-2 text-[clamp(8px,1.15cqw,11px)] leading-snug text-[color:var(--menu-texte-doux)]">
+      {children}
+    </p>
   );
 }
 
@@ -266,6 +284,318 @@ function Barres({ section, tint }: { section: Extract<Section, { kind: "barres" 
   );
 }
 
+/* ---------------------------------------------------------------- boutique */
+
+/**
+ * La liste d'une boutique de logiciels : vignette, nom, ce que c'est, et à
+ * droite, là où une boutique met le prix, ce qu'on peut en faire aujourd'hui.
+ * Une entrée qui ne mène nulle part le dit au lieu de porter un faux bouton.
+ */
+function Boutique({
+  section,
+  tint,
+  icone,
+}: {
+  section: Extract<Section, { kind: "boutique" }>;
+  tint: Tint;
+  icone: IconKey;
+}) {
+  return (
+    <section>
+      <Titre tint={tint}>{section.title}</Titre>
+      <Legende>{section.legende}</Legende>
+
+      <ul className="flex flex-col gap-2">
+        {section.items.map((item, index) => {
+          const corps = (
+            <div className="flex items-start gap-3 p-3">
+              <Vignette
+                icone={icone}
+                tint={tint}
+                className="aspect-square w-[clamp(34px,5.4cqw,52px)] shrink-0 rounded-[24%] shadow-[0_4px_10px_-6px_rgba(10,30,45,0.8)]"
+              />
+
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <h3 className="text-[clamp(11px,1.6cqw,15px)] leading-tight font-semibold text-[color:var(--menu-texte)]">
+                    <Txt value={item.titre} />
+                  </h3>
+                  {item.meta ? (
+                    <span className="text-[10px] text-[color:var(--menu-texte-doux)]">
+                      <Txt value={item.meta} />
+                    </span>
+                  ) : null}
+                  <Statut valeur={item.statut} />
+                </div>
+
+                {item.sousTitre ? (
+                  <p className="mt-0.5 text-[clamp(9px,1.2cqw,12px)] leading-snug text-[color:var(--menu-texte-doux)]">
+                    <Txt value={item.sousTitre} />
+                  </p>
+                ) : null}
+                {item.corps ? (
+                  <TxtBloc
+                    value={item.corps}
+                    className="mt-1.5 text-[clamp(9px,1.25cqw,13px)] leading-relaxed text-[color:var(--menu-texte-doux)]"
+                  />
+                ) : null}
+                <Etiquettes tags={item.tags} />
+              </div>
+
+              {item.mention ? (
+                <span
+                  className={
+                    "shrink-0 self-center rounded-full border px-2.5 py-1 text-[clamp(8px,1.1cqw,11px)] leading-none font-semibold " +
+                    (item.href
+                      ? "border-[color:var(--menu-accent)] text-[color:var(--menu-accent)]"
+                      : "border-[color:var(--menu-tuile-bord)] text-[color:var(--menu-texte-doux)]")
+                  }
+                >
+                  <Txt value={item.mention} />
+                </span>
+              ) : null}
+            </div>
+          );
+
+          return (
+            <li key={index}>
+              <Panneau className="transition-colors hover:border-[color:var(--menu-accent)]">
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block rounded-2xl outline-offset-4"
+                  >
+                    {corps}
+                  </a>
+                ) : (
+                  corps
+                )}
+              </Panneau>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ carnet */
+
+/** Les pages d'un carnet : le numéro et la date en marge, le texte en regard. */
+function Carnet({ section, tint }: { section: Extract<Section, { kind: "carnet" }>; tint: Tint }) {
+  return (
+    <section>
+      <Titre tint={tint}>{section.title}</Titre>
+      <Legende>{section.legende}</Legende>
+
+      <ol className="flex flex-col gap-2">
+        {section.items.map((item, index) => (
+          <li key={index}>
+            <Panneau className="flex gap-3 p-3">
+              <span className="flex w-[clamp(30px,4.6cqw,46px)] shrink-0 flex-col items-center gap-1 border-r border-[color:var(--menu-tuile-bord)] pr-2.5">
+                <span
+                  className="font-mono text-[clamp(12px,1.9cqw,18px)] leading-none font-semibold"
+                  style={{ color: tint.to }}
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                {item.date ? (
+                  <span className="text-center text-[9px] leading-tight text-[color:var(--menu-texte-doux)]">
+                    <Txt value={item.date} />
+                  </span>
+                ) : null}
+              </span>
+
+              <div className="min-w-0 flex-1">
+                <h3 className="flex flex-wrap items-baseline gap-2 text-[clamp(11px,1.6cqw,15px)] leading-tight font-semibold text-[color:var(--menu-texte)]">
+                  <Txt value={item.titre} />
+                  <Statut valeur={item.statut} />
+                </h3>
+                {item.source ? (
+                  <p className="mt-0.5 text-[clamp(9px,1.2cqw,12px)] leading-snug text-[color:var(--menu-texte-doux)] italic">
+                    <Txt value={item.source} />
+                  </p>
+                ) : null}
+                {item.corps ? (
+                  <TxtBloc
+                    value={item.corps}
+                    className="mt-1.5 text-[clamp(9px,1.25cqw,13px)] leading-relaxed text-[color:var(--menu-texte-doux)]"
+                  />
+                ) : null}
+                <Etiquettes tags={item.tags} />
+              </div>
+            </Panneau>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/* ----------------------------------------------------------------- vitrine */
+
+/**
+ * La vitrine à trophées. Un socle dont le titre n'est pas encore écrit se
+ * dessine **vide** : une vitrine sans rien dedans doit se voir comme telle,
+ * et non se remplir de cadres qui laisseraient croire à quelque chose.
+ */
+function Vitrine({
+  section,
+  tint,
+}: {
+  section: Extract<Section, { kind: "vitrine" }>;
+  tint: Tint;
+}) {
+  return (
+    <section>
+      <Titre tint={tint}>{section.title}</Titre>
+      <Legende>{section.legende}</Legende>
+
+      <ul className="grid grid-cols-2 gap-3 @[520px]:grid-cols-3">
+        {section.items.map((item, index) => {
+          const vide = isTodo(item.titre);
+
+          return (
+            <li
+              key={index}
+              className={
+                "flex flex-col items-center gap-2 rounded-2xl px-3 py-4 text-center " +
+                (vide
+                  ? "border-2 border-dashed border-[color:var(--menu-tuile-bord)]"
+                  : "border border-[color:var(--menu-tuile-bord)] bg-[color:var(--menu-tuile-fond)] shadow-[var(--menu-tuile-ombre)] backdrop-blur-[var(--menu-tuile-flou)]")
+              }
+            >
+              {/* Le socle : la pièce au-dessus, les deux assises en dessous. */}
+              <span className="flex w-full flex-col items-center" aria-hidden="true">
+                {vide ? (
+                  <span className="aspect-square w-[clamp(32px,5cqw,48px)] rounded-full border-2 border-dashed border-[color:var(--menu-tuile-bord)] opacity-60" />
+                ) : (
+                  <Vignette
+                    icone="trophee"
+                    tint={tint}
+                    className="aspect-square w-[clamp(32px,5cqw,48px)] rounded-full shadow-[0_6px_14px_-7px_rgba(10,30,45,0.9)]"
+                  />
+                )}
+                <span
+                  className="mt-1.5 h-[5px] w-[46%] rounded-[2px] bg-[color:var(--menu-tuile-bord)]"
+                />
+                <span className="h-[4px] w-[66%] rounded-[2px] bg-[color:var(--menu-tuile-bord)] opacity-70" />
+              </span>
+
+              <p className="text-[clamp(10px,1.4cqw,13px)] leading-snug font-semibold text-[color:var(--menu-texte)]">
+                <Txt value={item.titre} />
+              </p>
+
+              {item.decerne || item.date ? (
+                <p className="flex flex-wrap items-baseline justify-center gap-x-1.5 text-[clamp(8px,1.1cqw,11px)] leading-snug text-[color:var(--menu-texte-doux)]">
+                  {item.decerne ? <Txt value={item.decerne} /> : null}
+                  {item.date ? <Txt value={item.date} /> : null}
+                </p>
+              ) : null}
+
+              {item.preuve ? (
+                item.href ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded text-[clamp(8px,1.1cqw,11px)] text-[color:var(--menu-accent)] underline underline-offset-4"
+                  >
+                    <Txt value={item.preuve} />
+                  </a>
+                ) : (
+                  <span className="text-[clamp(8px,1.1cqw,11px)] leading-snug text-[color:var(--menu-texte-doux)]">
+                    <Txt value={item.preuve} />
+                  </span>
+                )
+              ) : null}
+
+              <Statut valeur={item.statut} />
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+/* ----------------------------------------------------------------- étagère */
+
+const etats: Record<EtatLecture, { libelle: string; couleur: string }> = {
+  "en-cours": { libelle: "En cours", couleur: "var(--menu-accent)" },
+  termine: { libelle: "Terminé", couleur: "#34d399" },
+  "a-lire": { libelle: "À lire", couleur: "var(--menu-tuile-bord)" },
+  abandonne: { libelle: "Abandonné", couleur: "#94a3b8" },
+};
+
+/** L'étagère : une tranche par ouvrage, et la planche sous la rangée. */
+function Etagere({
+  section,
+  tint,
+}: {
+  section: Extract<Section, { kind: "etagere" }>;
+  tint: Tint;
+}) {
+  return (
+    <section>
+      <Titre tint={tint}>{section.title}</Titre>
+      <Legende>{section.legende}</Legende>
+
+      <Panneau className="px-3 pt-3 pb-3">
+        <ul className="flex flex-col gap-2.5">
+          {section.items.map((item, index) => {
+            const etat = item.etat ? etats[item.etat] : null;
+
+            return (
+              <li key={index} className="flex items-center gap-3">
+                <span
+                  className="h-[clamp(26px,3.6cqw,38px)] w-[6px] shrink-0 rounded-[2px]"
+                  style={{ background: etat?.couleur ?? "var(--menu-tuile-bord)" }}
+                  aria-hidden="true"
+                />
+
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[clamp(10px,1.45cqw,14px)] leading-tight font-semibold text-[color:var(--menu-texte)]">
+                    <Txt value={item.titre} />
+                  </span>
+                  {item.auteur ? (
+                    <span className="block text-[clamp(9px,1.2cqw,12px)] leading-snug text-[color:var(--menu-texte-doux)]">
+                      <Txt value={item.auteur} />
+                    </span>
+                  ) : null}
+                  {item.note ? (
+                    <span className="mt-0.5 block text-[clamp(8px,1.15cqw,11px)] leading-snug text-[color:var(--menu-texte-doux)] opacity-80">
+                      <Txt value={item.note} />
+                    </span>
+                  ) : null}
+                </span>
+
+                <span className="flex shrink-0 items-center gap-2">
+                  <Statut valeur={item.statut} />
+                  {etat ? (
+                    <span className="rounded-full border border-[color:var(--menu-tuile-bord)] px-2 py-0.5 text-[9px] tracking-[0.08em] text-[color:var(--menu-texte-doux)] uppercase">
+                      {etat.libelle}
+                    </span>
+                  ) : null}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* La planche sur laquelle la rangée est posée. */}
+        <span
+          className="mt-3 block h-[3px] rounded-full"
+          style={{ background: `linear-gradient(90deg, ${tint.from}, ${tint.to})`, opacity: 0.55 }}
+          aria-hidden="true"
+        />
+      </Panneau>
+    </section>
+  );
+}
+
 /* ---------------------------------------------------------------- réglages */
 
 /** Le seul interrupteur de cette page, et il marche vraiment. */
@@ -420,6 +750,18 @@ function SectionBloc({
     case "reglages":
       return <Reglages section={section} tint={tint} />;
 
+    case "boutique":
+      return <Boutique section={section} tint={tint} icone={icone} />;
+
+    case "carnet":
+      return <Carnet section={section} tint={tint} />;
+
+    case "vitrine":
+      return <Vitrine section={section} tint={tint} />;
+
+    case "etagere":
+      return <Etagere section={section} tint={tint} />;
+
     case "intro":
       return (
         <section>
@@ -544,16 +886,30 @@ function SectionBloc({
         </section>
       );
 
-    case "gallery":
+    case "gallery": {
+      // Un album compte ses emplacements : trois cadres vides ne doivent pas
+      // se faire passer pour trois photos.
+      const remplis = section.items.filter((item) => item.src).length;
+      const total = section.items.length;
+
       return (
         <section>
           <Titre tint={tint}>{section.title}</Titre>
-          <div className="grid grid-cols-2 gap-3 @[560px]:grid-cols-3">
+          <Legende>
+            {remplis === 0
+              ? `Album vide : ${total} emplacement${total > 1 ? "s" : ""} en attente d'une image.`
+              : `${remplis} image${remplis > 1 ? "s" : ""} sur ${total} emplacement${total > 1 ? "s" : ""}.`}
+          </Legende>
+
+          <div className="grid grid-cols-2 gap-2.5 @[560px]:grid-cols-3">
             {section.items.map((item, index) => (
               <figure key={index} className="flex flex-col gap-1.5">
                 <div
                   className={
-                    "relative overflow-hidden rounded-xl border border-[color:var(--menu-tuile-bord)] bg-[color:var(--menu-tuile-fond)] shadow-[var(--menu-tuile-ombre)] " +
+                    "relative overflow-hidden rounded-xl " +
+                    (item.src
+                      ? "border border-[color:var(--menu-tuile-bord)] bg-[color:var(--menu-tuile-fond)] shadow-[var(--menu-tuile-ombre)] "
+                      : "border-2 border-dashed border-[color:var(--menu-tuile-bord)] ") +
                     (item.ratio === "portrait"
                       ? "aspect-[3/4]"
                       : item.ratio === "paysage"
@@ -571,8 +927,11 @@ function SectionBloc({
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <span className="absolute inset-0 flex items-center justify-center p-2 text-center text-[10px] leading-tight text-[color:var(--menu-texte-doux)] opacity-70">
-                      image à déposer dans /public
+                    <span className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 p-2 text-center text-[color:var(--menu-texte-doux)] opacity-60">
+                      <IconArt name="paysage" className="h-[22%] w-[22%]" />
+                      <span className="text-[9px] leading-tight tracking-[0.1em] uppercase">
+                        emplacement libre
+                      </span>
                     </span>
                   )}
                 </div>
@@ -584,6 +943,7 @@ function SectionBloc({
           </div>
         </section>
       );
+    }
 
     case "figures":
       return (

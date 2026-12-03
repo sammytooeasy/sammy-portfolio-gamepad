@@ -2,9 +2,9 @@ import type { AppDef } from "./types";
 import { todo } from "./types";
 
 /**
- * App 07 — Centre des competitions. Concours, hackathons, datathons. La
- * participation et le classement sont deux choses differentes, et le statut
- * de chaque entree le dit.
+ * App 07 — Centre des compétitions. La participation et le classement sont
+ * deux choses différentes : la mention de droite porte le résultat, et elle
+ * reste « Sans classement » tant qu'il n'y en a pas d'officiel.
  */
 export const competitions: AppDef = {
   slug: "competitions",
@@ -13,30 +13,35 @@ export const competitions: AppDef = {
   icon: "podium",
   tint: "ambre",
   tv: {
-    headline: "Centre des competitions",
+    headline: "Centre des compétitions",
     blurb: "Ce à quoi j'ai participé, et ce que ça a donné.",
   },
   sections: [
     {
       kind: "intro",
-      lead: todo("une phrase sur ce que tu cherches dans les competitions"),
+      lead: todo("une phrase sur ce que tu cherches dans les compétitions"),
     },
     {
-      kind: "cards",
+      kind: "boutique",
       title: "Participations",
+      legende:
+        "Un classement n'est affiché que s'il est officiel et vérifiable ; sinon la ligne dit simplement qu'il n'y en a pas.",
       items: [
         {
-          title: todo("nom de la compétition"),
-          subtitle: todo("organisateur"),
+          titre: todo("nom de la compétition"),
+          sousTitre: todo("organisateur"),
           meta: todo("date"),
+          mention: "Sans classement",
           statut: "prevu",
-          body: todo("ton rôle exact dans l'équipe, l'approche, le classement obtenu s'il y en a un"),
+          corps: todo(
+            "ton rôle exact dans l'équipe, l'approche, le classement obtenu s'il y en a un",
+          ),
         },
       ],
     },
     {
       kind: "note",
-      body: "Les filtres par année, catégorie et résultat arriveront quand il y aura assez d'entrées. Un classement n'est affiche que s'il est officiel et vérifiable.",
+      body: "Les filtres par année, catégorie et résultat arriveront quand il y aura assez d'entrées.",
     },
   ],
 };

@@ -2,9 +2,9 @@ import type { AppDef } from "./types";
 import { todo } from "./types";
 
 /**
- * App 13 — Expériences. Stages, recherche, projets professionnels. Une
- * candidature n'est pas une expérience : seules les missions réellement
- * effectuées figurent ici.
+ * App 13 — Expériences. L'historique des missions, puis la fiche des
+ * compétences. Une candidature n'est pas une expérience : seules les missions
+ * réellement effectuées figurent dans l'historique.
  */
 export const experiences: AppDef = {
   slug: "experiences",
@@ -23,7 +23,7 @@ export const experiences: AppDef = {
     },
     {
       kind: "timeline",
-      title: "Parcours",
+      title: "Historique",
       items: [
         {
           title: todo("intitulé du poste"),
@@ -36,9 +36,26 @@ export const experiences: AppDef = {
       ],
     },
     {
-      kind: "cards",
-      title: "Compétences",
-      items: [{ title: todo("une compétence, et à quel niveau tu la situes honnêtement") }],
+      kind: "fiche",
+      titre: "Compétences",
+      sousTitre: "Le niveau annoncé est celui que je me donne, pas une certification.",
+      groupes: [
+        {
+          titre: "Techniques",
+          lignes: [
+            { label: "Python", valeur: todo("à quel niveau tu te situes honnêtement"), icone: "terminal" },
+            { label: "R", valeur: todo("à quel niveau tu te situes honnêtement"), icone: "terminal" },
+            { label: "Économétrie", valeur: todo("à quel niveau"), icone: "courbe" },
+          ],
+        },
+        {
+          titre: "Langues",
+          lignes: [
+            { label: "Français", valeur: todo("langue maternelle ?") },
+            { label: "Anglais", valeur: todo("niveau, et le test s'il existe vraiment") },
+          ],
+        },
+      ],
     },
   ],
 };

@@ -40,17 +40,28 @@ composants.**
 
 Chaque app est une liste de **sections typées**. Les génériques d'abord —
 `intro`, `timeline`, `cards`, `gallery`, `figures`, `links`, `note`, `soon` —
-puis trois qui reprennent la grammaire d'une app du système :
+puis sept qui reprennent chacune la grammaire d'une app du système :
 
-| Section | À quoi ça ressemble |
-|---|---|
-| `fiche` | la fiche d'identité : vignette, nom, puis des rubriques de lignes libellé / valeur |
-| `barres` | le relevé d'activité : une barre par ligne, `valeur` sur `max`, et `affiche` au bout |
-| `reglages` | les lignes de réglage : nom, explication, et soit un vrai interrupteur, soit où se trouve la commande |
+| Section | À quoi ça ressemble | Qui s'en sert |
+|---|---|---|
+| `fiche` | la fiche d'identité : vignette, nom, puis des rubriques de lignes libellé / valeur | Profil, Contact, Recherche, Expériences |
+| `barres` | le relevé d'activité : une barre par ligne, `valeur` sur `max`, et `affiche` au bout | Relevé, Athlétisme |
+| `reglages` | les lignes de réglage : nom, explication, et soit un vrai interrupteur, soit où se trouve la commande | Réglages |
+| `boutique` | la liste d'une boutique : vignette, nom, et à droite, là où va le prix, ce qu'on peut en faire | Code, Quant, Compétitions |
+| `carnet` | les pages d'un carnet : numéro et date en marge, texte en regard | Maths, Notes, Recherche |
+| `vitrine` | les socles d'une vitrine à trophées, dessinés **vides** tant que rien n'est obtenu | Vitrine |
+| `etagere` | une tranche par ouvrage, dont la couleur dit où en est la lecture | Lectures |
 
 Une app peut aussi porter `coque: "fiche"` : sa carte d'identité passe alors en
-vis-à-vis du reste, comme les fiches du système. C'est le cas de Profil et de
-Contact.
+vis-à-vis du reste, comme les fiches du système. C'est le cas de Profil, de
+Contact et de Recherche.
+
+Deux de ces grammaires réagissent à ce qui n'est pas encore écrit. Un socle de
+`vitrine` dont le titre est encore un `todo(...)` se dessine vide, cerclé de
+pointillés : une vitrine sans rien dedans doit se voir comme telle, pas se
+remplir de cadres. Et une `gallery` compte ses emplacements — « Album vide :
+trois emplacements en attente d'une image » — pour que trois cadres vides ne
+passent jamais pour trois photos.
 
 `barres` sépare exprès ce qui trace la barre de ce qui s'écrit au bout : les
 records d'athlétisme tracent l'allure moyenne, qui se compare d'une distance à
@@ -166,7 +177,14 @@ glissement, seulement des fondus très courts.
   des commandes qui marchent vraiment une fois l'app ouverte.
 - Aucun bouton décoratif : dans Réglages, le son est un vrai interrupteur, et
   les lignes dont la commande est ailleurs affichent où elle se trouve au lieu
-  d'une bascule morte.
+  d'une bascule morte. Dans la boutique, la mention de droite — là où une
+  boutique met le prix — dit ce qu'on peut faire aujourd'hui (« Ouvrir »,
+  « En cours », « Simulation », « Sans classement ») et n'est un lien que
+  quand il y en a un.
+- **Chaque app a la grammaire de son genre**, pas une mise en page générique :
+  Recherche est la fiche d'un document, Maths et Notes sont des carnets, Code
+  et Quant des boutiques, Vitrine une vitrine, Lectures une étagère, Album une
+  pellicule. C'est ce qui rend une app reconnaissable avant d'être lue.
 - La coquille (`components/device/DeviceShell.tsx`) ne se remonte jamais d'une
   page à l'autre : la dalle garde son état et l'ouverture peut s'animer depuis
   l'icône.

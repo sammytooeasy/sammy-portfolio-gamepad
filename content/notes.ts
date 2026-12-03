@@ -1,7 +1,10 @@
 import type { AppDef } from "./types";
 import { todo } from "./types";
 
-/** App 09 — Notes personnelles. Les textes : articles, analyses, réflexions. */
+/**
+ * App 09 — Notes personnelles. Un carnet daté : le numéro et la date en
+ * marge, le texte en regard.
+ */
 export const notes: AppDef = {
   slug: "notes",
   name: "Notes",
@@ -18,14 +21,15 @@ export const notes: AppDef = {
       lead: todo("une phrase sur ce que tu écris ici"),
     },
     {
-      kind: "cards",
+      kind: "carnet",
       title: "Textes",
+      legende: "Du plus ancien au plus récent.",
       items: [
         {
-          title: todo("titre du texte"),
-          meta: todo("date"),
-          subtitle: todo("catégorie : économie, mathématiques, lecture…"),
-          body: todo("le résumé en deux lignes"),
+          titre: todo("titre du texte"),
+          date: todo("date"),
+          source: todo("catégorie : économie, mathématiques, lecture…"),
+          corps: todo("le résumé en deux lignes"),
         },
       ],
     },

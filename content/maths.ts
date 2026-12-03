@@ -1,7 +1,10 @@
 import type { AppDef } from "./types";
 import { todo } from "./types";
 
-/** App 03 — Laboratoire de mathématiques. Démonstrations, notes et problèmes. */
+/**
+ * App 03 — Laboratoire de mathématiques. Deux carnets : celui des notes et
+ * celui des problèmes. Chaque page porte son numéro et sa source.
+ */
 export const maths: AppDef = {
   slug: "maths",
   name: "Maths",
@@ -21,35 +24,37 @@ export const maths: AppDef = {
         "Statistique",
         "Algèbre linéaire",
         "Analyse réelle",
-        "Calcul differentiel",
+        "Calcul différentiel",
         "Optimisation",
       ],
     },
     {
-      kind: "cards",
+      kind: "carnet",
       title: "Carnets",
+      legende: "Une page par sujet travaillé.",
       items: [
         {
-          title: todo("titre du carnet, par exemple « Convergence en loi : trois preuves »"),
-          subtitle: todo("domaine"),
-          body: todo("de quoi il traite, et ce que tu y demontres"),
+          titre: todo("titre du carnet, par exemple « Convergence en loi : trois preuves »"),
+          source: todo("domaine"),
+          corps: todo("de quoi il traite, et ce que tu y démontres"),
         },
       ],
     },
     {
-      kind: "cards",
-      title: "Problemes résolus",
+      kind: "carnet",
+      title: "Problèmes résolus",
+      legende: "L'énoncé, d'où il vient, et l'idée de la solution.",
       items: [
         {
-          title: todo("énoncé court du problème"),
-          meta: todo("source : concours, livre, cours"),
-          body: todo("l'idee de la solution"),
+          titre: todo("énoncé court du problème"),
+          source: todo("source : concours, livre, cours"),
+          corps: todo("l'idée de la solution"),
         },
       ],
     },
     {
       kind: "note",
-      body: "Le rendu des formules (KaTeX), la numerotation des énoncés et les visualisations interactives ne sont pas encore en place : c'est la prochaine couche de cette app.",
+      body: "Le rendu des formules (KaTeX), la numérotation des énoncés et les visualisations interactives ne sont pas encore en place : c'est la prochaine couche de cette app.",
     },
   ],
 };

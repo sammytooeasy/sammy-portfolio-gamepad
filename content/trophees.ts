@@ -2,8 +2,9 @@ import type { AppDef } from "./types";
 import { todo } from "./types";
 
 /**
- * App 11 — Vitrine. Les distinctions réellement obtenues, avec leur preuve.
- * Un trophee sans justificatif n'a rien à faire ici.
+ * App 11 — Vitrine. Les socles sont dessinés vides tant que rien n'a été
+ * obtenu : une vitrine qui n'a rien à montrer doit se voir comme telle.
+ * Une distinction sans justificatif n'a rien à faire ici.
  */
 export const trophees: AppDef = {
   slug: "trophees",
@@ -21,15 +22,24 @@ export const trophees: AppDef = {
       lead: "La vitrine est vide pour l'instant : elle ne se remplira que de distinctions réellement obtenues, chacune avec son justificatif.",
     },
     {
-      kind: "cards",
-      title: "Distinctions",
+      kind: "vitrine",
+      title: "Socles",
+      legende: "Un socle se remplit le jour où la distinction existe, pas avant.",
       items: [
         {
-          title: todo("intitulé exact de la distinction"),
-          subtitle: todo("organisme qui la décerne"),
-          meta: todo("date"),
+          titre: todo("intitulé exact de la distinction"),
+          decerne: todo("organisme qui la décerne"),
+          date: todo("date"),
+          preuve: todo("lien vers le résultat officiel, le certificat ou le classement"),
           statut: "prevu",
-          body: todo("le justificatif : lien vers le résultat officiel, le certificat, le classement"),
+        },
+        {
+          titre: todo("deuxième socle, si tu en as une autre"),
+          statut: "prevu",
+        },
+        {
+          titre: todo("troisième socle"),
+          statut: "prevu",
         },
       ],
     },

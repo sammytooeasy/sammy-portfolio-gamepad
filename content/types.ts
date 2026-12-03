@@ -143,6 +143,58 @@ export type ReglageItem = {
   commande?: string;
 };
 
+/**
+ * Une entrée de boutique : un logiciel, une expérience, une participation.
+ * `mention` occupe la place où une boutique met le prix — ici ce qu'on peut
+ * en faire aujourd'hui : « Voir le dépôt », « En cours », « Pas de classement ».
+ */
+export type ArticleItem = {
+  titre: Text;
+  sousTitre?: Text;
+  mention?: Text;
+  meta?: Text;
+  corps?: Text;
+  tags?: string[];
+  href?: string;
+  statut?: Preuve;
+};
+
+/** Une page de carnet : ce qui est écrit, d'où ça vient et quand. */
+export type PageItem = {
+  titre: Text;
+  source?: Text;
+  date?: Text;
+  corps?: Text;
+  tags?: string[];
+  statut?: Preuve;
+};
+
+/**
+ * Un emplacement de la vitrine. Un socle dont le titre est encore un
+ * `todo(...)` se dessine vide : une vitrine qui n'a rien à montrer doit se
+ * voir comme telle, pas se remplir de cadres en attente.
+ */
+export type SocleItem = {
+  titre: Text;
+  decerne?: Text;
+  date?: Text;
+  /** Le justificatif. Sans lui, la distinction n'a rien à faire ici. */
+  preuve?: Text;
+  href?: string;
+  statut?: Preuve;
+};
+
+/** Où en est une lecture. La tranche du livre en prend la couleur. */
+export type EtatLecture = "en-cours" | "termine" | "a-lire" | "abandonne";
+
+export type OuvrageItem = {
+  titre: Text;
+  auteur?: Text;
+  etat?: EtatLecture;
+  note?: Text;
+  statut?: Preuve;
+};
+
 export type Section =
   | { kind: "intro"; lead: Text; body?: Text; tags?: string[] }
   | { kind: "timeline"; title: string; items: TimelineItem[] }
@@ -153,6 +205,10 @@ export type Section =
   | { kind: "fiche"; titre: Text; sousTitre?: Text; groupes: FicheGroupe[] }
   | { kind: "barres"; title: string; legende?: string; items: BarreItem[] }
   | { kind: "reglages"; title: string; items: ReglageItem[] }
+  | { kind: "boutique"; title: string; legende?: string; items: ArticleItem[] }
+  | { kind: "carnet"; title: string; legende?: string; items: PageItem[] }
+  | { kind: "vitrine"; title: string; legende?: string; items: SocleItem[] }
+  | { kind: "etagere"; title: string; legende?: string; items: OuvrageItem[] }
   | { kind: "note"; body: Text }
   | { kind: "soon"; title: string; body: Text };
 

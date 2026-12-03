@@ -1,7 +1,10 @@
 import type { AppDef } from "./types";
 import { todo } from "./types";
 
-/** App 12 — Bibliothèque. Les livres et les articles lus, avec les notes. */
+/**
+ * App 12 — Bibliothèque. Une étagère : une tranche par ouvrage, dont la
+ * couleur dit où en est la lecture.
+ */
 export const lectures: AppDef = {
   slug: "lectures",
   name: "Lectures",
@@ -18,14 +21,25 @@ export const lectures: AppDef = {
       lead: todo("une phrase sur ta façon de lire et de prendre des notes"),
     },
     {
-      kind: "cards",
-      title: "En cours et terminés",
+      kind: "etagere",
+      title: "L'étagère",
+      legende: "La couleur de la tranche dit où en est la lecture.",
       items: [
         {
-          title: todo("titre du livre"),
-          subtitle: todo("auteur"),
-          meta: todo("statut : en cours, termine, abandonné"),
-          body: todo("ce que tu en retiens"),
+          titre: todo("titre du livre"),
+          auteur: todo("auteur"),
+          etat: "en-cours",
+          note: todo("ce que tu en retiens"),
+        },
+        {
+          titre: todo("un livre terminé"),
+          auteur: todo("auteur"),
+          etat: "termine",
+        },
+        {
+          titre: todo("un livre que tu veux lire"),
+          auteur: todo("auteur"),
+          etat: "a-lire",
         },
       ],
     },

@@ -2,9 +2,9 @@ import type { AppDef } from "./types";
 import { todo } from "./types";
 
 /**
- * App 06 — Laboratoire quantitatif. Modèles financiers et simulations. Une
- * simulation n'est pas une performance : les deux ne sont jamais confondues
- * ici.
+ * App 06 — Laboratoire quantitatif. Les expériences sont rangées comme les
+ * articles d'une boutique, et la mention de droite rappelle ce qu'elles sont :
+ * des simulations. Une simulation n'est pas une performance.
  */
 export const quant: AppDef = {
   slug: "quant",
@@ -14,7 +14,7 @@ export const quant: AppDef = {
   tint: "emeraude",
   tv: {
     headline: "Laboratoire quantitatif",
-    blurb: "Mathématiques financières et experiences chiffrees.",
+    blurb: "Mathématiques financières et expériences chiffrées.",
   },
   sections: [
     {
@@ -28,20 +28,25 @@ export const quant: AppDef = {
       ],
     },
     {
-      kind: "cards",
+      kind: "boutique",
       title: "Expériences",
+      legende:
+        "Tout ce qui figure ici est une simulation, et la mention de droite le répète à chaque ligne.",
       items: [
         {
-          title: todo("nom de l'expérience ou de la stratégie"),
-          subtitle: todo("source des données"),
+          titre: todo("nom de l'expérience ou de la stratégie"),
+          sousTitre: todo("source des données"),
+          mention: "Simulation",
           statut: "en-cours",
-          body: todo("hypothèses, méthode mathematique, frais pris en compte, validation, limites"),
+          corps: todo(
+            "hypothèses, méthode mathématique, frais pris en compte, validation, limites",
+          ),
         },
       ],
     },
     {
       kind: "note",
-      body: "Aucune performance de trading réelle n'est présentée sur ce site. Tout ce qui apparaitra ici sera une simulation, et sera indiqué comme telle avec ses hypothèses.",
+      body: "Aucune performance de trading réelle n'est présentée sur ce site. Tout ce qui apparaîtra ici sera une simulation, et sera indiqué comme telle avec ses hypothèses.",
     },
   ],
 };

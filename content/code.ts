@@ -2,8 +2,9 @@ import type { AppDef } from "./types";
 import { todo } from "./types";
 
 /**
- * App 05 — Atelier de développement. Les projets logiciels, chacun avec son
- * problème, sa méthode et ses limites.
+ * App 05 — Atelier de développement. Les projets sont rangés comme les
+ * logiciels d'une boutique : ce que c'est, et ce qu'on peut en faire
+ * aujourd'hui. Un projet qui ne se visite pas encore le dit.
  */
 export const code: AppDef = {
   slug: "code",
@@ -22,28 +23,35 @@ export const code: AppDef = {
       tags: ["Python", "R"],
     },
     {
-      kind: "cards",
+      kind: "boutique",
       title: "Projets",
+      legende: "La mention de droite dit ce qui est visitable, pas ce qui est promis.",
       items: [
         {
-          title: todo("nom du projet"),
-          subtitle: todo("le problème qu'il résout"),
+          titre: todo("nom du projet"),
+          sousTitre: todo("le problème qu'il résout"),
           meta: todo("année"),
+          mention: "En cours",
           statut: "en-cours",
-          body: todo("ta contribution, l'approche technique, les résultats, les limites"),
+          corps: todo("ta contribution, l'approche technique, les résultats, les limites"),
         },
       ],
     },
     {
-      kind: "links",
+      kind: "boutique",
       title: "Dépôts",
       items: [
-        { label: "GitHub", value: "github.com/sammytooeasy", href: "https://github.com/sammytooeasy" },
+        {
+          titre: "GitHub",
+          sousTitre: "github.com/sammytooeasy",
+          mention: "Ouvrir",
+          href: "https://github.com/sammytooeasy",
+        },
       ],
     },
     {
       kind: "note",
-      body: "La reprise automatique des depots publics GitHub et les démonstrations interactives ne sont pas encore branchées.",
+      body: "La reprise automatique des dépôts publics GitHub et les démonstrations interactives ne sont pas encore branchées.",
     },
   ],
 };
