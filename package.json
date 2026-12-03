@@ -6,7 +6,10 @@
     "dev": "next dev -p 3210",
     "build": "next build",
     "start": "next start -p 3210",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "playwright test",
+    "test:visuel": "playwright test visuel --update-snapshots",
+    "test:rapport": "playwright show-report"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -19,6 +22,7 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

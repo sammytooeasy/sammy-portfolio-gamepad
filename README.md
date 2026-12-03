@@ -343,6 +343,60 @@ glissement, seulement des fondus très courts.
   demande, sans changer ce qui est rendu.
 - La météo vient d'**Open-Meteo**, sans clé ni compte.
 
+## Les tests
+
+```bash
+npm test
+```
+
+Playwright construit le site, le sert, et le pilote dans un vrai Chromium.
+C'est la première fois que ce projet s'exécute dans un navigateur qui **dessine
+vraiment** : le panneau dans lequel il a été construit ne délivre aucune image
+d'animation et force « mouvement réduit ». La suite voit donc ce que je n'ai
+jamais vu — la séquence d'allumage se jouer, les tuiles cascader, la boucle de
+la manette tourner d'elle-même.
+
+Soixante et onze tests, en deux formats d'écran : 1180 × 760 et un téléphone.
+
+| Fichier | Ce qu'il tient |
+|---|---|
+| `routes.spec.ts` | la racine mène à l'anglais, les deux langues s'annoncent et se citent, les trente pages répondent, les quinze liens sont dans le HTML |
+| `console.spec.ts` | l'allumage se joue et avale les commandes, le menu HOME garde le clavier, la veille bloque la navigation, l'écran de lancement s'intercale |
+| `honnetete.spec.ts` | l'inventaire compte juste, les deux langues montrent autant de trous, la vitrine est vide, aucun texte ne se rend en `[object Object]` |
+| `place-manette.spec.ts` | un jeton par app, l'app la plus écrite plus près du centre que la moins écrite, et une manette simulée qui déplace, ouvre et appelle le menu HOME |
+| `visuel.spec.ts` | seize captures de référence |
+
+### Ce que « comparaison visuelle » veut dire ici
+
+**Rien n'est comparé avec une console du commerce.** Aucune capture d'un
+système existant n'entre dans ce dépôt. `visuel.spec.ts` compare les écrans du
+site **avec eux-mêmes**, tels qu'ils étaient à la dernière mise à jour des
+références : il attrape le changement qu'on n'a pas voulu, celui qui se glisse
+à côté de celui qu'on voulait. Pour accepter un changement voulu :
+
+```bash
+npm run test:visuel
+```
+
+On ne photographie que la dalle, pas la page : la coque en volume est rendue
+par la carte graphique, donc ses pixels varient d'une machine à l'autre sans
+que rien n'ait changé. L'heure, la date et la météo sont masquées — une
+référence qui périme toutes les minutes ne sert à rien.
+
+### Trois choses apprises en écrivant ces tests
+
+- **Deux travailleurs, pas huit.** Chaque test ouvre un appareil complet avec
+  son contexte WebGL. Mesuré : un test qui passe en 227 ms seul expire à huit
+  en parallèle. Les échecs étaient des délais, pas des défauts.
+- **On n'active pas un jeton de la place à la souris.** Déplacer le pointeur
+  fait basculer la manette entière — c'est voulu —, donc tout ce que porte la
+  dalle bouge, et Playwright refuse de cliquer une cible qui n'est pas
+  immobile deux images de suite. Le test l'active au clavier, ce qui vérifie
+  en prime que les jetons sont atteignables sans souris.
+- **La touche qui saute l'allumage ne doit rien faire d'autre.** L'outillage
+  appuyait sur Échap ; quand la séquence était déjà finie, Échap quittait
+  l'app et les tests comptaient sur la mauvaise page. C'est Maj désormais.
+
 ## Documents
 
 - `docs/banc-dessai.md` — ce qui a été regardé avant de coder, et ce qui en a

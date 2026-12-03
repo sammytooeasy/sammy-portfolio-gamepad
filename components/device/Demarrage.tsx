@@ -143,7 +143,10 @@ export function Demarrage() {
   const mots = useMots();
 
   useEffetAvantPeinture(() => {
-    demarrerUneFois(pathname !== "/");
+    // Court seulement si le visiteur a suivi un lien direct vers une app.
+    // L'adresse porte la langue en premier — /en, /fr/profil —, donc c'est le
+    // deuxième segment qui dit si une app est demandée, pas la racine.
+    demarrerUneFois((pathname.split("/")[2] ?? "") !== "");
   }, [pathname]);
 
   // N'importe quelle touche saute la séquence. En capture, pour passer devant
