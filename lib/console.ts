@@ -24,6 +24,7 @@ export const ETATS = [
   "salut",
   // L'usage.
   "menu",
+  "place",
   "lancement",
   "app",
   // Ce qui se pose par-dessus l'usage.
@@ -47,6 +48,7 @@ export type Morceaux = {
   menuHome: boolean;
   enLancement: boolean;
   slugOuvert: string | null;
+  placeOuverte: boolean;
 };
 
 /**
@@ -62,6 +64,7 @@ export function etatConsole(morceaux: Morceaux): Etat {
   if (morceaux.enVeille) return "veille";
   if (morceaux.menuHome) return "home";
   if (morceaux.enLancement) return "lancement";
+  if (morceaux.placeOuverte && !morceaux.slugOuvert) return "place";
   return morceaux.slugOuvert ? "app" : "menu";
 }
 
@@ -74,8 +77,9 @@ export function etatConsole(morceaux: Morceaux): Etat {
  * — `home` : le bouton HOME et la touche H.
  * — `ouvrir` : lancer une app.
  * — `naviguer` : la croix, le stick, les flèches, valider, revenir.
+ * — `place` : ouvrir ou refermer la place.
  */
-export type Commande = "dormir" | "home" | "ouvrir" | "naviguer";
+export type Commande = "dormir" | "home" | "ouvrir" | "naviguer" | "place";
 
 const TABLE: Record<Etat, readonly Commande[]> = {
   // Pendant l'allumage, rien ne répond : la seule sortie est de sauter la
@@ -86,7 +90,9 @@ const TABLE: Record<Etat, readonly Commande[]> = {
   controles: [],
   salut: [],
 
-  menu: ["dormir", "home", "ouvrir", "naviguer"],
+  menu: ["dormir", "home", "ouvrir", "naviguer", "place"],
+  // Sur la place, on ouvre une app en touchant son jeton, et on en ressort.
+  place: ["dormir", "home", "ouvrir", "place"],
   // Pendant le lancement l'app arrive : on ne la double pas d'une autre.
   lancement: ["dormir"],
   app: ["dormir", "home", "naviguer"],

@@ -124,6 +124,22 @@ body {
   animation: derive 26s ease-in-out infinite;
 }
 
+/* Les jetons de la place respirent, sans jamais quitter leur anneau. */
+@keyframes derive-place {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+.derive-place {
+  animation: derive-place 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -74,3 +74,37 @@ function compterTodo(valeur: unknown): number {
  * l'allumage : mieux vaut un chiffre juste qu'un site qui se prétend fini.
  */
 export const nbACompleter = apps.reduce((total, app) => total + compterTodo(app), 0);
+
+/**
+ * Ce qui est écrit dans une app, et ce qui ne l'est pas encore.
+ *
+ * On ne compte que les champs que /content a marqués comme du contenu : un
+ * `duo(...)` ou un `fr(...)` est écrit, un `todo(...)` ne l'est pas. Une
+ * chaîne nue — « Python », un slug, une adresse — n'est ni l'un ni l'autre :
+ * elle ne dit rien sur l'avancement, donc elle ne pèse pas dans la mesure.
+ */
+export type Remplissage = { ecrits: number; aEcrire: number; part: number };
+
+function mesurer(valeur: unknown): { ecrits: number; aEcrire: number } {
+  if (Array.isArray(valeur)) {
+    return valeur.reduce<{ ecrits: number; aEcrire: number }>(
+      (total, element) => {
+        const part = mesurer(element);
+        return { ecrits: total.ecrits + part.ecrits, aEcrire: total.aEcrire + part.aEcrire };
+      },
+      { ecrits: 0, aEcrire: 0 },
+    );
+  }
+  if (valeur !== null && typeof valeur === "object") {
+    if ("todo" in valeur) return { ecrits: 0, aEcrire: 1 };
+    if ("fr" in valeur) return { ecrits: 1, aEcrire: 0 };
+    return mesurer(Object.values(valeur));
+  }
+  return { ecrits: 0, aEcrire: 0 };
+}
+
+export function remplissage(app: AppDef): Remplissage {
+  const { ecrits, aEcrire } = mesurer(app);
+  const somme = ecrits + aEcrire;
+  return { ecrits, aEcrire, part: somme === 0 ? 0 : ecrits / somme };
+}

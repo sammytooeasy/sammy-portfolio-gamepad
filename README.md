@@ -186,6 +186,25 @@ glissement, seulement des fondus très courts.
   premier affichage.
 - Le canevas est en **rendu à la demande** : il ne dessine que pendant le
   balancement, et s'arrête dès que la page est au repos.
+- **La place** (`components/home/Place.tsx`) est une carte de ce qui est
+  écrit. Une console affichait là une foule de personnages portant ce que les
+  joueurs disaient de chaque jeu ; ici il n'y a ni joueurs ni foule, et en
+  inventer serait fabriquer une activité qui n'existe pas. La place est donc
+  peuplée par le contenu lui-même : un jeton par app, et **sa distance au
+  centre est la part de l'app qui est réellement écrite**. Les apps nourries
+  viennent devant, grandes et vives ; celles qui n'ont encore que des
+  « à compléter » dérivent au bord, pâles et petites. C'est la seule vue du
+  site qui montre son propre avancement d'un coup d'œil, et elle ne peut pas
+  mentir : `remplissage()` compte les champs de /content — un `duo` ou un `fr`
+  est écrit, un `todo` ne l'est pas —, elle ne les décrit pas.
+- La place donne enfin un écran au bloc `tv` de chaque app, écrit depuis le
+  début dans /content et que rien n'affichait : la bulle du jeton survolé
+  porte son titre, sa phrase, et le compte écrit / à écrire.
+- Les quinze jetons sont posés à **l'angle d'or**, comme les graines d'un
+  tournesol : ils ne se superposent pas et ne forment aucune rangée visible,
+  sans qu'on écrive quinze positions à la main. L'anneau s'étire dans le sens
+  le plus long de la dalle — X en paysage, Y en portrait — pour la remplir au
+  lieu d'y tracer un cercle perdu au milieu.
 - **Un seul état** (`lib/console.ts`). L'appareil avait quatre morceaux d'état
   indépendants — l'étape du démarrage, la veille, le menu HOME, le lancement —
   et l'écran s'en sortait par des `z-index` : chaque voile décidait seul de se
@@ -196,9 +215,9 @@ glissement, seulement des fondus très courts.
   avant tout, puis la veille, puis le menu HOME, puis le lancement, puis l'app
   ou le menu. Les voiles ne décident plus rien, ils s'affichent dans l'état qui
   est le leur. L'état courant est posé sur la dalle en `data-etat`.
-- **Dix états**, pas quinze : `eteint`, `eveil`, `marque`, `controles`, `salut`
-  pour l'allumage ; `menu`, `lancement`, `app` pour l'usage ; `home` et
-  `veille` par-dessus. Je n'en ai pas inventé pour arriver à un compte rond —
+- **Onze états**, pas quinze : `eteint`, `eveil`, `marque`, `controles`, `salut`
+  pour l'allumage ; `menu`, `place`, `lancement`, `app` pour l'usage ; `home`
+  et `veille` par-dessus. Je n'en ai pas inventé pour arriver à un compte rond —
   un état qu'aucune commande n'atteint serait une décoration.
 - **La table des transitions est une garde, pas un commentaire.** Chaque
   commande — dormir, HOME, ouvrir, naviguer — consulte `permis()` avant d'agir,

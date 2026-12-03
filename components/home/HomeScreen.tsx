@@ -8,6 +8,7 @@ import { useMots } from "@/lib/mots";
 import { useNavigation } from "@/lib/navigation";
 import { AppIcon } from "./AppIcon";
 import { Dock } from "./Dock";
+import { Place } from "./Place";
 import { TopBar } from "./TopBar";
 
 /** Les grandes flèches translucides des bords, pour changer de page. */
@@ -87,6 +88,47 @@ function BoutonSon() {
   );
 }
 
+/**
+ * Le bouton de la place, dans le coin gauche, en face de celui du son. Ce
+ * sont les deux seules commandes de la dalle ; les autres sont sur la coque.
+ */
+function BoutonPlace() {
+  const { etat, basculerPlace } = useNavigation();
+  const mots = useMots();
+  const ouverte = etat === "place";
+
+  return (
+    <button
+      type="button"
+      onClick={basculerPlace}
+      aria-pressed={ouverte}
+      aria-label={ouverte ? mots.fermerPlace : mots.ouvrirPlace}
+      className="absolute bottom-[3%] left-[2.5%] z-30 flex aspect-square w-[clamp(26px,5cqw,48px)]
+        items-center justify-center rounded-full border border-[color:var(--menu-tuile-bord)]
+        bg-[color:var(--menu-tuile-fond)] text-[color:var(--menu-texte)]
+        shadow-[var(--menu-tuile-ombre)] backdrop-blur-[var(--menu-tuile-flou)]
+        transition-transform duration-150 hover:scale-105 active:scale-95"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[54%] w-[54%]">
+        <ellipse
+          cx="12"
+          cy="12"
+          rx="9"
+          ry="6.4"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          opacity="0.55"
+        />
+        <circle cx="12" cy="12" r="2.3" fill="currentColor" />
+        <circle cx="4.8" cy="10.2" r="1.5" fill="currentColor" opacity="0.7" />
+        <circle cx="18.6" cy="14.4" r="1.5" fill="currentColor" opacity="0.7" />
+        <circle cx="15.2" cy="7.4" r="1.2" fill="currentColor" opacity="0.5" />
+      </svg>
+    </button>
+  );
+}
+
 const glissement = 54;
 
 /**
@@ -133,12 +175,14 @@ const bordures: Variants = {
  * haut, le dock en bas : la grille garde toute la hauteur pour elle.
  */
 export function HomeScreen() {
-  const { appsDeLaPage, page, curseur, gesteManette, sensPage } = useNavigation();
+  const { appsDeLaPage, page, curseur, gesteManette, sensPage, etat } = useNavigation();
 
   // Le menu attend la fin du démarrage pour se mettre en place : la cascade
   // des tuiles est la première chose qu'on voit quand le voile se lève, pas
   // quelque chose qui s'est déjà joué derrière lui.
-  const pret = useDemarrage() === "menu";
+  // La place prend la dalle : les tuiles, le bandeau et le dock s'effacent
+  // au lieu de rester dessous. C'est le même interrupteur que l'allumage.
+  const pret = useDemarrage() === "menu" && etat !== "place";
 
   // Le focus suit la croix et le stick : l'anneau de focus montre toujours la
   // sélection. On ne touche pas au focus quand c'est la souris qui bouge.
@@ -205,7 +249,9 @@ export function HomeScreen() {
         <Dock />
       </motion.div>
 
+      <BoutonPlace />
       <BoutonSon />
+      <Place />
     </div>
   );
 }

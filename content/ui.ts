@@ -110,6 +110,17 @@ export const UI = {
     "Écrit en français, pas encore traduit",
   ),
 
+  /* ------------------------------------------------------------- place */
+  place: duo("Plaza", "Place"),
+  placeLegende: duo(
+    "One token per app. The closer to the centre, the more of it is actually written.",
+    "Un jeton par app. Plus il est proche du centre, plus l'app est réellement écrite.",
+  ),
+  placeEcrits: duo("written", "écrits"),
+  placeAEcrire: duo("to write", "à écrire"),
+  ouvrirPlace: duo("Open the plaza", "Ouvrir la place"),
+  fermerPlace: duo("Close the plaza", "Fermer la place"),
+
   /* ------------------------------------------------------------ apps */
   emplacementLibre: duo("empty slot", "emplacement libre"),
   albumVide: duo("Empty album:", "Album vide :"),

@@ -59,6 +59,8 @@ export type Navigation = {
   basculerSon: () => void;
   /** L'état de la console, un seul, déduit de tous les morceaux. */
   etat: Etat;
+  /** La place, à la place du menu. */
+  basculerPlace: () => void;
   /** Le menu HOME, par-dessus ce qui est à l'écran. */
   menuHome: boolean;
   basculerMenuHome: () => void;
@@ -136,6 +138,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   const [sensPage, setSensPage] = useState<1 | -1>(1);
   const [enVeille, setEnVeille] = useState(false);
   const [menuHome, setMenuHome] = useState(false);
+  const [placeOuverte, setPlaceOuverte] = useState(false);
 
   /**
    * L'état de la console : un seul, déduit de tous les morceaux, avec la
@@ -149,6 +152,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     menuHome,
     enLancement: lancement !== null,
     slugOuvert,
+    placeOuverte,
   });
 
   /**
@@ -166,6 +170,15 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     debut: slugOuvert ? Date.now() : null,
     recents: slugOuvert ? [slugOuvert] : [],
   }));
+
+  /** La place : on y entre depuis le menu, on en sort par la même commande. */
+  const basculerPlace = useCallback(() => {
+    if (!permis(etat, "place")) return;
+    setPlaceOuverte((ouverte) => {
+      play(ouverte ? "back" : "page");
+      return !ouverte;
+    });
+  }, [etat]);
 
   const basculerMenuHome = useCallback(() => {
     if (!permis(etat, "home")) return;
@@ -219,6 +232,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   const ouvrir = useCallback(
     (slug: string) => {
       if (!permis(etat, "ouvrir")) return;
+      setPlaceOuverte(false);
       const index = apps.findIndex((app) => app.slug === slug);
       if (index < 0) return;
       setOrigine(mesurerIcone(slug));
@@ -427,6 +441,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     sonActif: son,
     basculerSon,
     etat,
+    basculerPlace,
     menuHome,
     basculerMenuHome,
     fermerMenuHome,
