@@ -155,14 +155,6 @@ export const UI = {
     "ou le bouton HOME de la coque ouvrent et referment ce menu",
   ),
 
-  /* --------------------------------------------------------------- 404 */
-  erreur404: duo("Error 404", "Erreur 404"),
-  pasCetteApp: duo("No such app", "Cette app n'existe pas"),
-  pasCetteAppDetail: duo(
-    "This address matches no icon on the home screen.",
-    "L'adresse ne correspond à aucune icône de l'écran d'accueil.",
-  ),
-  retourAccueil: duo("Back to the home screen", "Retour à l'accueil"),
 } as const satisfies Record<string, Duo>;
 
 export type MotCle = keyof typeof UI;

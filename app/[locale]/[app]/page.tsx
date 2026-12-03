@@ -12,6 +12,13 @@ export function generateStaticParams() {
   return LANGUES.flatMap((locale) => appSlugs.map((app) => ({ locale, app })));
 }
 
+/**
+ * Seules les trente pages de /content existent. Une adresse inconnue rend le
+ * 404 du cadre, pas le nôtre : la racine du site étant un segment dynamique
+ * — c'est ce qui permet à `<html lang>` de dire la bonne langue —, Next n'y
+ * cherche pas de `not-found.tsx`. On a préféré la langue juste sur toutes les
+ * pages à une page d'erreur habillée sur celles qui n'existent pas.
+ */
 export const dynamicParams = false;
 
 export async function generateMetadata({

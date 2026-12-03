@@ -9,13 +9,13 @@ import { useNavigation } from "@/lib/navigation";
  * la rallume. C'est ce que fait le bouton d'alimentation de la coque.
  */
 export function Sleep() {
-  const { enVeille, basculerVeille } = useNavigation();
+  const { etat, basculerVeille } = useNavigation();
   const reduit = useReducedMotion();
   const mots = useMots();
 
   return (
     <AnimatePresence>
-      {enVeille ? (
+      {etat === "veille" ? (
         <motion.button
           type="button"
           onClick={basculerVeille}

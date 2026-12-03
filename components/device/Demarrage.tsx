@@ -7,6 +7,7 @@ import { apps, nbACompleter, pageCount } from "@/content/apps";
 import { Txt } from "@/components/ui/Txt";
 import { profile } from "@/content/profile";
 import { useRendu } from "@/lib/affichage";
+import { estAllumage } from "@/lib/console";
 import { demarrerUneFois, finir, useDemarrage } from "@/lib/demarrage";
 import { useMots } from "@/lib/mots";
 import { useNavigation } from "@/lib/navigation";
@@ -135,6 +136,7 @@ function LigneLecture({ lecture, rang }: { lecture: Lecture; rang: number }) {
  */
 export function Demarrage() {
   const etape = useDemarrage();
+  const { etat } = useNavigation();
   const pathname = usePathname();
   const rendu = useRendu();
   const { sonActif } = useNavigation();
@@ -183,7 +185,7 @@ export function Demarrage() {
 
   return (
     <AnimatePresence>
-      {etape === "menu" ? null : (
+      {estAllumage(etat) ? (
         <motion.div
           key="demarrage"
           data-demarrage=""
@@ -293,7 +295,7 @@ export function Demarrage() {
             ) : null}
           </AnimatePresence>
         </motion.div>
-      )}
+      ) : null}
     </AnimatePresence>
   );
 }

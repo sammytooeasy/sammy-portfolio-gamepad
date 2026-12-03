@@ -186,6 +186,26 @@ glissement, seulement des fondus très courts.
   premier affichage.
 - Le canevas est en **rendu à la demande** : il ne dessine que pendant le
   balancement, et s'arrête dès que la page est au repos.
+- **Un seul état** (`lib/console.ts`). L'appareil avait quatre morceaux d'état
+  indépendants — l'étape du démarrage, la veille, le menu HOME, le lancement —
+  et l'écran s'en sortait par des `z-index` : chaque voile décidait seul de se
+  montrer, et c'est l'empilement qui tranchait. Ça cassait dès qu'on appuyait
+  sur Veille pendant l'allumage : l'appareil s'endormait **sous** le voile, et
+  on ne le découvrait qu'à la fin de la séquence. Désormais un seul état, calculé
+  à partir des morceaux, avec la priorité écrite une fois : l'allumage passe
+  avant tout, puis la veille, puis le menu HOME, puis le lancement, puis l'app
+  ou le menu. Les voiles ne décident plus rien, ils s'affichent dans l'état qui
+  est le leur. L'état courant est posé sur la dalle en `data-etat`.
+- **Dix états**, pas quinze : `eteint`, `eveil`, `marque`, `controles`, `salut`
+  pour l'allumage ; `menu`, `lancement`, `app` pour l'usage ; `home` et
+  `veille` par-dessus. Je n'en ai pas inventé pour arriver à un compte rond —
+  un état qu'aucune commande n'atteint serait une décoration.
+- **La table des transitions est une garde, pas un commentaire.** Chaque
+  commande — dormir, HOME, ouvrir, naviguer — consulte `permis()` avant d'agir,
+  donc une transition absente de la table ne peut pas arriver : le bouton
+  Veille ne répond pas pendant l'allumage, les flèches ne déplacent pas un
+  curseur invisible pendant la veille, et on ne lance pas une seconde app
+  pendant qu'une première arrive.
 - **Le démarrage** (`lib/demarrage.ts`, `components/device/Demarrage.tsx`) est
   une machine à états de cinq pas — éteint, éveil, marque, contrôles, salut —
   tenue hors de React pour trois raisons : le rendu serveur et le premier rendu

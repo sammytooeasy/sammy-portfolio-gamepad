@@ -92,12 +92,12 @@ function Commande({
  * le menu le dit plutôt que de laisser croire le contraire.
  */
 export function MenuHome() {
-  const { menuHome, fermerMenuHome, accueil, ouvrir, appOuverte, ouvertDepuis, recents } =
+  const { etat, fermerMenuHome, accueil, ouvrir, appOuverte, ouvertDepuis, recents } =
     useNavigation();
 
   return (
     <AnimatePresence>
-      {menuHome ? (
+      {etat === "home" ? (
         <Panneau
           key="menu-home"
           fermer={fermerMenuHome}

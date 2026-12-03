@@ -14,6 +14,8 @@ import {
 } from "react";
 import { APPS_PAR_PAGE, COLONNES, appBySlug, apps, pageCount } from "@/content/apps";
 import type { AppDef } from "@/content/types";
+import { etatConsole, permis, type Etat } from "./console";
+import { useDemarrage } from "./demarrage";
 import { chemin, langueDuChemin } from "./langue";
 import { resolveDock } from "./links";
 import { mouvementReduit } from "./motion";
@@ -55,6 +57,8 @@ export type Navigation = {
   sensPage: 1 | -1;
   sonActif: boolean;
   basculerSon: () => void;
+  /** L'état de la console, un seul, déduit de tous les morceaux. */
+  etat: Etat;
   /** Le menu HOME, par-dessus ce qui est à l'écran. */
   menuHome: boolean;
   basculerMenuHome: () => void;
@@ -134,6 +138,20 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   const [menuHome, setMenuHome] = useState(false);
 
   /**
+   * L'état de la console : un seul, déduit de tous les morceaux, avec la
+   * priorité écrite dans lib/console.ts et nulle part ailleurs. Les commandes
+   * le consultent avant d'agir, si bien qu'une transition absente de la table
+   * ne peut pas arriver — appuyer sur Veille pendant l'allumage, par exemple.
+   */
+  const etat = etatConsole({
+    demarrage: useDemarrage(),
+    enVeille,
+    menuHome,
+    enLancement: lancement !== null,
+    slugOuvert,
+  });
+
+  /**
    * Depuis quand l'app ouverte l'est, et les apps déjà ouvertes dans cet
    * onglet. Relevé au changement d'adresse, donc valable aussi pour une app
    * atteinte par un lien direct ou par le bouton retour du navigateur.
@@ -150,11 +168,12 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   }));
 
   const basculerMenuHome = useCallback(() => {
+    if (!permis(etat, "home")) return;
     setMenuHome((ouvert) => {
       play(ouvert ? "back" : "home");
       return !ouvert;
     });
-  }, []);
+  }, [etat]);
 
   const fermerMenuHome = useCallback(() => {
     setMenuHome((ouvert) => {
@@ -168,11 +187,12 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   const son = useSyncExternalStore(abonnerSon, sonActif, sonActifServeur);
 
   const basculerVeille = useCallback(() => {
+    if (!permis(etat, "dormir")) return;
     setEnVeille((actuelle) => {
       play(actuelle ? "home" : "back");
       return !actuelle;
     });
-  }, []);
+  }, [etat]);
 
   const appsDeLaPage = useMemo(
     () => apps.slice(page * APPS_PAR_PAGE, page * APPS_PAR_PAGE + APPS_PAR_PAGE),
@@ -198,6 +218,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
 
   const ouvrir = useCallback(
     (slug: string) => {
+      if (!permis(etat, "ouvrir")) return;
       const index = apps.findIndex((app) => app.slug === slug);
       if (index < 0) return;
       setOrigine(mesurerIcone(slug));
@@ -213,7 +234,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
       play("open");
       router.push(chemin(langue, slug));
     },
-    [langue, router],
+    [etat, langue, router],
   );
 
   // Avec le menu HOME ouvert, B le referme au lieu de quitter l'app : c'est
@@ -238,6 +259,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   // Sur l'accueil la croix déplace la sélection ; dans une app elle fait défiler.
   const deplacer = useCallback(
     (direction: Direction) => {
+      if (!permis(etat, "naviguer")) return;
       if (slugOuvert) {
         const vue = document.getElementById("contenu-app");
         if (!vue) return;
@@ -308,10 +330,11 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
         return actuel;
       });
     },
-    [allerPage, dock.length, page, slugOuvert],
+    [allerPage, dock.length, etat, page, slugOuvert],
   );
 
   const valider = useCallback(() => {
+    if (!permis(etat, "naviguer")) return;
     if (slugOuvert) return;
     if (curseur.zone === "grille") {
       const app = appsDeLaPage[curseur.index];
@@ -326,7 +349,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     play("open");
     if (cible.externe) window.open(cible.href, "_blank", "noopener,noreferrer");
     else window.location.href = cible.href;
-  }, [appsDeLaPage, curseur, dock, ouvrir, slugOuvert]);
+  }, [appsDeLaPage, curseur, dock, etat, ouvrir, slugOuvert]);
 
   // Les mêmes actions au clavier qu'avec les boutons de la manette. Le ref
   // garde la dernière version des actions sans réinstaller l'écouteur.
@@ -403,6 +426,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     sensPage,
     sonActif: son,
     basculerSon,
+    etat,
     menuHome,
     basculerMenuHome,
     fermerMenuHome,

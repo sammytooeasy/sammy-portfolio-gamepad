@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { profile } from "@/content/profile";
 import { useMots } from "@/lib/mots";
+import { useNavigation } from "@/lib/navigation";
 import { usePiste } from "@/lib/piste";
 import { Dpad } from "./Dpad";
 import { FaceButtons } from "./FaceButtons";
@@ -22,6 +23,7 @@ import { SystemRow } from "./SystemRow";
 export function GamePadPlat({ children }: { children: ReactNode }) {
   const piste = usePiste();
   const mots = useMots();
+  const { etat } = useNavigation();
 
   return (
     <div className="relative z-10 h-full w-full md:h-auto md:w-[min(94vw,1320px,168vh)]">
@@ -99,6 +101,7 @@ export function GamePadPlat({ children }: { children: ReactNode }) {
             <div
               id="dalle-tactile"
               data-piste={piste}
+              data-etat={etat}
               className="glass @container relative min-h-0 flex-1 overflow-hidden bg-screen md:absolute md:inset-[1.1%] md:flex-none md:rounded-[1%]"
             >
               <ContenuDalle>{children}</ContenuDalle>

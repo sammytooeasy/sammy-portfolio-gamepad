@@ -151,6 +151,7 @@ export function GamePad({ children }: { children: ReactNode }) {
         <div
           id="dalle-tactile"
           data-piste={piste}
+          data-etat={navigation.etat}
           className="glass @container pointer-events-auto absolute top-1/2 left-1/2 overflow-hidden"
           style={{
             width: VUE.largeur,

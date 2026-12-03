@@ -32,7 +32,7 @@ const PLAFOND = 2200;
  * prétend pas connaître un pourcentage qu'elle n'a pas.
  */
 export function Lancement() {
-  const { lancement, slugOuvert, origine, finirLancement } = useNavigation();
+  const { etat, lancement, slugOuvert, origine, finirLancement } = useNavigation();
 
   useEffect(() => {
     if (!lancement) return;
@@ -48,7 +48,7 @@ export function Lancement() {
 
   return (
     <AnimatePresence>
-      {lancement && app ? (
+      {etat === "lancement" && lancement && app ? (
         <Voile key={lancement.slug + lancement.debut} slug={app.slug} origine={origine} />
       ) : null}
     </AnimatePresence>
