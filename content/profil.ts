@@ -1,5 +1,5 @@
 import type { AppDef } from "./types";
-import { todo } from "./types";
+import { duo, todo } from "./types";
 
 /**
  * App 01 — Profil. La fiche d'identité du système : la vignette et les
@@ -7,55 +7,72 @@ import { todo } from "./types";
  */
 export const profil: AppDef = {
   slug: "profil",
-  name: "Profil",
-  tagline: "Qui tient la manette",
+  name: duo("Profile", "Profil"),
+  tagline: duo("Who holds the controller", "Qui tient la manette"),
   icon: "mii",
   tint: "cobalt",
   coque: "fiche",
   tv: {
     headline: "Sammy Touil",
-    blurb: "Étudiant français en économie et gestion, venu d'une CPGE ECG.",
+    blurb: duo(
+      "French student in economics and management, out of a CPGE preparatory class.",
+      "Étudiant français en économie et gestion, venu d'une CPGE ECG.",
+    ),
   },
   sections: [
     {
       kind: "fiche",
       titre: "Sammy Touil",
-      sousTitre: "Étudiant en économie et gestion",
+      sousTitre: duo(
+        "Student in economics and management",
+        "Étudiant en économie et gestion",
+      ),
       groupes: [
         {
-          titre: "Identité",
+          titre: duo("Identity", "Identité"),
           lignes: [
-            { label: "Nom", valeur: "Sammy Touil", icone: "mii" },
+            { label: duo("Name", "Nom"), valeur: "Sammy Touil", icone: "mii" },
             {
-              label: "Formation",
-              valeur: "Licence Économie et Gestion",
+              label: duo("Course", "Formation"),
+              valeur: duo("BSc in Economics and Management", "Licence Économie et Gestion"),
               icone: "toque",
               statut: "declare",
             },
             {
-              label: "Avant",
-              valeur: "CPGE ECG, maths et économie",
+              label: duo("Before that", "Avant"),
+              valeur: duo(
+                "CPGE ECG, mathematics and economics",
+                "CPGE ECG, maths et économie",
+              ),
               icone: "frise",
               statut: "declare",
             },
-            { label: "Ville", valeur: todo("la ville où tu étudies") },
+            { label: duo("City", "Ville"), valeur: todo("la ville où tu étudies") },
           ],
         },
         {
-          titre: "Travaux",
+          titre: duo("Work", "Travaux"),
           lignes: [
             {
-              label: "Recherche",
-              valeur: "Économétrie du comportement électoral",
+              label: duo("Research", "Recherche"),
+              valeur: duo(
+                "Econometrics of electoral behaviour",
+                "Économétrie du comportement électoral",
+              ),
               icone: "noeuds",
               statut: "en-cours",
             },
-            { label: "Code", valeur: "Python, R", icone: "terminal" },
-            { label: "Course", valeur: "Demi-fond et fond", icone: "chrono", statut: "declare" },
+            { label: duo("Code", "Code"), valeur: "Python, R", icone: "terminal" },
+            {
+              label: duo("Running", "Course"),
+              valeur: duo("Middle distance and distance", "Demi-fond et fond"),
+              icone: "chrono",
+              statut: "declare",
+            },
           ],
         },
         {
-          titre: "Liens",
+          titre: duo("Links", "Liens"),
           lignes: [
             {
               label: "GitHub",
@@ -63,30 +80,47 @@ export const profil: AppDef = {
               icone: "terminal",
               href: "https://github.com/sammytooeasy",
             },
-            { label: "CV", valeur: todo("dépose le PDF dans /public et mets le lien ici") },
+            {
+              label: "CV",
+              valeur: todo("dépose le PDF dans /public et mets le lien ici"),
+            },
           ],
         },
       ],
     },
     {
       kind: "intro",
-      lead: "Je travaille les mathématiques, l'informatique, l'économie et la finance quantitative.",
-      body: "Ce site est le carnet de ce que j'apprends et de ce que je construis. Ce qui n'y est pas encore écrit est marqué comme tel, et rien n'y est présenté comme acquis avant de l'être.",
-      tags: ["Mathématiques", "Informatique", "Économie", "Finance quantitative"],
+      lead: duo(
+        "I work on mathematics, computer science, economics and quantitative finance.",
+        "Je travaille les mathématiques, l'informatique, l'économie et la finance quantitative.",
+      ),
+      body: duo(
+        "This site is the notebook of what I am learning and building. What is not written yet is marked as such, and nothing is presented as settled before it is.",
+        "Ce site est le carnet de ce que j'apprends et de ce que je construis. Ce qui n'y est pas encore écrit est marqué comme tel, et rien n'y est présenté comme acquis avant de l'être.",
+      ),
+      tags: [
+        duo("Mathematics", "Mathématiques"),
+        duo("Computer science", "Informatique"),
+        duo("Economics", "Économie"),
+        duo("Quantitative finance", "Finance quantitative"),
+      ],
     },
     {
       kind: "timeline",
-      title: "Parcours",
+      title: duo("Track", "Parcours"),
       items: [
         {
-          title: "Licence Économie et Gestion",
+          title: duo("BSc in Economics and Management", "Licence Économie et Gestion"),
           statut: "declare",
           org: todo("l'université"),
           period: todo("années, par exemple 2026 — 2029"),
           body: todo("ce que tu y suis : matières principales, spécialisation visée"),
         },
         {
-          title: "CPGE ECG, mathématiques et économie",
+          title: duo(
+            "CPGE ECG, mathematics and economics",
+            "CPGE ECG, mathématiques et économie",
+          ),
           statut: "declare",
           org: todo("le lycée"),
           period: todo("années, par exemple 2024 — 2026"),
@@ -96,18 +130,24 @@ export const profil: AppDef = {
     },
     {
       kind: "cards",
-      title: "Ce que je travaille",
+      title: duo("What I work on", "Ce que je travaille"),
       items: [
-        { title: "Probabilités", subtitle: "Théorie et modèles" },
-        { title: "Statistique mathématique", subtitle: "Estimation, tests" },
-        { title: "Algèbre linéaire" },
-        { title: "Analyse réelle" },
-        { title: "Optimisation" },
-        { title: "Économétrie" },
-        { title: "Économie computationnelle" },
-        { title: "Apprentissage automatique" },
-        { title: "Finance quantitative" },
-        { title: "Modélisation mathématique" },
+        {
+          title: duo("Probability", "Probabilités"),
+          subtitle: duo("Theory and models", "Théorie et modèles"),
+        },
+        {
+          title: duo("Mathematical statistics", "Statistique mathématique"),
+          subtitle: duo("Estimation, testing", "Estimation, tests"),
+        },
+        { title: duo("Linear algebra", "Algèbre linéaire") },
+        { title: duo("Real analysis", "Analyse réelle") },
+        { title: duo("Optimisation", "Optimisation") },
+        { title: duo("Econometrics", "Économétrie") },
+        { title: duo("Computational economics", "Économie computationnelle") },
+        { title: duo("Machine learning", "Apprentissage automatique") },
+        { title: duo("Quantitative finance", "Finance quantitative") },
+        { title: duo("Mathematical modelling", "Modélisation mathématique") },
       ],
     },
   ],

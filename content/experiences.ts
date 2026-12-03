@@ -1,5 +1,5 @@
 import type { AppDef } from "./types";
-import { todo } from "./types";
+import { duo, todo } from "./types";
 
 /**
  * App 13 — Expériences. L'historique des missions, puis la fiche des
@@ -8,13 +8,16 @@ import { todo } from "./types";
  */
 export const experiences: AppDef = {
   slug: "experiences",
-  name: "Expériences",
-  tagline: "Stages, recherche, missions",
+  name: duo("Experience", "Expériences"),
+  tagline: duo("Internships, research, assignments", "Stages, recherche, missions"),
   icon: "mallette",
   tint: "graphite",
   tv: {
-    headline: "Expériences",
-    blurb: "Ce que j'ai fait, pour qui, et ce que ça a produit.",
+    headline: duo("Experience", "Expériences"),
+    blurb: duo(
+      "What I did, for whom, and what came out of it.",
+      "Ce que j'ai fait, pour qui, et ce que ça a produit.",
+    ),
   },
   sections: [
     {
@@ -23,7 +26,7 @@ export const experiences: AppDef = {
     },
     {
       kind: "timeline",
-      title: "Historique",
+      title: duo("History", "Historique"),
       items: [
         {
           title: todo("intitulé du poste"),
@@ -37,22 +40,40 @@ export const experiences: AppDef = {
     },
     {
       kind: "fiche",
-      titre: "Compétences",
-      sousTitre: "Le niveau annoncé est celui que je me donne, pas une certification.",
+      titre: duo("Skills", "Compétences"),
+      sousTitre: duo(
+        "The level stated is the one I give myself, not a certification.",
+        "Le niveau annoncé est celui que je me donne, pas une certification.",
+      ),
       groupes: [
         {
-          titre: "Techniques",
+          titre: duo("Technical", "Techniques"),
           lignes: [
-            { label: "Python", valeur: todo("à quel niveau tu te situes honnêtement"), icone: "terminal" },
-            { label: "R", valeur: todo("à quel niveau tu te situes honnêtement"), icone: "terminal" },
-            { label: "Économétrie", valeur: todo("à quel niveau"), icone: "courbe" },
+            {
+              label: "Python",
+              valeur: todo("à quel niveau tu te situes honnêtement"),
+              icone: "terminal",
+            },
+            {
+              label: "R",
+              valeur: todo("à quel niveau tu te situes honnêtement"),
+              icone: "terminal",
+            },
+            {
+              label: duo("Econometrics", "Économétrie"),
+              valeur: todo("à quel niveau"),
+              icone: "courbe",
+            },
           ],
         },
         {
-          titre: "Langues",
+          titre: duo("Languages", "Langues"),
           lignes: [
-            { label: "Français", valeur: todo("langue maternelle ?") },
-            { label: "Anglais", valeur: todo("niveau, et le test s'il existe vraiment") },
+            { label: duo("French", "Français"), valeur: todo("langue maternelle ?") },
+            {
+              label: duo("English", "Anglais"),
+              valeur: todo("niveau, et le test s'il existe vraiment"),
+            },
           ],
         },
       ],

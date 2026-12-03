@@ -1,5 +1,5 @@
 import type { AppDef } from "./types";
-import { todo } from "./types";
+import { duo, todo } from "./types";
 
 /**
  * App 08 — Club d'athlétisme. Records personnels et courses. Les temps
@@ -8,25 +8,33 @@ import { todo } from "./types";
  */
 export const athletisme: AppDef = {
   slug: "athletisme",
-  name: "Athlétisme",
-  tagline: "Records et courses",
+  name: duo("Running", "Athlétisme"),
+  tagline: duo("Personal bests and races", "Records et courses"),
   icon: "chrono",
   tint: "corail",
   tv: {
-    headline: "Club d'athlétisme",
-    blurb: "Demi-fond et fond.",
+    headline: duo("Running club", "Club d'athlétisme"),
+    blurb: duo("Middle distance and distance.", "Demi-fond et fond."),
   },
   sections: [
     {
       kind: "intro",
-      lead: "Records personnels sur piste et sur route.",
-      body: "Temps rapportés par mes soins. Les liens vers les résultats officiels s'ajouteront course par course.",
+      lead: duo(
+        "Personal bests, on the track and on the road.",
+        "Records personnels sur piste et sur route.",
+      ),
+      body: duo(
+        "Times reported by me. Links to official results will be added race by race.",
+        "Temps rapportés par mes soins. Les liens vers les résultats officiels s'ajouteront course par course.",
+      ),
     },
     {
       kind: "barres",
-      title: "Records personnels",
-      legende:
+      title: duo("Personal bests", "Records personnels"),
+      legende: duo(
+        "The bar shows the average pace of each best, from 0 to 24 km/h, so that distances can be compared; the figure at the end is the time. Times reported by me.",
         "La barre donne l'allure moyenne du record, de 0 à 24 km/h, pour que les distances se comparent ; le chiffre au bout est le temps. Temps rapportés par mes soins.",
+      ),
       items: [
         // Allures calculées depuis les temps : 800 / 131,9 s, 1500 / 268,54 s,
         // 3000 / 595 s et 10 000 / 2310 s, converties en km/h.
@@ -38,7 +46,7 @@ export const athletisme: AppDef = {
     },
     {
       kind: "cards",
-      title: "Courses",
+      title: duo("Races", "Courses"),
       items: [
         {
           title: todo("nom de la course"),
@@ -51,7 +59,10 @@ export const athletisme: AppDef = {
     },
     {
       kind: "note",
-      body: "Les courbes d'évolution par distance et le filtre piste / route / cross arriveront quand il y aura une série de courses a tracer.",
+      body: duo(
+        "Progression curves per distance, and a track / road / cross-country filter, will come once there is a series of races to plot.",
+        "Les courbes d'évolution par distance et le filtre piste / route / cross arriveront quand il y aura une série de courses à tracer.",
+      ),
     },
   ],
 };

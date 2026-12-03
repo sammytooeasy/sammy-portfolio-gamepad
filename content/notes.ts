@@ -1,5 +1,5 @@
 import type { AppDef } from "./types";
-import { todo } from "./types";
+import { duo, todo } from "./types";
 
 /**
  * App 09 — Notes personnelles. Un carnet daté : le numéro et la date en
@@ -7,13 +7,16 @@ import { todo } from "./types";
  */
 export const notes: AppDef = {
   slug: "notes",
-  name: "Notes",
-  tagline: "Articles et réflexions",
+  name: duo("Notes", "Notes"),
+  tagline: duo("Essays and notes", "Articles et réflexions"),
   icon: "plume",
   tint: "sable",
   tv: {
-    headline: "Notes personnelles",
-    blurb: "Ce que j'écris quand je comprends quelque chose.",
+    headline: duo("Personal notes", "Notes personnelles"),
+    blurb: duo(
+      "What I write when something finally makes sense.",
+      "Ce que j'écris quand je comprends quelque chose.",
+    ),
   },
   sections: [
     {
@@ -22,8 +25,8 @@ export const notes: AppDef = {
     },
     {
       kind: "carnet",
-      title: "Textes",
-      legende: "Du plus ancien au plus récent.",
+      title: duo("Texts", "Textes"),
+      legende: duo("Oldest first.", "Du plus ancien au plus récent."),
       items: [
         {
           titre: todo("titre du texte"),
@@ -35,7 +38,10 @@ export const notes: AppDef = {
     },
     {
       kind: "note",
-      body: "La recherche, les étiquettes, le temps de lecture, le sommaire, les formules et la coloration du code arriveront avec le passage des textes en MDX.",
+      body: duo(
+        "Search, tags, reading time, a table of contents, formulas and code highlighting will come when the texts move to MDX.",
+        "La recherche, les étiquettes, le temps de lecture, le sommaire, les formules et la coloration du code arriveront avec le passage des textes en MDX.",
+      ),
     },
   ],
 };

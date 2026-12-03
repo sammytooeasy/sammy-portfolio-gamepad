@@ -1,5 +1,5 @@
 import type { AppDef } from "./types";
-import { todo } from "./types";
+import { duo, todo } from "./types";
 
 /**
  * App 10 — Album. Les photos réelles, à déposer dans /public/photos. Aucune
@@ -8,13 +8,13 @@ import { todo } from "./types";
  */
 export const photos: AppDef = {
   slug: "photos",
-  name: "Album",
-  tagline: "Ce qui s'est vraiment passé",
+  name: duo("Album", "Album"),
+  tagline: duo("What actually happened", "Ce qui s'est vraiment passé"),
   icon: "paysage",
   tint: "ocean",
   tv: {
-    headline: "Album",
-    blurb: "Événements, compétitions, courses.",
+    headline: duo("Album", "Album"),
+    blurb: duo("Events, contests, races.", "Événements, compétitions, courses."),
   },
   sections: [
     {
@@ -23,7 +23,7 @@ export const photos: AppDef = {
     },
     {
       kind: "gallery",
-      title: "Pellicule",
+      title: duo("Film", "Pellicule"),
       items: [
         { caption: todo("légende : quoi, où, quand"), ratio: "paysage" },
         { caption: todo("légende"), ratio: "carre" },
@@ -32,7 +32,10 @@ export const photos: AppDef = {
     },
     {
       kind: "note",
-      body: "Dépose tes images dans /public/photos, puis renseigne `src` sur l'emplacement correspondant dans content/photos.ts. Les albums, la navigation chronologique et le plein écran arriveront ensuite.",
+      body: duo(
+        "Drop your images in /public/photos, then fill in `src` on the matching slot in content/photos.ts. Albums, chronological browsing and full screen will come next.",
+        "Dépose tes images dans /public/photos, puis renseigne `src` sur l'emplacement correspondant dans content/photos.ts. Les albums, la navigation chronologique et le plein écran arriveront ensuite.",
+      ),
     },
   ],
 };

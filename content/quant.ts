@@ -1,5 +1,5 @@
 import type { AppDef } from "./types";
-import { todo } from "./types";
+import { duo, todo } from "./types";
 
 /**
  * App 06 — Laboratoire quantitatif. Les expériences sont rangées comme les
@@ -8,35 +8,40 @@ import { todo } from "./types";
  */
 export const quant: AppDef = {
   slug: "quant",
-  name: "Quant",
-  tagline: "Modèles, simulations, risque",
+  name: duo("Quant", "Quant"),
+  tagline: duo("Models, simulations, risk", "Modèles, simulations, risque"),
   icon: "courbe",
   tint: "emeraude",
   tv: {
-    headline: "Laboratoire quantitatif",
-    blurb: "Mathématiques financières et expériences chiffrées.",
+    headline: duo("Quantitative lab", "Laboratoire quantitatif"),
+    blurb: duo(
+      "Financial mathematics and numerical experiments.",
+      "Mathématiques financières et expériences chiffrées.",
+    ),
   },
   sections: [
     {
       kind: "intro",
       lead: todo("ce qui t'intéresse en finance quantitative, en une ou deux phrases"),
       tags: [
-        "Processus stochastiques",
-        "Optimisation de portefeuille",
+        duo("Stochastic processes", "Processus stochastiques"),
+        duo("Portfolio optimisation", "Optimisation de portefeuille"),
         "Monte-Carlo",
-        "Modélisation du risque",
+        duo("Risk modelling", "Modélisation du risque"),
       ],
     },
     {
       kind: "boutique",
-      title: "Expériences",
-      legende:
+      title: duo("Experiments", "Expériences"),
+      legende: duo(
+        "Everything listed here is a simulation, and the label on the right repeats it on every line.",
         "Tout ce qui figure ici est une simulation, et la mention de droite le répète à chaque ligne.",
+      ),
       items: [
         {
           titre: todo("nom de l'expérience ou de la stratégie"),
           sousTitre: todo("source des données"),
-          mention: "Simulation",
+          mention: duo("Simulation", "Simulation"),
           statut: "en-cours",
           corps: todo(
             "hypothèses, méthode mathématique, frais pris en compte, validation, limites",
@@ -46,7 +51,10 @@ export const quant: AppDef = {
     },
     {
       kind: "note",
-      body: "Aucune performance de trading réelle n'est présentée sur ce site. Tout ce qui apparaîtra ici sera une simulation, et sera indiqué comme telle avec ses hypothèses.",
+      body: duo(
+        "No real trading performance is presented on this site. Anything that appears here will be a simulation, and will be labelled as one, with its assumptions.",
+        "Aucune performance de trading réelle n'est présentée sur ce site. Tout ce qui apparaîtra ici sera une simulation, et sera indiqué comme telle avec ses hypothèses.",
+      ),
     },
   ],
 };

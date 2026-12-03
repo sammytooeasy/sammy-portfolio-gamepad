@@ -1,5 +1,5 @@
 import type { AppDef } from "./types";
-import { todo } from "./types";
+import { duo, todo } from "./types";
 
 /**
  * App 11 — Vitrine. Les socles sont dessinés vides tant que rien n'a été
@@ -8,23 +8,29 @@ import { todo } from "./types";
  */
 export const trophees: AppDef = {
   slug: "trophees",
-  name: "Vitrine",
-  tagline: "Distinctions et jalons",
+  name: duo("Trophies", "Vitrine"),
+  tagline: duo("Awards and milestones", "Distinctions et jalons"),
   icon: "trophee",
   tint: "citron",
   tv: {
-    headline: "Vitrine",
-    blurb: "Ce qui est acquis, et rien d'autre.",
+    headline: duo("Trophy case", "Vitrine"),
+    blurb: duo("What has been earned, and nothing else.", "Ce qui est acquis, et rien d'autre."),
   },
   sections: [
     {
       kind: "intro",
-      lead: "La vitrine est vide pour l'instant : elle ne se remplira que de distinctions réellement obtenues, chacune avec son justificatif.",
+      lead: duo(
+        "The case is empty for now: it will only fill with awards actually earned, each with its supporting document.",
+        "La vitrine est vide pour l'instant : elle ne se remplira que de distinctions réellement obtenues, chacune avec son justificatif.",
+      ),
     },
     {
       kind: "vitrine",
-      title: "Socles",
-      legende: "Un socle se remplit le jour où la distinction existe, pas avant.",
+      title: duo("Plinths", "Socles"),
+      legende: duo(
+        "A plinth gets filled the day the award exists, not before.",
+        "Un socle se remplit le jour où la distinction existe, pas avant.",
+      ),
       items: [
         {
           titre: todo("intitulé exact de la distinction"),

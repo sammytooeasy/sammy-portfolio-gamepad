@@ -1,5 +1,5 @@
 import type { AppDef } from "./types";
-import { todo } from "./types";
+import { duo, todo } from "./types";
 
 /**
  * App 12 — Bibliothèque. Une étagère : une tranche par ouvrage, dont la
@@ -7,13 +7,16 @@ import { todo } from "./types";
  */
 export const lectures: AppDef = {
   slug: "lectures",
-  name: "Lectures",
-  tagline: "Livres, manuels, articles",
+  name: duo("Reading", "Lectures"),
+  tagline: duo("Books, textbooks, papers", "Livres, manuels, articles"),
   icon: "livre",
   tint: "brique",
   tv: {
-    headline: "Bibliothèque",
-    blurb: "Ce que je lis et ce que j'en retiens.",
+    headline: duo("Library", "Bibliothèque"),
+    blurb: duo(
+      "What I read, and what I take from it.",
+      "Ce que je lis et ce que j'en retiens.",
+    ),
   },
   sections: [
     {
@@ -22,8 +25,11 @@ export const lectures: AppDef = {
     },
     {
       kind: "etagere",
-      title: "L'étagère",
-      legende: "La couleur de la tranche dit où en est la lecture.",
+      title: duo("The shelf", "L'étagère"),
+      legende: duo(
+        "The colour of the spine says how far along the reading is.",
+        "La couleur de la tranche dit où en est la lecture.",
+      ),
       items: [
         {
           titre: todo("titre du livre"),

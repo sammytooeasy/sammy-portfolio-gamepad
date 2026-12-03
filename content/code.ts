@@ -1,5 +1,5 @@
 import type { AppDef } from "./types";
-import { todo } from "./types";
+import { duo, todo } from "./types";
 
 /**
  * App 05 — Atelier de développement. Les projets sont rangés comme les
@@ -8,13 +8,13 @@ import { todo } from "./types";
  */
 export const code: AppDef = {
   slug: "code",
-  name: "Code",
-  tagline: "Projets logiciels et algorithmes",
+  name: duo("Code", "Code"),
+  tagline: duo("Software projects and algorithms", "Projets logiciels et algorithmes"),
   icon: "terminal",
   tint: "ardoise",
   tv: {
-    headline: "Atelier de développement",
-    blurb: "Ce que j'écris, et pourquoi.",
+    headline: duo("Development workshop", "Atelier de développement"),
+    blurb: duo("What I write, and why.", "Ce que j'écris, et pourquoi."),
   },
   sections: [
     {
@@ -24,14 +24,17 @@ export const code: AppDef = {
     },
     {
       kind: "boutique",
-      title: "Projets",
-      legende: "La mention de droite dit ce qui est visitable, pas ce qui est promis.",
+      title: duo("Projects", "Projets"),
+      legende: duo(
+        "The label on the right says what can be visited, not what is promised.",
+        "La mention de droite dit ce qui est visitable, pas ce qui est promis.",
+      ),
       items: [
         {
           titre: todo("nom du projet"),
           sousTitre: todo("le problème qu'il résout"),
           meta: todo("année"),
-          mention: "En cours",
+          mention: duo("In progress", "En cours"),
           statut: "en-cours",
           corps: todo("ta contribution, l'approche technique, les résultats, les limites"),
         },
@@ -39,19 +42,22 @@ export const code: AppDef = {
     },
     {
       kind: "boutique",
-      title: "Dépôts",
+      title: duo("Repositories", "Dépôts"),
       items: [
         {
           titre: "GitHub",
           sousTitre: "github.com/sammytooeasy",
-          mention: "Ouvrir",
+          mention: duo("Open", "Ouvrir"),
           href: "https://github.com/sammytooeasy",
         },
       ],
     },
     {
       kind: "note",
-      body: "La reprise automatique des dépôts publics GitHub et les démonstrations interactives ne sont pas encore branchées.",
+      body: duo(
+        "Pulling public GitHub repositories in automatically, and interactive demos, are not wired up yet.",
+        "La reprise automatique des dépôts publics GitHub et les démonstrations interactives ne sont pas encore branchées.",
+      ),
     },
   ],
 };

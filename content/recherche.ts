@@ -1,5 +1,5 @@
 import type { AppDef } from "./types";
-import { todo } from "./types";
+import { duo, todo } from "./types";
 
 /**
  * App 02 — Bibliothèque de recherche. La fiche de l'étude d'abord, comme un
@@ -8,92 +8,126 @@ import { todo } from "./types";
  */
 export const recherche: AppDef = {
   slug: "recherche",
-  name: "Recherche",
-  tagline: "Travaux en cours et méthodes",
+  name: duo("Research", "Recherche"),
+  tagline: duo("Work in progress and methods", "Travaux en cours et méthodes"),
   icon: "noeuds",
   tint: "violet",
   coque: "fiche",
   tv: {
-    headline: "Bibliothèque de recherche",
-    blurb: "Un projet indépendant en économétrie, en cours.",
+    headline: duo("Research library", "Bibliothèque de recherche"),
+    blurb: duo(
+      "An independent econometrics project, in progress.",
+      "Un projet indépendant en économétrie, en cours.",
+    ),
   },
   sections: [
     {
       kind: "fiche",
-      titre: "Économétrie du comportement électoral",
+      titre: duo(
+        "Econometrics of electoral behaviour",
+        "Économétrie du comportement électoral",
+      ),
       sousTitre:
         "Economic Dynamics, Social Unrest, and Electoral Behavior in France: An Econometric and Computational Approach",
       groupes: [
         {
-          titre: "L'étude",
+          titre: duo("The study", "L'étude"),
           lignes: [
-            { label: "Statut", valeur: "En cours, non publiée", statut: "en-cours" },
             {
-              label: "Méthode",
-              valeur: "Modèles de comptage de Poisson",
+              label: duo("Status", "Statut"),
+              valeur: duo("In progress, unpublished", "En cours, non publiée"),
+              statut: "en-cours",
+            },
+            {
+              label: duo("Method", "Méthode"),
+              valeur: duo("Poisson count models", "Modèles de comptage de Poisson"),
               icone: "sigma",
               statut: "en-cours",
             },
-            { label: "Outils", valeur: "Python, R", icone: "terminal" },
-            { label: "Terrain", valeur: "France" },
-            { label: "Période couverte", valeur: todo("les années que couvrent tes données") },
+            { label: duo("Tools", "Outils"), valeur: "Python, R", icone: "terminal" },
+            { label: duo("Field", "Terrain"), valeur: "France" },
+            {
+              label: duo("Period covered", "Période couverte"),
+              valeur: todo("les années que couvrent tes données"),
+            },
           ],
         },
         {
-          titre: "Diffusion",
+          titre: duo("Dissemination", "Diffusion"),
           lignes: [
             {
-              label: "Pré-publication",
+              label: duo("Preprint", "Pré-publication"),
               valeur: todo(
                 "aucune pour l'instant — n'ajoute un lien SSRN ou arXiv que s'il existe vraiment",
               ),
             },
-            { label: "Dépôt de code", valeur: todo("lien GitHub quand le dépôt sera public") },
-            { label: "Encadrement", valeur: todo("personne pour l'instant, ou le nom si ça change") },
+            {
+              label: duo("Code repository", "Dépôt de code"),
+              valeur: todo("lien GitHub quand le dépôt sera public"),
+            },
+            {
+              label: duo("Supervision", "Encadrement"),
+              valeur: todo("personne pour l'instant, ou le nom si ça change"),
+            },
           ],
         },
       ],
     },
     {
       kind: "intro",
-      lead: "Projet de recherche indépendant, en cours.",
-      body: "Aucun manuscrit n'est soumis ni publié à ce jour. Ce qui suit est le carnet du travail, pas un article.",
-      tags: ["Économétrie", "Modèles de comptage", "Python", "R", "France"],
+      lead: duo(
+        "Independent research project, in progress.",
+        "Projet de recherche indépendant, en cours.",
+      ),
+      body: duo(
+        "No manuscript has been submitted or published to date. What follows is the working notebook, not a paper.",
+        "Aucun manuscrit n'est soumis ni publié à ce jour. Ce qui suit est le carnet du travail, pas un article.",
+      ),
+      tags: [
+        duo("Econometrics", "Économétrie"),
+        duo("Count models", "Modèles de comptage"),
+        "Python",
+        "R",
+        "France",
+      ],
     },
     {
       kind: "carnet",
-      title: "Le carnet",
-      legende: "Six rubriques, dans l'ordre où elles se remplissent.",
+      title: duo("The notebook", "Le carnet"),
+      legende: duo(
+        "Six sections, in the order they get filled in.",
+        "Six rubriques, dans l'ordre où elles se remplissent.",
+      ),
       items: [
         {
-          titre: "Question de recherche",
+          titre: duo("Research question", "Question de recherche"),
           statut: "en-cours",
           corps: todo("formule en une ou deux phrases la question exacte que tu poses"),
         },
         {
-          titre: "Revue de littérature",
+          titre: duo("Literature review", "Revue de littérature"),
           statut: "en-cours",
           corps: todo("les travaux dont tu pars, et ce qu'ils laissent ouvert"),
         },
         {
-          titre: "Méthodologie économétrique",
-          source: "Modèles de comptage de Poisson",
+          titre: duo("Econometric methodology", "Méthodologie économétrique"),
+          source: duo("Poisson count models", "Modèles de comptage de Poisson"),
           statut: "en-cours",
           corps: todo("spécification, variables, traitement de la surdispersion, tests"),
         },
         {
-          titre: "Mise en œuvre",
-          source: "Python et R",
+          titre: duo("Implementation", "Mise en œuvre"),
+          source: duo("Python and R", "Python et R"),
           statut: "en-cours",
           corps: todo("bibliothèques utilisées, organisation du code, reproductibilité"),
         },
         {
-          titre: "Données",
+          titre: duo("Data", "Données"),
           statut: "en-cours",
           corps: todo("sources exactes, période couverte, maille géographique, licences"),
         },
         {
-          titre: "Limites",
+          titre: duo("Limitations", "Limites"),
           statut: "en-cours",
           corps: todo("ce que la méthode ne permet pas de conclure"),
         },
@@ -101,7 +135,10 @@ export const recherche: AppDef = {
     },
     {
       kind: "note",
-      body: "Les figures et la bibliographie s'ajouteront ici au fur et à mesure. Le visualiseur de PDF et l'export BibTeX restent à construire.",
+      body: duo(
+        "Figures and the bibliography will be added here as they come. The PDF viewer and the BibTeX export are still to be built.",
+        "Les figures et la bibliographie s'ajouteront ici au fur et à mesure. Le visualiseur de PDF et l'export BibTeX restent à construire.",
+      ),
     },
   ],
 };

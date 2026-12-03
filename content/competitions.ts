@@ -1,5 +1,5 @@
 import type { AppDef } from "./types";
-import { todo } from "./types";
+import { duo, todo } from "./types";
 
 /**
  * App 07 — Centre des compétitions. La participation et le classement sont
@@ -8,13 +8,16 @@ import { todo } from "./types";
  */
 export const competitions: AppDef = {
   slug: "competitions",
-  name: "Compétitions",
-  tagline: "Concours, hackathons, datathons",
+  name: duo("Contests", "Compétitions"),
+  tagline: duo("Contests, hackathons, datathons", "Concours, hackathons, datathons"),
   icon: "podium",
   tint: "ambre",
   tv: {
-    headline: "Centre des compétitions",
-    blurb: "Ce à quoi j'ai participé, et ce que ça a donné.",
+    headline: duo("Competition centre", "Centre des compétitions"),
+    blurb: duo(
+      "What I took part in, and what came of it.",
+      "Ce à quoi j'ai participé, et ce que ça a donné.",
+    ),
   },
   sections: [
     {
@@ -23,15 +26,17 @@ export const competitions: AppDef = {
     },
     {
       kind: "boutique",
-      title: "Participations",
-      legende:
+      title: duo("Entries", "Participations"),
+      legende: duo(
+        "A ranking is shown only when it is official and checkable; otherwise the line simply says there is none.",
         "Un classement n'est affiché que s'il est officiel et vérifiable ; sinon la ligne dit simplement qu'il n'y en a pas.",
+      ),
       items: [
         {
           titre: todo("nom de la compétition"),
           sousTitre: todo("organisateur"),
           meta: todo("date"),
-          mention: "Sans classement",
+          mention: duo("No ranking", "Sans classement"),
           statut: "prevu",
           corps: todo(
             "ton rôle exact dans l'équipe, l'approche, le classement obtenu s'il y en a un",
@@ -41,7 +46,10 @@ export const competitions: AppDef = {
     },
     {
       kind: "note",
-      body: "Les filtres par année, catégorie et résultat arriveront quand il y aura assez d'entrées.",
+      body: duo(
+        "Filters by year, category and result will come once there are enough entries.",
+        "Les filtres par année, catégorie et résultat arriveront quand il y aura assez d'entrées.",
+      ),
     },
   ],
 };

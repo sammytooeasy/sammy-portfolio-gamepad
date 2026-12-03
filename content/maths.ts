@@ -1,5 +1,5 @@
 import type { AppDef } from "./types";
-import { todo } from "./types";
+import { duo, todo } from "./types";
 
 /**
  * App 03 — Laboratoire de mathématiques. Deux carnets : celui des notes et
@@ -7,31 +7,34 @@ import { todo } from "./types";
  */
 export const maths: AppDef = {
   slug: "maths",
-  name: "Maths",
-  tagline: "Démonstrations, notes, problèmes",
+  name: duo("Maths", "Maths"),
+  tagline: duo("Proofs, notes, problems", "Démonstrations, notes, problèmes"),
   icon: "sigma",
   tint: "indigo",
   tv: {
-    headline: "Laboratoire de mathématiques",
-    blurb: "Les notes et les démonstrations, écrites à la main.",
+    headline: duo("Mathematics lab", "Laboratoire de mathématiques"),
+    blurb: duo(
+      "Notes and proofs, written by hand.",
+      "Les notes et les démonstrations, écrites à la main.",
+    ),
   },
   sections: [
     {
       kind: "intro",
       lead: todo("une phrase sur ce que tu cherches à comprendre en mathématiques en ce moment"),
       tags: [
-        "Probabilités",
-        "Statistique",
-        "Algèbre linéaire",
-        "Analyse réelle",
-        "Calcul différentiel",
-        "Optimisation",
+        duo("Probability", "Probabilités"),
+        duo("Statistics", "Statistique"),
+        duo("Linear algebra", "Algèbre linéaire"),
+        duo("Real analysis", "Analyse réelle"),
+        duo("Differential calculus", "Calcul différentiel"),
+        duo("Optimisation", "Optimisation"),
       ],
     },
     {
       kind: "carnet",
-      title: "Carnets",
-      legende: "Une page par sujet travaillé.",
+      title: duo("Notebooks", "Carnets"),
+      legende: duo("One page per topic worked on.", "Une page par sujet travaillé."),
       items: [
         {
           titre: todo("titre du carnet, par exemple « Convergence en loi : trois preuves »"),
@@ -42,8 +45,11 @@ export const maths: AppDef = {
     },
     {
       kind: "carnet",
-      title: "Problèmes résolus",
-      legende: "L'énoncé, d'où il vient, et l'idée de la solution.",
+      title: duo("Problems solved", "Problèmes résolus"),
+      legende: duo(
+        "The statement, where it comes from, and the idea behind the solution.",
+        "L'énoncé, d'où il vient, et l'idée de la solution.",
+      ),
       items: [
         {
           titre: todo("énoncé court du problème"),
@@ -54,7 +60,10 @@ export const maths: AppDef = {
     },
     {
       kind: "note",
-      body: "Le rendu des formules (KaTeX), la numérotation des énoncés et les visualisations interactives ne sont pas encore en place : c'est la prochaine couche de cette app.",
+      body: duo(
+        "Formula rendering (KaTeX), numbered statements and interactive visualisations are not in place yet: that is this app's next layer.",
+        "Le rendu des formules (KaTeX), la numérotation des énoncés et les visualisations interactives ne sont pas encore en place : c'est la prochaine couche de cette app.",
+      ),
     },
   ],
 };

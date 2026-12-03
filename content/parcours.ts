@@ -1,5 +1,5 @@
 import type { AppDef } from "./types";
-import { todo } from "./types";
+import { duo, todo } from "./types";
 
 /**
  * App 04 — Relevé d'activité. Les résultats académiques, présentés tels
@@ -8,50 +8,92 @@ import { todo } from "./types";
  */
 export const parcours: AppDef = {
   slug: "parcours",
-  name: "Relevé",
-  tagline: "Résultats et jalons académiques",
+  name: duo("Record", "Relevé"),
+  tagline: duo("Academic results and milestones", "Résultats et jalons académiques"),
   icon: "frise",
   tint: "menthe",
   tv: {
-    headline: "Relevé d'activité",
-    blurb: "Résultats de concours et parcours universitaire.",
+    headline: duo("Activity record", "Relevé d'activité"),
+    blurb: duo(
+      "Entrance-exam results and university track.",
+      "Résultats de concours et parcours universitaire.",
+    ),
   },
   sections: [
     {
       kind: "intro",
-      lead: "Résultats aux épreuves de mathématiques de la BCE 2026.",
-      body: "Notes rapportées par mes soins. Elles ne sont accompagnées d'aucun relevé officiel sur ce site.",
+      lead: duo(
+        "Results in the mathematics papers of the BCE 2026 entrance exams.",
+        "Résultats aux épreuves de mathématiques de la BCE 2026.",
+      ),
+      body: duo(
+        "Marks reported by me. No official transcript is published on this site to back them up.",
+        "Notes rapportées par mes soins. Elles ne sont accompagnées d'aucun relevé officiel sur ce site.",
+      ),
     },
     {
       kind: "barres",
-      title: "BCE 2026 — mathématiques",
-      legende: "Barres sur 20. Notes rapportées par mes soins, sans relevé officiel sur ce site.",
+      title: duo("BCE 2026 — mathematics", "BCE 2026 — mathématiques"),
+      legende: duo(
+        "Bars out of 20. Marks reported by me, with no official transcript on this site.",
+        "Barres sur 20. Notes rapportées par mes soins, sans relevé officiel sur ce site.",
+      ),
       items: [
-        { label: "emlyon — Mathématiques", valeur: 16.49, max: 20, affiche: "16,49", statut: "declare" },
-        { label: "EDHEC — Mathématiques", valeur: 15.1, max: 20, affiche: "15,10", statut: "declare" },
-        { label: "ESSEC — Maths appliquées II", valeur: 14.33, max: 20, affiche: "14,33", statut: "declare" },
-        { label: "ESSEC — Maths appliquées I", valeur: 13, max: 20, affiche: "13,00", statut: "declare" },
+        {
+          label: duo("emlyon — Mathematics", "emlyon — Mathématiques"),
+          valeur: 16.49,
+          max: 20,
+          affiche: "16,49",
+          statut: "declare",
+        },
+        {
+          label: duo("EDHEC — Mathematics", "EDHEC — Mathématiques"),
+          valeur: 15.1,
+          max: 20,
+          affiche: "15,10",
+          statut: "declare",
+        },
+        {
+          label: duo("ESSEC — Applied maths II", "ESSEC — Maths appliquées II"),
+          valeur: 14.33,
+          max: 20,
+          affiche: "14,33",
+          statut: "declare",
+        },
+        {
+          label: duo("ESSEC — Applied maths I", "ESSEC — Maths appliquées I"),
+          valeur: 13,
+          max: 20,
+          affiche: "13,00",
+          statut: "declare",
+        },
       ],
     },
     {
       kind: "timeline",
-      title: "Scolarité",
+      title: duo("Schooling", "Scolarité"),
       items: [
         {
-          title: "Licence Économie et Gestion",
+          title: duo(
+            "BSc in Economics and Management",
+            "Licence Économie et Gestion",
+          ),
           statut: "declare",
           org: todo("l'université"),
           period: todo("années"),
-          body: todo("unites d'enseignement principales"),
+          body: todo("unités d'enseignement principales"),
         },
         {
-          title: "CPGE ECG, mathématiques et économie",
+          title: duo(
+            "CPGE ECG, mathematics and economics (French undergraduate preparatory class)",
+            "CPGE ECG, mathématiques et économie",
+          ),
           statut: "declare",
           org: todo("le lycée"),
           period: todo("années"),
         },
         {
-          title: "Baccalauréat",
+          title: duo("French Baccalauréat", "Baccalauréat"),
           statut: "declare",
           org: todo("le lycée"),
           period: todo("année"),
@@ -61,7 +103,7 @@ export const parcours: AppDef = {
     },
     {
       kind: "cards",
-      title: "Certifications",
+      title: duo("Certifications", "Certifications"),
       items: [
         {
           title: todo("intitulé de la certification"),
@@ -73,7 +115,10 @@ export const parcours: AppDef = {
     },
     {
       kind: "note",
-      body: "Les graphiques d'évolution des résultats arriveront ici. Les documents officiels ne seront publies qu'après avoir été caviardés des informations personnelles.",
+      body: duo(
+        "Charts tracking results over time will land here. Official documents will only be published once personal details have been redacted.",
+        "Les graphiques d'évolution des résultats arriveront ici. Les documents officiels ne seront publiés qu'après avoir été caviardés des informations personnelles.",
+      ),
     },
   ],
 };

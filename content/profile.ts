@@ -9,7 +9,10 @@ export const profile: Profile = {
   firstName: "Sammy",
   backdrop: "Sammy's GamePad",
   deviceName: "GamePad",
-  title: "Étudiant en économie et gestion — mathématiques, informatique, finance quantitative",
+  title: duo(
+    "Student in economics and management — mathematics, computer science, quantitative finance",
+    "Étudiant en économie et gestion — mathématiques, informatique, finance quantitative",
+  ),
 
   /** Laisse vide tant que tu n'as pas choisi l'adresse à afficher publiquement. */
   email: "",

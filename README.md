@@ -38,6 +38,37 @@ composants.**
 | `content/profil.ts`, `recherche.ts`, … | une app par fichier, quinze en tout |
 | `content/types.ts` | les types, c'est-à-dire ce qui est permis |
 
+## Deux langues
+
+L'anglais est la langue principale, le français est le même site. **La langue
+est le premier segment de l'adresse** — `/en/profil`, `/fr/profil` — et non un
+réglage caché : chaque page se partage dans la langue où on l'a lue, les deux
+versions sont pré-rendues et indexables, `<html lang>` dit vraiment ce que la
+page affiche, et chaque page porte un lien `hreflang` vers son équivalent. La
+racine `/` redirige vers `/en`. Le bouton **Langue** du menu HOME bascule de
+l'une à l'autre sans quitter la page.
+
+Un champ de texte de `/content` accepte quatre formes :
+
+| Écriture | Ce que ça veut dire |
+|---|---|
+| `"Python"` | identique dans les deux langues : un nom propre, un chiffre |
+| `duo("Back", "Retour")` | traduit |
+| `fr("…")` | écrit en français, pas encore traduit |
+| `todo("…")` | pas encore écrit du tout |
+
+**Les deux manques se voient, et ne se ressemblent pas** : un `todo` s'affiche
+en ambre « À compléter », un `fr` non traduit affiche quand même la phrase
+française, précédée d'une pastille bleue « À traduire » et marquée `lang="fr"`
+pour les lecteurs d'écran. Mieux vaut une phrase lisible signalée qu'une page
+à trous : tu traduis au fil de l'eau, et le site dit où tu en es.
+
+Les mots de l'interface — boutons, rappels, pastilles, jusqu'aux sérigraphies
+gravées sur la coque — vivent dans `content/ui.ts`, où **les deux langues sont
+obligatoires** : une interface à moitié traduite n'aurait pas de sens. Les
+indications des « à compléter », elles, restent en français : elles te sont
+adressées, pas au visiteur.
+
 Chaque app est une liste de **sections typées**. Les génériques d'abord —
 `intro`, `timeline`, `cards`, `gallery`, `figures`, `links`, `note`, `soon` —
 puis sept qui reprennent chacune la grammaire d'une app du système :
