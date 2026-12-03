@@ -31,9 +31,15 @@ export const reglages: AppDef = {
           interrupteur: "son",
         },
         {
+          nom: "Démarrage",
+          detail:
+            "La séquence d'allumage, jouée une fois par onglet. N'importe quelle touche la saute, et un lien direct vers une app n'en montre que le début.",
+          action: "demarrage",
+        },
+        {
           nom: "Mouvement réduit",
           detail:
-            "Suit le réglage du système d'exploitation : cascade des tuiles, balancement de la coque et zoom d'ouverture s'arrêtent tous.",
+            "Suit le réglage du système d'exploitation : le démarrage ne se joue pas, et cascade des tuiles, balancement de la coque et zoom d'ouverture s'arrêtent tous.",
           commande: "système",
         },
         {
@@ -55,7 +61,7 @@ export const reglages: AppDef = {
     {
       kind: "soon",
       title: "Pas encore là",
-      body: "Volumes séparés pour la musique et les effets, choix de la langue, qualité graphique, rejouer l'animation de démarrage : ces réglages n'existent pas encore et ne sont donc pas affichés comme des boutons morts.",
+      body: "Volumes séparés pour la musique et les effets, choix de la langue, qualité graphique, habillage sans passer par l'adresse : ces réglages n'existent pas encore et ne sont donc pas affichés comme des boutons morts.",
     },
   ],
 };

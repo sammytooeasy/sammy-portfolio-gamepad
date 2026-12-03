@@ -75,6 +75,13 @@ vignette du propriétaire dans le coin, points de page au centre, grande
 flèche translucide au bord, pastilles du dock posées à même le fond, bouton
 rond en bas à droite.
 
-Ce qui n'en a pas encore été repris : la séquence de démarrage, le menu
-HOME en surimpression, les écrans de lancement d'app, la place animée, et
-l'ambiance sonore.
+De la console encore, mais pas de la capture : la **séquence d'allumage**. Une
+console affiche une mention légale avant de rendre la main ; ici c'est à cet
+endroit, et seulement là, que le site dit ce qu'il est — un projet indépendant,
+sans affiliation, dont l'interface est dessinée ici. Le reste de la séquence a
+été écrit contre le modèle plutôt qu'avec lui : là où une console affiche un
+diagnostic décoratif, celle-ci relit vraiment ce dont elle dispose et annonce
+combien de champs de `/content` restent à écrire.
+
+Ce qui n'en a pas encore été repris : le menu HOME en surimpression, les
+écrans de lancement d'app, la place animée, et l'ambiance sonore.

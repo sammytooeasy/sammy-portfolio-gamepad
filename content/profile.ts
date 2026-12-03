@@ -13,6 +13,8 @@ export const profile: Profile = {
   /** Laisse vide tant que tu n'as pas choisi l'adresse à afficher publiquement. */
   email: "",
 
+  independance: "Projet indépendant, sans affiliation — interface, icônes et sons dessinés ici.",
+
   city: {
     name: "Paris",
     latitude: 48.8566,

@@ -1,12 +1,14 @@
 import type { ReactNode } from "react";
+import { Demarrage } from "./Demarrage";
 import { ScreenRouter } from "./ScreenRouter";
 import { Sleep } from "./Sleep";
 import { Wallpaper } from "./Wallpaper";
 
 /**
- * Ce qui s'affiche sur la dalle : le fond, l'écran en cours et le voile de
- * veille. Les deux manettes — celle en volume et la plate — montrent
- * exactement ceci, pour qu'il n'y ait jamais deux interfaces à maintenir.
+ * Ce qui s'affiche sur la dalle : le fond, l'écran en cours, le voile de veille
+ * et, par-dessus tout le reste, le démarrage. Les deux manettes — celle en
+ * volume et la plate — montrent exactement ceci, pour qu'il n'y ait jamais
+ * deux interfaces à maintenir.
  */
 export function ContenuDalle({ children }: { children: ReactNode }) {
   return (
@@ -16,6 +18,7 @@ export function ContenuDalle({ children }: { children: ReactNode }) {
         <ScreenRouter>{children}</ScreenRouter>
       </div>
       <Sleep />
+      <Demarrage />
     </>
   );
 }

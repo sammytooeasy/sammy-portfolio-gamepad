@@ -1,8 +1,9 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { useEffect } from "react";
 import { COLONNES } from "@/content/apps";
+import { useDemarrage } from "@/lib/demarrage";
 import { useNavigation } from "@/lib/navigation";
 import { AppIcon } from "./AppIcon";
 import { Dock } from "./Dock";
@@ -83,18 +84,45 @@ function BoutonSon() {
   );
 }
 
-const grille = {
-  entree: { transition: { staggerChildren: 0.035, delayChildren: 0.04 } },
-  sortie: { transition: { staggerChildren: 0.015, staggerDirection: -1 } },
+const glissement = 54;
+
+/**
+ * La grille mène la danse : les tuiles n'ont pas d'animation propre, elles
+ * héritent de l'étiquette de leur liste. C'est ce qui fait tenir la cascade —
+ * `staggerChildren` ne se transmet qu'à des enfants qui suivent le même
+ * variant que leur parent.
+ */
+const grille: Variants = {
+  repos: (sens: 1 | -1) => ({ opacity: 0, x: glissement * sens }),
+  entree: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      type: "spring",
+      stiffness: 380,
+      damping: 34,
+      staggerChildren: 0.038,
+      delayChildren: 0.05,
+    },
+  },
+  sortie: (sens: 1 | -1) => ({
+    opacity: 0,
+    x: -glissement * sens,
+    transition: { duration: 0.16, staggerChildren: 0.012, staggerDirection: -1 },
+  }),
 };
 
-const tuile = {
+const tuile: Variants = {
   repos: { opacity: 0, y: 14, scale: 0.86 },
   entree: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 480, damping: 28 } },
   sortie: { opacity: 0, y: -10, scale: 0.9, transition: { duration: 0.12 } },
-} as const;
+};
 
-const glissement = 54;
+/** Le bandeau et le dock arrivent après les tuiles, pas avec elles. */
+const bordures: Variants = {
+  repos: { opacity: 0 },
+  entree: { opacity: 1, transition: { duration: 0.34, delay: 0.42, ease: "easeOut" } },
+};
 
 /**
  * L'écran d'accueil, affiché sur la dalle quand aucune app n'est ouverte.
@@ -103,6 +131,11 @@ const glissement = 54;
  */
 export function HomeScreen() {
   const { appsDeLaPage, page, curseur, gesteManette, sensPage } = useNavigation();
+
+  // Le menu attend la fin du démarrage pour se mettre en place : la cascade
+  // des tuiles est la première chose qu'on voit quand le voile se lève, pas
+  // quelque chose qui s'est déjà joué derrière lui.
+  const pret = useDemarrage() === "menu";
 
   // Le focus suit la croix et le stick : l'anneau de focus montre toujours la
   // sélection. On ne touche pas au focus quand c'est la souris qui bouge.
@@ -117,9 +150,14 @@ export function HomeScreen() {
 
   return (
     <div className="relative h-full w-full">
-      <div className="absolute inset-x-[2.5%] top-[2.5%] z-10">
+      <motion.div
+        variants={bordures}
+        initial="repos"
+        animate={pret ? "entree" : "repos"}
+        className="absolute inset-x-[2.5%] top-[2.5%] z-10"
+      >
         <TopBar />
-      </div>
+      </motion.div>
 
       {/* En portrait la dalle est très haute : la grille se range sous le
           bandeau au lieu de flotter au milieu du vide. */}
@@ -133,10 +171,10 @@ export function HomeScreen() {
           <motion.ul
             key={page}
             variants={grille}
-            initial={{ opacity: 0, x: glissement * sensPage }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -glissement * sensPage }}
-            transition={{ type: "spring", stiffness: 380, damping: 34 }}
+            custom={sensPage}
+            initial="repos"
+            animate={pret ? "entree" : "repos"}
+            exit="sortie"
             style={{ gridTemplateColumns: `repeat(${COLONNES}, minmax(0, 1fr))` }}
             className="col-start-1 row-start-1 grid w-full justify-items-center gap-x-[2.2%] gap-y-[2.6%] px-[5%]"
           >
@@ -144,9 +182,6 @@ export function HomeScreen() {
               <motion.li
                 key={app.slug}
                 variants={tuile}
-                initial="repos"
-                animate="entree"
-                exit="sortie"
                 className="w-full max-w-[78px] md:max-w-[min(102px,10.2vh,5.8vw)]"
               >
                 <AppIcon app={app} index={index} />
@@ -158,9 +193,14 @@ export function HomeScreen() {
         <PageArrow sens="droite" />
       </div>
 
-      <div className="absolute inset-x-0 bottom-[3%] z-10 flex justify-center px-[14%]">
+      <motion.div
+        variants={bordures}
+        initial="repos"
+        animate={pret ? "entree" : "repos"}
+        className="absolute inset-x-0 bottom-[3%] z-10 flex justify-center px-[14%]"
+      >
         <Dock />
-      </div>
+      </motion.div>
 
       <BoutonSon />
     </div>

@@ -2,6 +2,7 @@
 
 import { MotionConfig } from "framer-motion";
 import type { ReactNode } from "react";
+import { profile } from "@/content/profile";
 import { NavigationProvider } from "@/lib/navigation";
 import { BackdropTitle } from "./BackdropTitle";
 import { GamePad } from "./GamePad";
@@ -51,7 +52,7 @@ function Legende() {
       <span className="mx-1.5 text-slate-300" aria-hidden="true">
         ·
       </span>
-      <span className="text-slate-400">projet indépendant, sans affiliation</span>
+      <span className="text-slate-400">{profile.independance}</span>
     </p>
   );
 }

@@ -51,6 +51,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full">
+        {/* Le voile de démarrage est dans le HTML pour qu'aucune image du menu
+            ne passe avant lui. Sans JavaScript, personne ne le lèverait : on
+            l'enlève donc d'emblée plutôt que de laisser un écran noir. */}
+        <noscript>
+          <style>{"[data-demarrage]{display:none !important}"}</style>
+        </noscript>
         <DeviceShell>{children}</DeviceShell>
       </body>
     </html>

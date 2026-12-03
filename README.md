@@ -110,6 +110,7 @@ Trois choses t'attendent en particulier :
 | bouton X, bouton Son | coupe ou active les sons (coupés par défaut) |
 | bouton Y | page suivante de l'accueil |
 | bouton Veille | éteint la dalle ; un clic la rallume |
+| n'importe quelle touche, un clic | saute le démarrage |
 | souris sur la page | incline la manette, faiblement, et encore moins quand une app est ouverte |
 
 Les boutons de la coque en volume sont cliquables : ils s'enfoncent et font
@@ -142,6 +143,23 @@ glissement, seulement des fondus très courts.
   premier affichage.
 - Le canevas est en **rendu à la demande** : il ne dessine que pendant le
   balancement, et s'arrête dès que la page est au repos.
+- **Le démarrage** (`lib/demarrage.ts`, `components/device/Demarrage.tsx`) est
+  une machine à états de cinq pas — éteint, éveil, marque, contrôles, salut —
+  tenue hors de React pour trois raisons : le rendu serveur et le premier rendu
+  client partent du même pas, donc l'hydratation ne diverge pas ; le voile est
+  déjà dans le HTML, donc aucune image du menu ne passe avant lui ; et les
+  minuteurs appartiennent au document, donc passer du volume au plat en cours
+  de route ne relance rien. Il se joue **une fois par onglet**, n'importe
+  quelle touche le saute, un lien direct vers une app n'en montre que le début,
+  et `prefers-reduced-motion` l'annule entièrement — imposer deux secondes
+  d'animation est exactement ce que ce réglage refuse. Réglages le rejoue.
+- **Les lignes du démarrage sont de vraies lectures**, prises à l'instant où
+  elles s'affichent : mode de rendu, taille de la fenêtre, état du son, nombre
+  d'apps, et le compte des `todo(...)` restants dans `/content`. Un diagnostic
+  inventé ne serait qu'un décor ; celui-ci dit aussi ce qui manque au site.
+- Le menu **attend la fin du démarrage** pour se mettre en place : la cascade
+  des tuiles est la première chose qu'on voit quand le voile se lève, pas
+  quelque chose qui s'est déjà joué derrière lui.
 - Une app ouverte a le châssis d'un logiciel de console, pas d'une page web :
   bandeau à la couleur de l'app avec le gros bouton **B Retour** à gauche, et
   barre de rappel des boutons en bas avec l'heure. Les rappels ne listent que

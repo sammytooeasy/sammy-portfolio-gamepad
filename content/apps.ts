@@ -53,3 +53,24 @@ export const appBySlug = (slug: string): AppDef | undefined =>
 export const appSlugs = apps.map((app) => app.slug);
 
 export const pageCount = Math.max(1, Math.ceil(apps.length / APPS_PAR_PAGE));
+
+/** Compte les `todo(...)` d'un contenu, aussi profond qu'ils se cachent. */
+function compterTodo(valeur: unknown): number {
+  if (Array.isArray(valeur)) {
+    return valeur.reduce<number>((total, element) => total + compterTodo(element), 0);
+  }
+  if (valeur !== null && typeof valeur === "object") {
+    if ("todo" in valeur) return 1;
+    return Object.values(valeur).reduce<number>(
+      (total, element) => total + compterTodo(element),
+      0,
+    );
+  }
+  return 0;
+}
+
+/**
+ * Combien de champs attendent encore d'être écrits. L'appareil l'annonce à
+ * l'allumage : mieux vaut un chiffre juste qu'un site qui se prétend fini.
+ */
+export const nbACompleter = apps.reduce((total, app) => total + compterTodo(app), 0);

@@ -138,6 +138,8 @@ export type ReglageItem = {
   detail: Text;
   /** Le seul réglage que cette page pilote vraiment. */
   interrupteur?: "son";
+  /** Une action que la page déclenche, au lieu d'un état qu'elle retient. */
+  action?: "demarrage";
   commande?: string;
 };
 
@@ -199,6 +201,12 @@ export type Profile = {
   deviceName: string;
   title: Text;
   email: string;
+  /**
+   * La mention affichée à l'allumage et sous l'appareil. Le site s'inspire
+   * d'une console du commerce sans en reprendre le moindre élément : il le dit
+   * lui-même, au même endroit qu'une console affiche ses mentions légales.
+   */
+  independance: string;
   city: { name: string; latitude: number; longitude: number; timezone: string };
   dock: DockLink[];
 };

@@ -4,7 +4,8 @@ import type { ReactNode } from "react";
 import { IconArt } from "@/components/home/IconArt";
 import { Txt, TxtBloc } from "@/components/ui/Txt";
 import type { Tint } from "@/content/tints";
-import type { AppDef, IconKey, Preuve, Section } from "@/content/types";
+import type { AppDef, IconKey, Preuve, ReglageItem, Section } from "@/content/types";
+import { rejouer } from "@/lib/demarrage";
 import { useNavigation } from "@/lib/navigation";
 
 /* ------------------------------------------------------------- provenance */
@@ -295,6 +296,32 @@ function Interrupteur() {
   );
 }
 
+/**
+ * Les réglages qui déclenchent quelque chose au lieu de retenir un état. Pour
+ * le démarrage, on repasse par l'accueil : la séquence annonce le menu, autant
+ * qu'elle le livre.
+ */
+function Declencheur({ action }: { action: NonNullable<ReglageItem["action"]> }) {
+  const { accueil } = useNavigation();
+
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        if (action === "demarrage") {
+          accueil();
+          rejouer();
+        }
+      }}
+      className="shrink-0 rounded-full border border-[color:var(--menu-accent)] px-2.5 py-1
+        text-[clamp(8px,1.1cqw,11px)] leading-none font-semibold text-[color:var(--menu-accent)]
+        transition-colors hover:bg-[color:var(--menu-accent)] hover:text-[#05222f]"
+    >
+      Rejouer
+    </button>
+  );
+}
+
 function Reglages({
   section,
   tint,
@@ -323,6 +350,8 @@ function Reglages({
             droite={
               item.interrupteur ? (
                 <Interrupteur />
+              ) : item.action ? (
+                <Declencheur action={item.action} />
               ) : (
                 <span className="shrink-0 rounded-full border border-[color:var(--menu-tuile-bord)] px-2 py-0.5 text-[9px] tracking-[0.08em] text-[color:var(--menu-texte-doux)] uppercase">
                   {item.commande ?? "sur la coque"}

@@ -7,7 +7,15 @@
  * désynchroniser le rendu serveur (toujours coupé) du rendu client.
  */
 
-export type Blip = "move" | "page" | "open" | "back" | "home" | "toggle" | "refus";
+export type Blip =
+  | "move"
+  | "page"
+  | "open"
+  | "back"
+  | "home"
+  | "toggle"
+  | "refus"
+  | "allumage";
 
 export const STOCKAGE_SON = "gamepad:son";
 
@@ -98,6 +106,14 @@ const partitions: Record<Blip, Note[]> = {
     { freq: 783.99, at: 0.08, duration: 0.16, type: "sine", gain: 0.04 },
   ],
   toggle: [{ freq: 740, at: 0, duration: 0.06, type: "square", gain: 0.035 }],
+  // L'allumage : une quinte qui monte, puis l'octave. Plus long que les
+  // autres parce que c'est le seul son qui accompagne une image, pas un geste.
+  allumage: [
+    { freq: 329.63, at: 0, duration: 0.3, type: "sine", gain: 0.045 },
+    { freq: 493.88, at: 0.12, duration: 0.34, type: "sine", gain: 0.04 },
+    { freq: 659.25, at: 0.26, duration: 0.5, type: "sine", gain: 0.035 },
+    { freq: 987.77, at: 0.42, duration: 0.6, type: "triangle", gain: 0.022 },
+  ],
   refus: [{ freq: 180, at: 0, duration: 0.1, type: "sawtooth", gain: 0.035 }],
 };
 
