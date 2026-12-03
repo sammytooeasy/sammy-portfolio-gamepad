@@ -38,8 +38,23 @@ composants.**
 | `content/profil.ts`, `recherche.ts`, … | une app par fichier, quinze en tout |
 | `content/types.ts` | les types, c'est-à-dire ce qui est permis |
 
-Chaque app est une liste de **sections typées** : `intro`, `timeline`, `cards`,
-`gallery`, `figures`, `links`, `note`, `soon`. Ajouter une ligne d'expérience
+Chaque app est une liste de **sections typées**. Les génériques d'abord —
+`intro`, `timeline`, `cards`, `gallery`, `figures`, `links`, `note`, `soon` —
+puis trois qui reprennent la grammaire d'une app du système :
+
+| Section | À quoi ça ressemble |
+|---|---|
+| `fiche` | la fiche d'identité : vignette, nom, puis des rubriques de lignes libellé / valeur |
+| `barres` | le relevé d'activité : une barre par ligne, `valeur` sur `max`, et `affiche` au bout |
+| `reglages` | les lignes de réglage : nom, explication, et soit un vrai interrupteur, soit où se trouve la commande |
+
+Une app peut aussi porter `coque: "fiche"` : sa carte d'identité passe alors en
+vis-à-vis du reste, comme les fiches du système. C'est le cas de Profil et de
+Contact.
+
+`barres` sépare exprès ce qui trace la barre de ce qui s'écrit au bout : les
+records d'athlétisme tracent l'allure moyenne, qui se compare d'une distance à
+l'autre, et affichent le temps. Ajouter une ligne d'expérience
 ou une fiche projet, c'est éditer un tableau. Ajouter une app, c'est créer un
 fichier et l'ajouter à la liste de `content/apps.ts` : la route, la page et
 l'icône suivent toutes seules.
@@ -127,6 +142,13 @@ glissement, seulement des fondus très courts.
   premier affichage.
 - Le canevas est en **rendu à la demande** : il ne dessine que pendant le
   balancement, et s'arrête dès que la page est au repos.
+- Une app ouverte a le châssis d'un logiciel de console, pas d'une page web :
+  bandeau à la couleur de l'app avec le gros bouton **B Retour** à gauche, et
+  barre de rappel des boutons en bas avec l'heure. Les rappels ne listent que
+  des commandes qui marchent vraiment une fois l'app ouverte.
+- Aucun bouton décoratif : dans Réglages, le son est un vrai interrupteur, et
+  les lignes dont la commande est ailleurs affichent où elle se trouve au lieu
+  d'une bascule morte.
 - La coquille (`components/device/DeviceShell.tsx`) ne se remonte jamais d'une
   page à l'autre : la dalle garde son état et l'ouverture peut s'animer depuis
   l'icône.

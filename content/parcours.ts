@@ -23,13 +23,14 @@ export const parcours: AppDef = {
       body: "Notes rapportées par mes soins. Elles ne sont accompagnées d'aucun relevé officiel sur ce site.",
     },
     {
-      kind: "figures",
+      kind: "barres",
       title: "BCE 2026 — mathématiques",
+      legende: "Barres sur 20. Notes rapportées par mes soins, sans relevé officiel sur ce site.",
       items: [
-        { label: "emlyon — Mathematiques", value: "16,49 / 20", statut: "declare" },
-        { label: "EDHEC — Mathematiques", value: "15,10 / 20", statut: "declare" },
-        { label: "ESSEC — Mathematiques appliquees II", value: "14,33 / 20", statut: "declare" },
-        { label: "ESSEC — Mathematiques appliquees I", value: "13,00 / 20", statut: "declare" },
+        { label: "emlyon — Mathématiques", valeur: 16.49, max: 20, affiche: "16,49", statut: "declare" },
+        { label: "EDHEC — Mathématiques", valeur: 15.1, max: 20, affiche: "15,10", statut: "declare" },
+        { label: "ESSEC — Maths appliquées II", valeur: 14.33, max: 20, affiche: "14,33", statut: "declare" },
+        { label: "ESSEC — Maths appliquées I", valeur: 13, max: 20, affiche: "13,00", statut: "declare" },
       ],
     },
     {

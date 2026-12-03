@@ -1,22 +1,13 @@
-import type { ReactNode } from "react";
-import type { Tint } from "@/content/tints";
-import type { Preuve, Section } from "@/content/types";
-import { Txt, TxtBloc } from "@/components/ui/Txt";
+"use client";
 
-/**
- * Un rendu par type de section. Ajouter une section à une app, c'est écrire
- * une ligne dans /content : rien à toucher ici tant qu'on reste dans les
- * types existants.
- */
-export function Sections({ sections, tint }: { sections: Section[]; tint: Tint }) {
-  return (
-    <div className="flex flex-col gap-6">
-      {sections.map((section, index) => (
-        <SectionBloc key={index} section={section} tint={tint} />
-      ))}
-    </div>
-  );
-}
+import type { ReactNode } from "react";
+import { IconArt } from "@/components/home/IconArt";
+import { Txt, TxtBloc } from "@/components/ui/Txt";
+import type { Tint } from "@/content/tints";
+import type { AppDef, IconKey, Preuve, Section } from "@/content/types";
+import { useNavigation } from "@/lib/navigation";
+
+/* ------------------------------------------------------------- provenance */
 
 /**
  * D'où vient l'information. Un résultat rapporté par Sammy ne doit jamais
@@ -62,20 +53,29 @@ function Statut({ valeur }: { valeur?: Preuve }) {
   );
 }
 
+/* --------------------------------------------------------- pièces communes */
+
+/** Le panneau du système : un bloc arrondi, posé sur le fond de la dalle. */
+function Panneau({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <div
+      className={
+        "rounded-2xl border border-[color:var(--menu-tuile-bord)] bg-[color:var(--menu-tuile-fond)] " +
+        "shadow-[var(--menu-tuile-ombre)] backdrop-blur-[var(--menu-tuile-flou)] " +
+        className
+      }
+    >
+      {children}
+    </div>
+  );
+}
+
 function Titre({ children, tint }: { children: ReactNode; tint: Tint }) {
   return (
     <h2 className="mb-2.5 flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-[color:var(--menu-texte-doux)] uppercase">
       <span className="h-3 w-[3px] rounded-full" style={{ background: tint.to }} aria-hidden="true" />
       {children}
     </h2>
-  );
-}
-
-function Carte({ children }: { children: ReactNode }) {
-  return (
-    <div className="rounded-xl border border-[color:var(--menu-tuile-bord)] bg-[color:var(--menu-tuile-fond)] p-3.5 shadow-[var(--menu-tuile-ombre)] transition-colors hover:border-[color:var(--menu-accent)]">
-      {children}
-    </div>
   );
 }
 
@@ -95,8 +95,302 @@ function Etiquettes({ tags }: { tags?: string[] }) {
   );
 }
 
-function SectionBloc({ section, tint }: { section: Section; tint: Tint }) {
+/** Une ligne de liste du système : libellé à gauche, valeur à droite. */
+function Ligne({
+  gauche,
+  droite,
+  premiere,
+}: {
+  gauche: ReactNode;
+  droite: ReactNode;
+  premiere: boolean;
+}) {
+  return (
+    <div
+      className={
+        "flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-3.5 py-2.5 " +
+        (premiere ? "" : "border-t border-[color:var(--menu-tuile-bord)]")
+      }
+    >
+      {gauche}
+      {droite}
+    </div>
+  );
+}
+
+/** La vignette colorée de l'app, réutilisée partout où il en faut une. */
+function Vignette({
+  icone,
+  tint,
+  className,
+}: {
+  icone: IconKey;
+  tint: Tint;
+  className: string;
+}) {
+  return (
+    <span
+      className={"flex items-center justify-center " + className}
+      style={{ background: `linear-gradient(158deg, ${tint.from}, ${tint.to})`, color: tint.ink }}
+      aria-hidden="true"
+    >
+      <IconArt name={icone} className="h-[55%] w-[55%]" />
+    </span>
+  );
+}
+
+/* -------------------------------------------------------- fiche d'identité */
+
+function Fiche({
+  section,
+  tint,
+  icone,
+}: {
+  section: Extract<Section, { kind: "fiche" }>;
+  tint: Tint;
+  icone: IconKey;
+}) {
+  return (
+    <div className="flex flex-col gap-4">
+      <Panneau className="flex flex-col items-center gap-2 px-4 py-5 text-center">
+        <Vignette
+          icone={icone}
+          tint={tint}
+          className="aspect-square w-[clamp(54px,11cqw,92px)] rounded-[26%] shadow-[0_6px_16px_-8px_rgba(10,30,45,0.7)]"
+        />
+        <p className="text-[clamp(14px,2.2cqw,21px)] leading-tight font-semibold text-[color:var(--menu-texte)]">
+          <Txt value={section.titre} />
+        </p>
+        {section.sousTitre ? (
+          <p className="text-[clamp(9px,1.3cqw,12px)] leading-snug text-[color:var(--menu-texte-doux)]">
+            <Txt value={section.sousTitre} />
+          </p>
+        ) : null}
+      </Panneau>
+
+      {section.groupes.map((groupe) => (
+        <section key={groupe.titre}>
+          <Titre tint={tint}>{groupe.titre}</Titre>
+          <Panneau>
+            {groupe.lignes.map((ligne, index) => (
+              <Ligne
+                key={ligne.label}
+                premiere={index === 0}
+                gauche={
+                  <span className="flex min-w-0 items-center gap-2">
+                    {ligne.icone ? (
+                      <Vignette
+                        icone={ligne.icone}
+                        tint={tint}
+                        className="aspect-square w-[clamp(17px,2.4cqw,24px)] shrink-0 rounded-[28%]"
+                      />
+                    ) : null}
+                    <span className="text-[clamp(9px,1.3cqw,12px)] text-[color:var(--menu-texte-doux)]">
+                      {ligne.label}
+                    </span>
+                  </span>
+                }
+                droite={
+                  <span className="flex min-w-0 items-center gap-2">
+                    <Statut valeur={ligne.statut} />
+                    {ligne.href ? (
+                      <a
+                        href={ligne.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded text-[clamp(10px,1.45cqw,14px)] text-[color:var(--menu-accent)] underline decoration-1 underline-offset-4 outline-offset-4 hover:decoration-2"
+                      >
+                        <Txt value={ligne.valeur} />
+                      </a>
+                    ) : (
+                      <span className="text-[clamp(10px,1.45cqw,14px)] text-[color:var(--menu-texte)]">
+                        <Txt value={ligne.valeur} />
+                      </span>
+                    )}
+                  </span>
+                }
+              />
+            ))}
+          </Panneau>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+/* --------------------------------------------------------- relevé à barres */
+
+function Barres({ section, tint }: { section: Extract<Section, { kind: "barres" }>; tint: Tint }) {
+  return (
+    <section>
+      <Titre tint={tint}>{section.title}</Titre>
+      <Panneau className="px-3.5 py-3.5">
+        {section.legende ? (
+          <p className="mb-3 text-[clamp(8px,1.15cqw,11px)] leading-snug text-[color:var(--menu-texte-doux)]">
+            {section.legende}
+          </p>
+        ) : null}
+
+        <ol className="flex flex-col gap-2.5">
+          {section.items.map((item, index) => {
+            const part = Math.max(0, Math.min(1, item.valeur / item.max));
+            return (
+              <li key={index} className="flex items-center gap-3">
+                <span className="w-[34%] shrink-0 truncate text-[clamp(9px,1.3cqw,12px)] text-[color:var(--menu-texte-doux)]">
+                  <Txt value={item.label} />
+                </span>
+
+                <span className="relative h-[clamp(11px,1.7cqw,17px)] min-w-0 flex-1 overflow-hidden rounded-full bg-[color:var(--menu-tuile-bord)]">
+                  <span
+                    className="absolute inset-y-0 left-0 rounded-full"
+                    style={{
+                      width: `${(part * 100).toFixed(1)}%`,
+                      background: `linear-gradient(90deg, ${tint.from}, ${tint.to})`,
+                    }}
+                  />
+                </span>
+
+                <span className="flex shrink-0 items-center gap-2">
+                  <Statut valeur={item.statut} />
+                  <span className="text-[clamp(10px,1.5cqw,15px)] font-semibold tabular-nums text-[color:var(--menu-texte)]">
+                    {item.affiche}
+                  </span>
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      </Panneau>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- réglages */
+
+/** Le seul interrupteur de cette page, et il marche vraiment. */
+function Interrupteur() {
+  const { sonActif, basculerSon } = useNavigation();
+
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={sonActif}
+      aria-label={sonActif ? "Couper les sons" : "Activer les sons"}
+      onClick={basculerSon}
+      className={
+        "relative h-[clamp(16px,2.2cqw,22px)] w-[clamp(30px,4.2cqw,42px)] shrink-0 rounded-full border transition-colors " +
+        (sonActif
+          ? "border-transparent bg-[color:var(--menu-accent)]"
+          : "border-[color:var(--menu-tuile-bord)] bg-[color:var(--menu-tuile-fond)]")
+      }
+    >
+      <span
+        className={
+          "absolute top-1/2 aspect-square h-[76%] -translate-y-1/2 rounded-full bg-white shadow-[0_1px_3px_rgba(10,30,45,0.5)] transition-[left] " +
+          (sonActif ? "left-[calc(100%-2px)] -translate-x-full" : "left-[2px]")
+        }
+      />
+    </button>
+  );
+}
+
+function Reglages({
+  section,
+  tint,
+}: {
+  section: Extract<Section, { kind: "reglages" }>;
+  tint: Tint;
+}) {
+  return (
+    <section>
+      <Titre tint={tint}>{section.title}</Titre>
+      <Panneau>
+        {section.items.map((item, index) => (
+          <Ligne
+            key={item.nom}
+            premiere={index === 0}
+            gauche={
+              <span className="flex max-w-[70%] min-w-0 flex-col gap-0.5">
+                <span className="text-[clamp(10px,1.45cqw,14px)] font-semibold text-[color:var(--menu-texte)]">
+                  {item.nom}
+                </span>
+                <span className="text-[clamp(8px,1.15cqw,11px)] leading-snug text-[color:var(--menu-texte-doux)]">
+                  <Txt value={item.detail} />
+                </span>
+              </span>
+            }
+            droite={
+              item.interrupteur ? (
+                <Interrupteur />
+              ) : (
+                <span className="shrink-0 rounded-full border border-[color:var(--menu-tuile-bord)] px-2 py-0.5 text-[9px] tracking-[0.08em] text-[color:var(--menu-texte-doux)] uppercase">
+                  {item.commande ?? "sur la coque"}
+                </span>
+              )
+            }
+          />
+        ))}
+      </Panneau>
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------- aiguillage */
+
+/**
+ * Un rendu par type de section. Ajouter une section à une app, c'est écrire
+ * une ligne dans /content : rien à toucher ici tant qu'on reste dans les
+ * types existants.
+ *
+ * Les apps en « coque: fiche » mettent leur carte d'identité en vis-à-vis du
+ * reste, comme les fiches du système ; les autres empilent leurs panneaux.
+ */
+export function Sections({ app, tint }: { app: AppDef; tint: Tint }) {
+  const fiche = app.sections.find((section) => section.kind === "fiche");
+
+  if (app.coque === "fiche" && fiche?.kind === "fiche") {
+    const reste = app.sections.filter((section) => section !== fiche);
+    return (
+      <div className="grid items-start gap-4 @[520px]:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+        <Fiche section={fiche} tint={tint} icone={app.icon} />
+        <div className="flex flex-col gap-5">
+          {reste.map((section, index) => (
+            <SectionBloc key={index} section={section} tint={tint} icone={app.icon} />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-5">
+      {app.sections.map((section, index) => (
+        <SectionBloc key={index} section={section} tint={tint} icone={app.icon} />
+      ))}
+    </div>
+  );
+}
+
+function SectionBloc({
+  section,
+  tint,
+  icone,
+}: {
+  section: Section;
+  tint: Tint;
+  icone: IconKey;
+}) {
   switch (section.kind) {
+    case "fiche":
+      return <Fiche section={section} tint={tint} icone={icone} />;
+
+    case "barres":
+      return <Barres section={section} tint={tint} />;
+
+    case "reglages":
+      return <Reglages section={section} tint={tint} />;
+
     case "intro":
       return (
         <section>
@@ -104,7 +398,10 @@ function SectionBloc({ section, tint }: { section: Section; tint: Tint }) {
             <Txt value={section.lead} />
           </p>
           {section.body ? (
-            <TxtBloc value={section.body} className="mt-2.5 text-sm leading-relaxed text-[color:var(--menu-texte-doux)]" />
+            <TxtBloc
+              value={section.body}
+              className="mt-2.5 text-sm leading-relaxed text-[color:var(--menu-texte-doux)]"
+            />
           ) : null}
           <Etiquettes tags={section.tags} />
         </section>
@@ -130,7 +427,7 @@ function SectionBloc({ section, tint }: { section: Section; tint: Tint }) {
                   {item.org ? <Txt value={item.org} /> : null}
                   {item.period ? (
                     <>
-                      <span className="text-[color:var(--menu-texte-doux)] opacity-40" aria-hidden="true">
+                      <span className="opacity-40" aria-hidden="true">
                         ·
                       </span>
                       <Txt value={item.period} />
@@ -138,7 +435,7 @@ function SectionBloc({ section, tint }: { section: Section; tint: Tint }) {
                   ) : null}
                   {item.place ? (
                     <>
-                      <span className="text-[color:var(--menu-texte-doux)] opacity-40" aria-hidden="true">
+                      <span className="opacity-40" aria-hidden="true">
                         ·
                       </span>
                       <Txt value={item.place} />
@@ -146,7 +443,10 @@ function SectionBloc({ section, tint }: { section: Section; tint: Tint }) {
                   ) : null}
                 </p>
                 {item.body ? (
-                  <TxtBloc value={item.body} className="mt-2 text-sm leading-relaxed text-[color:var(--menu-texte-doux)]" />
+                  <TxtBloc
+                    value={item.body}
+                    className="mt-2 text-sm leading-relaxed text-[color:var(--menu-texte-doux)]"
+                  />
                 ) : null}
                 <Etiquettes tags={item.tags} />
               </li>
@@ -182,14 +482,20 @@ function SectionBloc({ section, tint }: { section: Section; tint: Tint }) {
                     </p>
                   ) : null}
                   {item.body ? (
-                    <TxtBloc value={item.body} className="mt-2 text-sm leading-relaxed text-[color:var(--menu-texte-doux)]" />
+                    <TxtBloc
+                      value={item.body}
+                      className="mt-2 text-sm leading-relaxed text-[color:var(--menu-texte-doux)]"
+                    />
                   ) : null}
                   <Etiquettes tags={item.tags} />
                 </>
               );
 
               return (
-                <Carte key={index}>
+                <Panneau
+                  key={index}
+                  className="p-3.5 transition-colors hover:border-[color:var(--menu-accent)]"
+                >
                   {item.href ? (
                     <a
                       href={item.href}
@@ -202,7 +508,7 @@ function SectionBloc({ section, tint }: { section: Section; tint: Tint }) {
                   ) : (
                     corps
                   )}
-                </Carte>
+                </Panneau>
               );
             })}
           </div>
@@ -256,10 +562,7 @@ function SectionBloc({ section, tint }: { section: Section; tint: Tint }) {
           <Titre tint={tint}>{section.title}</Titre>
           <dl className="grid gap-3 @[480px]:grid-cols-3">
             {section.items.map((item, index) => (
-              <div
-                key={index}
-                className="rounded-xl border border-[color:var(--menu-tuile-bord)] bg-[color:var(--menu-tuile-fond)] p-3 shadow-[var(--menu-tuile-ombre)]"
-              >
+              <Panneau key={index} className="p-3">
                 <dt className="flex flex-wrap items-center gap-2 text-[10px] tracking-[0.14em] text-[color:var(--menu-texte-doux)] uppercase">
                   <Txt value={item.label} />
                   <Statut valeur={item.statut} />
@@ -267,7 +570,7 @@ function SectionBloc({ section, tint }: { section: Section; tint: Tint }) {
                 <dd className="mt-1 text-sm text-[color:var(--menu-texte)]">
                   <Txt value={item.value} />
                 </dd>
-              </div>
+              </Panneau>
             ))}
           </dl>
         </section>
@@ -277,40 +580,46 @@ function SectionBloc({ section, tint }: { section: Section; tint: Tint }) {
       return (
         <section>
           <Titre tint={tint}>{section.title}</Titre>
-          <ul className="flex flex-col gap-2">
+          <Panneau>
             {section.items.map((item, index) => (
-              <li
+              <Ligne
                 key={index}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--menu-tuile-bord)] bg-[color:var(--menu-tuile-fond)] px-3.5 py-2.5 shadow-[var(--menu-tuile-ombre)]"
-              >
-                <span className="text-[11px] tracking-[0.12em] text-[color:var(--menu-texte-doux)] uppercase">
-                  {item.label}
-                </span>
-                {item.href ? (
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded text-sm text-[color:var(--menu-accent)] underline decoration-[color:var(--menu-accent)] decoration-1 underline-offset-4 outline-offset-4 hover:decoration-2"
-                  >
-                    <Txt value={item.value} />
-                  </a>
-                ) : (
-                  <span className="text-sm text-[color:var(--menu-texte)]">
-                    <Txt value={item.value} />
+                premiere={index === 0}
+                gauche={
+                  <span className="text-[11px] tracking-[0.12em] text-[color:var(--menu-texte-doux)] uppercase">
+                    {item.label}
                   </span>
-                )}
-              </li>
+                }
+                droite={
+                  item.href ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded text-sm text-[color:var(--menu-accent)] underline decoration-1 underline-offset-4 outline-offset-4 hover:decoration-2"
+                    >
+                      <Txt value={item.value} />
+                    </a>
+                  ) : (
+                    <span className="text-sm text-[color:var(--menu-texte)]">
+                      <Txt value={item.value} />
+                    </span>
+                  )
+                }
+              />
             ))}
-          </ul>
+          </Panneau>
         </section>
       );
 
     case "note":
       return (
-        <section className="rounded-xl border border-[color:var(--menu-tuile-bord)] bg-[color:var(--menu-tuile-fond)] p-3.5">
-          <TxtBloc value={section.body} className="text-sm leading-relaxed text-[color:var(--menu-texte-doux)]" />
-        </section>
+        <Panneau className="p-3.5">
+          <TxtBloc
+            value={section.body}
+            className="text-sm leading-relaxed text-[color:var(--menu-texte-doux)]"
+          />
+        </Panneau>
       );
 
     case "soon":
@@ -322,7 +631,10 @@ function SectionBloc({ section, tint }: { section: Section; tint: Tint }) {
           >
             {section.title}
           </span>
-          <TxtBloc value={section.body} className="max-w-md text-sm leading-relaxed text-[color:var(--menu-texte-doux)]" />
+          <TxtBloc
+            value={section.body}
+            className="max-w-md text-sm leading-relaxed text-[color:var(--menu-texte-doux)]"
+          />
         </section>
       );
   }

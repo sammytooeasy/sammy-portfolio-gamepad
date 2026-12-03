@@ -32,7 +32,7 @@ export const quant: AppDef = {
       title: "Expériences",
       items: [
         {
-          title: todo("nom de l'experience ou de la stratégie"),
+          title: todo("nom de l'expérience ou de la stratégie"),
           subtitle: todo("source des données"),
           statut: "en-cours",
           body: todo("hypothèses, méthode mathematique, frais pris en compte, validation, limites"),

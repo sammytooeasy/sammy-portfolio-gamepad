@@ -30,7 +30,7 @@ export const competitions: AppDef = {
           subtitle: todo("organisateur"),
           meta: todo("date"),
           statut: "prevu",
-          body: todo("ton rôle exact dans l'equipe, l'approche, le classement obtenu s'il y en a un"),
+          body: todo("ton rôle exact dans l'équipe, l'approche, le classement obtenu s'il y en a un"),
         },
       ],
     },

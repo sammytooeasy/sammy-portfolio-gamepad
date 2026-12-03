@@ -21,24 +21,30 @@ export const reglages: AppDef = {
       lead: "Les commandes de la console sont sur la coque, pas dans un menu.",
     },
     {
-      kind: "figures",
+      kind: "reglages",
       title: "Disponible maintenant",
       items: [
         {
-          label: "Son",
-          value:
-            "Bouton X, bouton Son de la coque, ou le bouton rond de la dalle. Coupé par défaut, le choix est retenu dans le navigateur.",
-          statut: "verifie",
+          nom: "Son",
+          detail:
+            "Coupé par défaut, et le choix est retenu dans le navigateur. Le bouton X et le bouton Son de la coque font la même chose.",
+          interrupteur: "son",
         },
         {
-          label: "Mouvement reduit",
-          value: "Suit le réglage du système d'exploitation. Aucune bascule à faire ici.",
-          statut: "verifie",
+          nom: "Mouvement réduit",
+          detail:
+            "Suit le réglage du système d'exploitation : cascade des tuiles, balancement de la coque et zoom d'ouverture s'arrêtent tous.",
+          commande: "système",
         },
         {
-          label: "Veille",
-          value: "Le bouton d'alimentation de la coque éteint la dalle.",
-          statut: "verifie",
+          nom: "Veille",
+          detail: "Éteint la dalle, et un clic la rallume.",
+          commande: "bouton Veille",
+        },
+        {
+          nom: "Habillage",
+          detail: "Nuit par défaut ; « vitrine » est le même menu en clair.",
+          commande: "?piste=vitrine",
         },
       ],
     },

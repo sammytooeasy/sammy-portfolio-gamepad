@@ -5,64 +5,110 @@ import { IconArt } from "@/components/home/IconArt";
 import { Txt } from "@/components/ui/Txt";
 import { tints } from "@/content/tints";
 import type { AppDef } from "@/content/types";
+import { useHorloge } from "@/lib/useHorloge";
 import { useNavigation } from "@/lib/navigation";
 
+const formatHeure = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit" });
+
 /**
- * Une app ouverte, plein écran sur la dalle. L'en-tête reprend la couleur de
- * l'app, comme les bandeaux du menu de la console.
+ * Une pastille de bouton, comme les logiciels de console en affichent en bas
+ * d'écran : le bouton dessiné, puis ce qu'il fait. On n'y met que des
+ * commandes qui marchent vraiment dans l'app ouverte.
+ */
+function Rappel({ bouton, children }: { bouton: string; children: string }) {
+  return (
+    <span className="flex items-center gap-1.5">
+      <span
+        className="flex aspect-square w-[clamp(13px,1.9cqw,18px)] items-center justify-center rounded-full
+          border border-[color:var(--menu-texte-doux)] text-[clamp(7px,1cqw,10px)] leading-none font-bold
+          text-[color:var(--menu-texte)]"
+        aria-hidden="true"
+      >
+        {bouton}
+      </span>
+      <span className="text-[clamp(8px,1.15cqw,11px)] text-[color:var(--menu-texte-doux)]">
+        {children}
+      </span>
+    </span>
+  );
+}
+
+/**
+ * Une app ouverte, plein écran sur la dalle. Le châssis est celui d'un
+ * logiciel de console et non d'une page web : un bandeau à la couleur de
+ * l'app avec le gros bouton de retour à gauche, le contenu au milieu, et une
+ * barre de rappel des boutons en bas avec l'heure.
  */
 export function AppWindow({ app }: { app: AppDef }) {
-  const { retour } = useNavigation();
+  const { retour, accueil } = useNavigation();
   const tint = tints[app.tint];
+  const heure = useHorloge(formatHeure);
 
   return (
     <div className="absolute inset-0 flex flex-col overflow-hidden bg-[image:var(--menu-fond)]">
-      {/* Bandeau coloré de l'app. */}
+      {/* Bandeau de l'app. */}
       <header
-        className="relative z-10 flex shrink-0 items-center gap-2.5 px-[3%] py-[1.6%] text-white shadow-[0_2px_10px_-4px_rgba(30,60,80,0.5)]"
-        style={{ background: `linear-gradient(170deg, ${tint.from}, ${tint.to})` }}
+        className="relative z-10 flex shrink-0 items-center gap-[2.5%] px-[2.5%] py-[1.4%] text-white
+          shadow-[0_3px_14px_-5px_rgba(10,30,45,0.6)]"
+        style={{ background: `linear-gradient(168deg, ${tint.from}, ${tint.to})` }}
       >
         <button
           type="button"
           onClick={retour}
-          className="flex items-center gap-1 rounded-full border border-white/45 bg-white/20 py-1 pr-2.5 pl-1.5 text-[clamp(9px,1.4cqw,12px)] leading-none font-medium text-white transition hover:bg-white/35"
+          className="flex shrink-0 items-center gap-2 rounded-full border border-white/50 bg-white/20
+            py-[0.5em] pr-[1.1em] pl-[0.6em] text-[clamp(9px,1.35cqw,13px)] leading-none font-semibold
+            text-white backdrop-blur-sm transition-colors hover:bg-white/35"
         >
-          <svg
-            viewBox="0 0 16 16"
+          <span
+            className="flex aspect-square w-[1.7em] items-center justify-center rounded-full border border-white/70 text-[0.85em]"
             aria-hidden="true"
-            className="h-3 w-3 fill-none stroke-current stroke-[2.4]"
           >
-            <path d="M10 3 5 8l5 5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          Accueil
+            B
+          </span>
+          Retour
         </button>
 
         <span
-          className="flex aspect-square w-[clamp(22px,3.4cqw,32px)] shrink-0 items-center justify-center rounded-[26%] border border-white/50 bg-white/20"
+          className="flex aspect-square w-[clamp(26px,4cqw,40px)] shrink-0 items-center justify-center
+            rounded-[26%] border border-white/45 bg-white/20"
           aria-hidden="true"
         >
           <IconArt name={app.icon} className="h-[58%] w-[58%]" />
         </span>
 
-        <div className="min-w-0">
-          <h1 className="truncate text-[clamp(12px,1.9cqw,17px)] leading-tight font-semibold">
+        <div className="min-w-0 flex-1">
+          <h1 className="truncate text-[clamp(13px,2.1cqw,20px)] leading-tight font-semibold">
             {app.name}
           </h1>
-          <p className="truncate text-[clamp(8px,1.2cqw,11px)] leading-tight text-white/80">
+          <p className="truncate text-[clamp(8px,1.2cqw,12px)] leading-tight text-white/85">
             <Txt value={app.tagline} />
           </p>
         </div>
       </header>
 
-      <div
-        id="contenu-app"
-        className="screen-scroll relative z-10 min-h-0 flex-1 px-[4%] py-[3%]"
-      >
-        <Sections sections={app.sections} tint={tint} />
-        <p className="mt-7 pb-1 text-center text-[clamp(8px,1.1cqw,11px)] text-[color:var(--menu-texte-doux)] opacity-70">
-          B, Select ou Échap pour revenir à l&apos;accueil
-        </p>
+      <div id="contenu-app" className="screen-scroll relative z-10 min-h-0 flex-1 px-[4%] py-[3%]">
+        <Sections app={app} tint={tint} />
       </div>
+
+      {/* Barre de rappel des boutons. */}
+      <footer
+        className="relative z-10 flex shrink-0 items-center gap-[4%] border-t border-[color:var(--menu-tuile-bord)]
+          bg-[color:var(--menu-barre-fond)] px-[3%] py-[1%] backdrop-blur-sm"
+      >
+        <Rappel bouton="B">Retour</Rappel>
+        <Rappel bouton="✛">Défiler</Rappel>
+        <button
+          type="button"
+          onClick={accueil}
+          className="rounded-full text-[clamp(8px,1.15cqw,11px)] text-[color:var(--menu-texte-doux)]
+            underline-offset-4 transition-colors hover:text-[color:var(--menu-accent)] hover:underline"
+        >
+          Accueil
+        </button>
+        <span className="ml-auto text-[clamp(8px,1.15cqw,11px)] tabular-nums text-[color:var(--menu-texte-doux)]">
+          {heure}
+        </span>
+      </footer>
     </div>
   );
 }

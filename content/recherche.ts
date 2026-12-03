@@ -33,7 +33,7 @@ export const recherche: AppDef = {
           body: todo("formule en une ou deux phrases la question exacte que tu poses"),
         },
         {
-          title: "Revue de litterature",
+          title: "Revue de littérature",
           statut: "en-cours",
           body: todo("les travaux dont tu pars, et ce qu'ils laissent ouvert"),
         },

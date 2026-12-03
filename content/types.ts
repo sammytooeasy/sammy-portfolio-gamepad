@@ -102,6 +102,45 @@ export type LinkItem = {
   copy?: boolean;
 };
 
+/**
+ * Une ligne de fiche d'identité : un libellé à gauche, une valeur à droite,
+ * comme les fiches du système.
+ */
+export type FicheLigne = {
+  label: string;
+  valeur: Text;
+  icone?: IconKey;
+  href?: string;
+  statut?: Preuve;
+};
+
+export type FicheGroupe = { titre: string; lignes: FicheLigne[] };
+
+/**
+ * Une barre du relevé d'activité. `valeur` et `max` tracent la barre,
+ * `affiche` est ce qu'on lit au bout : les deux peuvent différer, par exemple
+ * une barre à l'allure moyenne et un temps affiché.
+ */
+export type BarreItem = {
+  label: Text;
+  valeur: number;
+  max: number;
+  affiche: string;
+  statut?: Preuve;
+};
+
+/**
+ * Une ligne de réglage. `commande` dit où se trouve la vraie commande quand
+ * elle n'est pas ici : aucune bascule décorative sur ce site.
+ */
+export type ReglageItem = {
+  nom: string;
+  detail: Text;
+  /** Le seul réglage que cette page pilote vraiment. */
+  interrupteur?: "son";
+  commande?: string;
+};
+
 export type Section =
   | { kind: "intro"; lead: Text; body?: Text; tags?: string[] }
   | { kind: "timeline"; title: string; items: TimelineItem[] }
@@ -109,6 +148,9 @@ export type Section =
   | { kind: "gallery"; title: string; items: GalleryItem[] }
   | { kind: "figures"; title: string; items: FigureItem[] }
   | { kind: "links"; title: string; items: LinkItem[] }
+  | { kind: "fiche"; titre: Text; sousTitre?: Text; groupes: FicheGroupe[] }
+  | { kind: "barres"; title: string; legende?: string; items: BarreItem[] }
+  | { kind: "reglages"; title: string; items: ReglageItem[] }
   | { kind: "note"; body: Text }
   | { kind: "soon"; title: string; body: Text };
 
@@ -132,6 +174,12 @@ export type AppDef = {
   tint: TintKey;
   /** Pastille sur l'icône, par exemple « bientôt ». */
   badge?: string;
+  /**
+   * La disposition du contenu. « fiche » met la carte d'identité en vis-à-vis
+   * du reste, comme les fiches du système ; « liste » est la disposition par
+   * défaut, en panneaux empilés.
+   */
+  coque?: "liste" | "fiche";
   tv: TvCard;
   sections: Section[];
 };

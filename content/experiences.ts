@@ -3,7 +3,7 @@ import { todo } from "./types";
 
 /**
  * App 13 — Expériences. Stages, recherche, projets professionnels. Une
- * candidature n'est pas une experience : seules les missions réellement
+ * candidature n'est pas une expérience : seules les missions réellement
  * effectuées figurent ici.
  */
 export const experiences: AppDef = {
