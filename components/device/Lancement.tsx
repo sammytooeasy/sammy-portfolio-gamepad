@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
 import { IconArt } from "@/components/home/IconArt";
+import { Txt } from "@/components/ui/Txt";
 import { appBySlug } from "@/content/apps";
 import { tints } from "@/content/tints";
 import { useNavigation, type Origine } from "@/lib/navigation";
@@ -110,7 +111,7 @@ function Voile({ slug, origine }: { slug: string; origine: Origine }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, delay: 0.22 }}
         >
-          {app.name}
+          <Txt value={app.name} />
         </motion.span>
 
         {/* Indéterminée : elle dit que ça travaille, pas où ça en est. */}

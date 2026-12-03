@@ -4,6 +4,7 @@ import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { useEffect } from "react";
 import { COLONNES } from "@/content/apps";
 import { useDemarrage } from "@/lib/demarrage";
+import { useMots } from "@/lib/mots";
 import { useNavigation } from "@/lib/navigation";
 import { AppIcon } from "./AppIcon";
 import { Dock } from "./Dock";
@@ -12,6 +13,7 @@ import { TopBar } from "./TopBar";
 /** Les grandes flèches translucides des bords, pour changer de page. */
 function PageArrow({ sens }: { sens: "gauche" | "droite" }) {
   const { page, nbPages, allerPage } = useNavigation();
+  const mots = useMots();
   const cible = sens === "droite" ? page + 1 : page - 1;
   if (cible < 0 || cible > nbPages - 1) return null;
 
@@ -19,7 +21,7 @@ function PageArrow({ sens }: { sens: "gauche" | "droite" }) {
     <button
       type="button"
       onClick={() => allerPage(cible)}
-      aria-label={sens === "droite" ? "Page suivante" : "Page précédente"}
+      aria-label={sens === "droite" ? mots.pageSuivante : mots.pagePrecedente}
       className={
         "absolute top-1/2 z-10 flex h-[46%] w-[5.5%] -translate-y-1/2 items-center justify-center " +
         "text-[color:var(--menu-fleche)] transition-transform hover:scale-105 active:scale-95 " +
@@ -47,13 +49,14 @@ function PageArrow({ sens }: { sens: "gauche" | "droite" }) {
  */
 function BoutonSon() {
   const { sonActif, basculerSon } = useNavigation();
+  const mots = useMots();
 
   return (
     <button
       type="button"
       onClick={basculerSon}
       aria-pressed={sonActif}
-      aria-label={sonActif ? "Couper les sons" : "Activer les sons"}
+      aria-label={sonActif ? mots.couperSon : mots.activerSon}
       className="absolute right-[2.5%] bottom-[3%] z-10 flex aspect-square w-[clamp(26px,5cqw,48px)]
         items-center justify-center rounded-full border border-[color:var(--menu-tuile-bord)]
         bg-[color:var(--menu-tuile-fond)] text-[color:var(--menu-texte)]

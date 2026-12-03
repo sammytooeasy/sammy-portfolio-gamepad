@@ -1,14 +1,20 @@
 "use client";
 
+import { useMots } from "@/lib/mots";
 import { useNavigation, type Direction } from "@/lib/navigation";
 
-type Branche = { direction: Direction; aire: string; libelle: string; coins: string };
+type Branche = {
+  direction: Direction;
+  aire: string;
+  libelle: "haut" | "bas" | "gauche" | "droite";
+  coins: string;
+};
 
 const branches: Branche[] = [
-  { direction: "haut", aire: "col-start-2 row-start-1", libelle: "Haut", coins: "rounded-t-[36%]" },
-  { direction: "gauche", aire: "col-start-1 row-start-2", libelle: "Gauche", coins: "rounded-l-[36%]" },
-  { direction: "droite", aire: "col-start-3 row-start-2", libelle: "Droite", coins: "rounded-r-[36%]" },
-  { direction: "bas", aire: "col-start-2 row-start-3", libelle: "Bas", coins: "rounded-b-[36%]" },
+  { direction: "haut", aire: "col-start-2 row-start-1", libelle: "haut", coins: "rounded-t-[36%]" },
+  { direction: "gauche", aire: "col-start-1 row-start-2", libelle: "gauche", coins: "rounded-l-[36%]" },
+  { direction: "droite", aire: "col-start-3 row-start-2", libelle: "droite", coins: "rounded-r-[36%]" },
+  { direction: "bas", aire: "col-start-2 row-start-3", libelle: "bas", coins: "rounded-b-[36%]" },
 ];
 
 /**
@@ -18,6 +24,7 @@ const branches: Branche[] = [
  */
 export function Dpad({ className = "" }: { className?: string }) {
   const { deplacer } = useNavigation();
+  const mots = useMots();
 
   const relief =
     "bg-[linear-gradient(170deg,#fbfbfc_0%,#eceef2_45%,#dadde4_100%)] " +
@@ -28,13 +35,13 @@ export function Dpad({ className = "" }: { className?: string }) {
     <div
       className={"grid aspect-square grid-cols-3 grid-rows-3 " + className}
       role="group"
-      aria-label="Croix directionnelle"
+      aria-label={mots.croix}
     >
       {branches.map((branche) => (
         <button
           key={branche.direction}
           type="button"
-          aria-label={branche.libelle}
+          aria-label={mots[branche.libelle]}
           onClick={() => deplacer(branche.direction)}
           className={relief + " " + branche.aire + " " + branche.coins}
         />

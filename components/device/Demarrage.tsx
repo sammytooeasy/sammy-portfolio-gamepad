@@ -4,9 +4,11 @@ import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useMemo } from "react";
 import { apps, nbACompleter, pageCount } from "@/content/apps";
+import { Txt } from "@/components/ui/Txt";
 import { profile } from "@/content/profile";
 import { useRendu } from "@/lib/affichage";
 import { demarrerUneFois, finir, useDemarrage } from "@/lib/demarrage";
+import { useMots } from "@/lib/mots";
 import { useNavigation } from "@/lib/navigation";
 
 /**
@@ -136,6 +138,7 @@ export function Demarrage() {
   const pathname = usePathname();
   const rendu = useRendu();
   const { sonActif } = useNavigation();
+  const mots = useMots();
 
   useEffetAvantPeinture(() => {
     demarrerUneFois(pathname !== "/");
@@ -161,16 +164,19 @@ export function Demarrage() {
   const lectures = useMemo<Lecture[]>(() => {
     if (etape !== "controles") return [];
     return [
-      { label: "Coque", valeur: rendu === "volume" ? "volume · WebGL" : "plate · CSS" },
-      { label: "Dalle", valeur: `${window.innerWidth} × ${window.innerHeight}` },
-      { label: "Son", valeur: sonActif ? "actif" : "coupé" },
       {
-        label: "Apps",
-        valeur: `${apps.length} en ${pageCount} page${pageCount > 1 ? "s" : ""}`,
+        label: mots.lectureCoque,
+        valeur: rendu === "volume" ? mots.coqueVolume : mots.coquePlate,
       },
-      { label: "Contenu", valeur: `${nbACompleter} à compléter` },
+      { label: mots.lectureDalle, valeur: `${window.innerWidth} × ${window.innerHeight}` },
+      { label: mots.son, valeur: sonActif ? mots.sonActif : mots.sonCoupe },
+      {
+        label: mots.lectureApps,
+        valeur: `${apps.length} ${mots.enPage} ${pageCount} ${pageCount > 1 ? mots.pages : mots.pageUne}`,
+      },
+      { label: mots.lectureContenu, valeur: `${nbACompleter} ${mots.champsAComrpleter}` },
     ];
-  }, [etape, rendu, sonActif]);
+  }, [etape, mots, rendu, sonActif]);
 
   const marqueVisible = etape === "marque" || etape === "controles" || etape === "salut";
   const rangee = etape === "controles" || etape === "salut";
@@ -182,7 +188,7 @@ export function Demarrage() {
           key="demarrage"
           data-demarrage=""
           role="status"
-          aria-label="Démarrage de l'appareil"
+          aria-label={mots.demarrage}
           onPointerDown={finir}
           exit={{ opacity: 0, scale: 1.03 }}
           transition={{ duration: 0.42, ease: [0.22, 0.61, 0.36, 1] }}
@@ -228,7 +234,7 @@ export function Demarrage() {
                 transition={{ duration: 0.3, delay: 0.72 }}
                 className="max-w-[46ch] text-[clamp(7px,1.05cqw,11px)] leading-snug text-white/35"
               >
-                {profile.independance}
+                <Txt value={profile.independance} />
               </motion.p>
             </motion.div>
           ) : null}
@@ -262,7 +268,7 @@ export function Demarrage() {
                   className="absolute inset-x-0 top-0 text-[clamp(16px,3.2cqw,32px)] leading-none
                     font-semibold text-white"
                 >
-                  Bonjour.
+                  {mots.bonjour}
                 </motion.p>
               ) : null}
             </AnimatePresence>
@@ -282,7 +288,7 @@ export function Demarrage() {
                   px-[0.9em] py-[0.45em] text-[clamp(7px,1.05cqw,11px)] text-white/55
                   transition-colors hover:border-white/45 hover:text-white"
               >
-                Passer
+                {mots.passer}
               </motion.button>
             ) : null}
           </AnimatePresence>

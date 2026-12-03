@@ -6,14 +6,38 @@
 /** Un texte que Sammy n'a pas encore écrit. Rendu en évidence sur le site. */
 export type Todo = { readonly todo: string };
 
-/** Soit un texte définitif, soit un « à compléter ». */
-export type Text = string | Todo;
+/**
+ * Un texte dans les deux langues. `en` peut manquer : le site affiche alors
+ * le français et le signale, comme il signale déjà les « à compléter ». Mieux
+ * vaut une phrase française marquée « à traduire » qu'une page à trous.
+ */
+export type Duo = { readonly fr: string; readonly en?: string };
+
+/**
+ * Ce que /content peut mettre dans un champ de texte :
+ *
+ * — une chaîne nue, identique dans les deux langues : un nom propre, un
+ *   chiffre, « Python » ;
+ * — `duo("Back", "Retour")`, traduit ;
+ * — `fr("…")`, écrit en français et pas encore traduit ;
+ * — `todo("…")`, pas encore écrit du tout.
+ */
+export type Text = string | Duo | Todo;
 
 /** Marque un texte comme à écrire : `todo("ton titre de poste")`. */
 export const todo = (hint: string): Todo => ({ todo: hint });
 
+/** Les deux versions d'un même texte : `duo("Research", "Recherche")`. */
+export const duo = (en: string, fr: string): Duo => ({ en, fr });
+
+/** Du français qui attend sa traduction : `fr("…")`. */
+export const fr = (texte: string): Duo => ({ fr: texte });
+
 export const isTodo = (value: Text): value is Todo =>
   typeof value === "object" && value !== null && "todo" in value;
+
+export const isDuo = (value: Text): value is Duo =>
+  typeof value === "object" && value !== null && "fr" in value;
 
 export type TintKey =
   | "ardoise"
@@ -70,7 +94,7 @@ export type TimelineItem = {
   period?: Text;
   place?: Text;
   body?: Text;
-  tags?: string[];
+  tags?: Text[];
   href?: string;
 };
 
@@ -80,7 +104,7 @@ export type CardItem = {
   subtitle?: Text;
   body?: Text;
   meta?: Text;
-  tags?: string[];
+  tags?: Text[];
   href?: string;
 };
 
@@ -95,7 +119,7 @@ export type GalleryItem = {
 export type FigureItem = { label: Text; value: Text; statut?: Preuve };
 
 export type LinkItem = {
-  label: string;
+  label: Text;
   value: Text;
   href?: string;
   /** Texte du bouton de copie, pour une adresse e-mail par exemple. */
@@ -107,14 +131,14 @@ export type LinkItem = {
  * comme les fiches du système.
  */
 export type FicheLigne = {
-  label: string;
+  label: Text;
   valeur: Text;
   icone?: IconKey;
   href?: string;
   statut?: Preuve;
 };
 
-export type FicheGroupe = { titre: string; lignes: FicheLigne[] };
+export type FicheGroupe = { titre: Text; lignes: FicheLigne[] };
 
 /**
  * Une barre du relevé d'activité. `valeur` et `max` tracent la barre,
@@ -134,13 +158,13 @@ export type BarreItem = {
  * elle n'est pas ici : aucune bascule décorative sur ce site.
  */
 export type ReglageItem = {
-  nom: string;
+  nom: Text;
   detail: Text;
   /** Le seul réglage que cette page pilote vraiment. */
   interrupteur?: "son";
   /** Une action que la page déclenche, au lieu d'un état qu'elle retient. */
   action?: "demarrage";
-  commande?: string;
+  commande?: Text;
 };
 
 /**
@@ -154,7 +178,7 @@ export type ArticleItem = {
   mention?: Text;
   meta?: Text;
   corps?: Text;
-  tags?: string[];
+  tags?: Text[];
   href?: string;
   statut?: Preuve;
 };
@@ -165,7 +189,7 @@ export type PageItem = {
   source?: Text;
   date?: Text;
   corps?: Text;
-  tags?: string[];
+  tags?: Text[];
   statut?: Preuve;
 };
 
@@ -196,21 +220,21 @@ export type OuvrageItem = {
 };
 
 export type Section =
-  | { kind: "intro"; lead: Text; body?: Text; tags?: string[] }
-  | { kind: "timeline"; title: string; items: TimelineItem[] }
-  | { kind: "cards"; title: string; items: CardItem[] }
-  | { kind: "gallery"; title: string; items: GalleryItem[] }
-  | { kind: "figures"; title: string; items: FigureItem[] }
-  | { kind: "links"; title: string; items: LinkItem[] }
+  | { kind: "intro"; lead: Text; body?: Text; tags?: Text[] }
+  | { kind: "timeline"; title: Text; items: TimelineItem[] }
+  | { kind: "cards"; title: Text; items: CardItem[] }
+  | { kind: "gallery"; title: Text; items: GalleryItem[] }
+  | { kind: "figures"; title: Text; items: FigureItem[] }
+  | { kind: "links"; title: Text; items: LinkItem[] }
   | { kind: "fiche"; titre: Text; sousTitre?: Text; groupes: FicheGroupe[] }
-  | { kind: "barres"; title: string; legende?: string; items: BarreItem[] }
-  | { kind: "reglages"; title: string; items: ReglageItem[] }
-  | { kind: "boutique"; title: string; legende?: string; items: ArticleItem[] }
-  | { kind: "carnet"; title: string; legende?: string; items: PageItem[] }
-  | { kind: "vitrine"; title: string; legende?: string; items: SocleItem[] }
-  | { kind: "etagere"; title: string; legende?: string; items: OuvrageItem[] }
+  | { kind: "barres"; title: Text; legende?: Text; items: BarreItem[] }
+  | { kind: "reglages"; title: Text; items: ReglageItem[] }
+  | { kind: "boutique"; title: Text; legende?: Text; items: ArticleItem[] }
+  | { kind: "carnet"; title: Text; legende?: Text; items: PageItem[] }
+  | { kind: "vitrine"; title: Text; legende?: Text; items: SocleItem[] }
+  | { kind: "etagere"; title: Text; legende?: Text; items: OuvrageItem[] }
   | { kind: "note"; body: Text }
-  | { kind: "soon"; title: string; body: Text };
+  | { kind: "soon"; title: Text; body: Text };
 
 /* -------------------------------------------------------------------- apps */
 
@@ -225,13 +249,13 @@ export type AppDef = {
   /** Fin de l'URL : /projets, /recherche… */
   slug: string;
   /** Étiquette sous l'icône et titre de la fenêtre. */
-  name: string;
+  name: Text;
   /** Phrase courte, sous le titre de la fenêtre. */
   tagline: Text;
   icon: IconKey;
   tint: TintKey;
   /** Pastille sur l'icône, par exemple « bientôt ». */
-  badge?: string;
+  badge?: Text;
   /**
    * La disposition du contenu. « fiche » met la carte d'identité en vis-à-vis
    * du reste, comme les fiches du système ; « liste » est la disposition par
@@ -262,7 +286,7 @@ export type Profile = {
    * d'une console du commerce sans en reprendre le moindre élément : il le dit
    * lui-même, au même endroit qu'une console affiche ses mentions légales.
    */
-  independance: string;
+  independance: Text;
   city: { name: string; latitude: number; longitude: number; timezone: string };
   dock: DockLink[];
 };

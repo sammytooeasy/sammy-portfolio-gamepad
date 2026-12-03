@@ -12,8 +12,10 @@ import type {
   Preuve,
   ReglageItem,
   Section,
+  Text,
 } from "@/content/types";
 import { rejouer } from "@/lib/demarrage";
+import { useMots } from "@/lib/mots";
 import { useNavigation } from "@/lib/navigation";
 
 /* ------------------------------------------------------------- provenance */
@@ -23,38 +25,31 @@ import { useNavigation } from "@/lib/navigation";
  * passer pour un résultat officiel, et un projet en cours ne doit pas passer
  * pour un projet publié : la pastille le dit sur chaque entrée.
  */
-const preuves: Record<Preuve, { texte: string; titre: string; classe: string }> = {
-  verifie: {
-    texte: "Vérifié",
-    titre: "Vérifiable directement sur ce site",
-    classe: "border-emerald-400/60 text-emerald-600",
-  },
-  declare: {
-    texte: "Déclaré",
-    titre: "Rapporté par Sammy, sans justificatif publié ici",
-    classe: "border-sky-400/60 text-sky-600",
-  },
-  "en-cours": {
-    texte: "En cours",
-    titre: "Travail en cours, rien n'est publié",
-    classe: "border-violet-400/60 text-violet-500",
-  },
-  prevu: {
-    texte: "À venir",
-    titre: "Rien n'a encore eu lieu : entrée en attente de contenu",
-    classe: "border-amber-400/70 text-amber-600",
-  },
+const classesPreuve: Record<Preuve, string> = {
+  verifie: "border-emerald-400/60 text-emerald-600",
+  declare: "border-sky-400/60 text-sky-600",
+  "en-cours": "border-violet-400/60 text-violet-500",
+  prevu: "border-amber-400/70 text-amber-600",
 };
 
 function Statut({ valeur }: { valeur?: Preuve }) {
+  const mots = useMots();
   if (!valeur) return null;
-  const preuve = preuves[valeur];
+
+  const libelles: Record<Preuve, { texte: string; titre: string }> = {
+    verifie: { texte: mots.verifie, titre: mots.verifieQuoi },
+    declare: { texte: mots.declare, titre: mots.declareQuoi },
+    "en-cours": { texte: mots.enCours, titre: mots.enCoursQuoi },
+    prevu: { texte: mots.prevu, titre: mots.prevuQuoi },
+  };
+  const preuve = libelles[valeur];
+
   return (
     <span
       title={preuve.titre}
       className={
         "shrink-0 rounded-full border px-1.5 py-px text-[9px] leading-[1.6] font-semibold tracking-[0.08em] uppercase " +
-        preuve.classe
+        classesPreuve[valeur]
       }
     >
       {preuve.texte}
@@ -89,25 +84,25 @@ function Titre({ children, tint }: { children: ReactNode; tint: Tint }) {
 }
 
 /** La ligne qui dit ce qu'on regarde, juste sous le titre d'une section. */
-function Legende({ children }: { children?: string }) {
-  if (!children) return null;
+function Legende({ valeur }: { valeur?: Text }) {
+  if (!valeur) return null;
   return (
     <p className="mb-2 text-[clamp(8px,1.15cqw,11px)] leading-snug text-[color:var(--menu-texte-doux)]">
-      {children}
+      <Txt value={valeur} />
     </p>
   );
 }
 
-function Etiquettes({ tags }: { tags?: string[] }) {
+function Etiquettes({ tags }: { tags?: Text[] }) {
   if (!tags?.length) return null;
   return (
     <ul className="mt-2.5 flex flex-wrap gap-1.5">
-      {tags.map((tag) => (
+      {tags.map((tag, index) => (
         <li
-          key={tag}
+          key={index}
           className="rounded-full border border-[color:var(--menu-tuile-bord)] bg-[color:var(--menu-tuile-fond)] px-2 py-0.5 text-[10px] text-[color:var(--menu-texte-doux)]"
         >
-          {tag}
+          <Txt value={tag} />
         </li>
       ))}
     </ul>
@@ -187,13 +182,15 @@ function Fiche({
         ) : null}
       </Panneau>
 
-      {section.groupes.map((groupe) => (
-        <section key={groupe.titre}>
-          <Titre tint={tint}>{groupe.titre}</Titre>
+      {section.groupes.map((groupe, indexGroupe) => (
+        <section key={indexGroupe}>
+          <Titre tint={tint}>
+            <Txt value={groupe.titre} />
+          </Titre>
           <Panneau>
             {groupe.lignes.map((ligne, index) => (
               <Ligne
-                key={ligne.label}
+                key={index}
                 premiere={index === 0}
                 gauche={
                   <span className="flex min-w-0 items-center gap-2">
@@ -205,7 +202,7 @@ function Fiche({
                       />
                     ) : null}
                     <span className="text-[clamp(9px,1.3cqw,12px)] text-[color:var(--menu-texte-doux)]">
-                      {ligne.label}
+                      <Txt value={ligne.label} />
                     </span>
                   </span>
                 }
@@ -242,11 +239,13 @@ function Fiche({
 function Barres({ section, tint }: { section: Extract<Section, { kind: "barres" }>; tint: Tint }) {
   return (
     <section>
-      <Titre tint={tint}>{section.title}</Titre>
+      <Titre tint={tint}>
+        <Txt value={section.title} />
+      </Titre>
       <Panneau className="px-3.5 py-3.5">
         {section.legende ? (
           <p className="mb-3 text-[clamp(8px,1.15cqw,11px)] leading-snug text-[color:var(--menu-texte-doux)]">
-            {section.legende}
+            <Txt value={section.legende} />
           </p>
         ) : null}
 
@@ -302,8 +301,10 @@ function Boutique({
 }) {
   return (
     <section>
-      <Titre tint={tint}>{section.title}</Titre>
-      <Legende>{section.legende}</Legende>
+      <Titre tint={tint}>
+        <Txt value={section.title} />
+      </Titre>
+      <Legende valeur={section.legende} />
 
       <ul className="flex flex-col gap-2">
         {section.items.map((item, index) => {
@@ -387,8 +388,10 @@ function Boutique({
 function Carnet({ section, tint }: { section: Extract<Section, { kind: "carnet" }>; tint: Tint }) {
   return (
     <section>
-      <Titre tint={tint}>{section.title}</Titre>
-      <Legende>{section.legende}</Legende>
+      <Titre tint={tint}>
+        <Txt value={section.title} />
+      </Titre>
+      <Legende valeur={section.legende} />
 
       <ol className="flex flex-col gap-2">
         {section.items.map((item, index) => (
@@ -450,8 +453,10 @@ function Vitrine({
 }) {
   return (
     <section>
-      <Titre tint={tint}>{section.title}</Titre>
-      <Legende>{section.legende}</Legende>
+      <Titre tint={tint}>
+        <Txt value={section.title} />
+      </Titre>
+      <Legende valeur={section.legende} />
 
       <ul className="grid grid-cols-2 gap-3 @[520px]:grid-cols-3">
         {section.items.map((item, index) => {
@@ -523,11 +528,11 @@ function Vitrine({
 
 /* ----------------------------------------------------------------- étagère */
 
-const etats: Record<EtatLecture, { libelle: string; couleur: string }> = {
-  "en-cours": { libelle: "En cours", couleur: "var(--menu-accent)" },
-  termine: { libelle: "Terminé", couleur: "#34d399" },
-  "a-lire": { libelle: "À lire", couleur: "var(--menu-tuile-bord)" },
-  abandonne: { libelle: "Abandonné", couleur: "#94a3b8" },
+const couleursEtat: Record<EtatLecture, string> = {
+  "en-cours": "var(--menu-accent)",
+  termine: "#34d399",
+  "a-lire": "var(--menu-tuile-bord)",
+  abandonne: "#94a3b8",
 };
 
 /** L'étagère : une tranche par ouvrage, et la planche sous la rangée. */
@@ -538,15 +543,25 @@ function Etagere({
   section: Extract<Section, { kind: "etagere" }>;
   tint: Tint;
 }) {
+  const mots = useMots();
+
   return (
     <section>
-      <Titre tint={tint}>{section.title}</Titre>
-      <Legende>{section.legende}</Legende>
+      <Titre tint={tint}>
+        <Txt value={section.title} />
+      </Titre>
+      <Legende valeur={section.legende} />
 
       <Panneau className="px-3 pt-3 pb-3">
         <ul className="flex flex-col gap-2.5">
           {section.items.map((item, index) => {
-            const etat = item.etat ? etats[item.etat] : null;
+            const libelles: Record<EtatLecture, string> = {
+              "en-cours": mots.lectureEnCours,
+              termine: mots.lectureTerminee,
+              "a-lire": mots.lectureALire,
+              abandonne: mots.lectureAbandonnee,
+            };
+            const etat = item.etat ? { libelle: libelles[item.etat], couleur: couleursEtat[item.etat] } : null;
 
             return (
               <li key={index} className="flex items-center gap-3">
@@ -601,13 +616,14 @@ function Etagere({
 /** Le seul interrupteur de cette page, et il marche vraiment. */
 function Interrupteur() {
   const { sonActif, basculerSon } = useNavigation();
+  const mots = useMots();
 
   return (
     <button
       type="button"
       role="switch"
       aria-checked={sonActif}
-      aria-label={sonActif ? "Couper les sons" : "Activer les sons"}
+      aria-label={sonActif ? mots.couperSon : mots.activerSon}
       onClick={basculerSon}
       className={
         "relative h-[clamp(16px,2.2cqw,22px)] w-[clamp(30px,4.2cqw,42px)] shrink-0 rounded-full border transition-colors " +
@@ -633,6 +649,7 @@ function Interrupteur() {
  */
 function Declencheur({ action }: { action: NonNullable<ReglageItem["action"]> }) {
   const { accueil } = useNavigation();
+  const mots = useMots();
 
   return (
     <button
@@ -647,7 +664,7 @@ function Declencheur({ action }: { action: NonNullable<ReglageItem["action"]> })
         text-[clamp(8px,1.1cqw,11px)] leading-none font-semibold text-[color:var(--menu-accent)]
         transition-colors hover:bg-[color:var(--menu-accent)] hover:text-[#05222f]"
     >
-      Rejouer
+      {mots.rejouer}
     </button>
   );
 }
@@ -659,18 +676,22 @@ function Reglages({
   section: Extract<Section, { kind: "reglages" }>;
   tint: Tint;
 }) {
+  const mots = useMots();
+
   return (
     <section>
-      <Titre tint={tint}>{section.title}</Titre>
+      <Titre tint={tint}>
+        <Txt value={section.title} />
+      </Titre>
       <Panneau>
         {section.items.map((item, index) => (
           <Ligne
-            key={item.nom}
+            key={index}
             premiere={index === 0}
             gauche={
               <span className="flex max-w-[70%] min-w-0 flex-col gap-0.5">
                 <span className="text-[clamp(10px,1.45cqw,14px)] font-semibold text-[color:var(--menu-texte)]">
-                  {item.nom}
+                  <Txt value={item.nom} />
                 </span>
                 <span className="text-[clamp(8px,1.15cqw,11px)] leading-snug text-[color:var(--menu-texte-doux)]">
                   <Txt value={item.detail} />
@@ -684,7 +705,7 @@ function Reglages({
                 <Declencheur action={item.action} />
               ) : (
                 <span className="shrink-0 rounded-full border border-[color:var(--menu-tuile-bord)] px-2 py-0.5 text-[9px] tracking-[0.08em] text-[color:var(--menu-texte-doux)] uppercase">
-                  {item.commande ?? "sur la coque"}
+                  {item.commande ? <Txt value={item.commande} /> : mots.surLaCoque}
                 </span>
               )
             }
@@ -740,6 +761,8 @@ function SectionBloc({
   tint: Tint;
   icone: IconKey;
 }) {
+  const mots = useMots();
+
   switch (section.kind) {
     case "fiche":
       return <Fiche section={section} tint={tint} icone={icone} />;
@@ -781,7 +804,9 @@ function SectionBloc({
     case "timeline":
       return (
         <section>
-          <Titre tint={tint}>{section.title}</Titre>
+          <Titre tint={tint}>
+        <Txt value={section.title} />
+      </Titre>
           <ol className="relative flex flex-col gap-4 border-l-2 border-[color:var(--menu-tuile-bord)] pl-5">
             {section.items.map((item, index) => (
               <li key={index} className="relative">
@@ -829,7 +854,9 @@ function SectionBloc({
     case "cards":
       return (
         <section>
-          <Titre tint={tint}>{section.title}</Titre>
+          <Titre tint={tint}>
+        <Txt value={section.title} />
+      </Titre>
           <div className="grid gap-3 @[560px]:grid-cols-2">
             {section.items.map((item, index) => {
               const corps = (
@@ -894,12 +921,16 @@ function SectionBloc({
 
       return (
         <section>
-          <Titre tint={tint}>{section.title}</Titre>
-          <Legende>
-            {remplis === 0
-              ? `Album vide : ${total} emplacement${total > 1 ? "s" : ""} en attente d'une image.`
-              : `${remplis} image${remplis > 1 ? "s" : ""} sur ${total} emplacement${total > 1 ? "s" : ""}.`}
-          </Legende>
+          <Titre tint={tint}>
+        <Txt value={section.title} />
+      </Titre>
+          <Legende
+            valeur={
+              remplis === 0
+                ? `${mots.albumVide} ${total} ${total > 1 ? mots.emplacements : mots.emplacement} ${mots.enAttenteImage}`
+                : `${remplis} ${remplis > 1 ? mots.images : mots.image} ${mots.sur} ${total} ${total > 1 ? mots.emplacements : mots.emplacement}.`
+            }
+          />
 
           <div className="grid grid-cols-2 gap-2.5 @[560px]:grid-cols-3">
             {section.items.map((item, index) => (
@@ -930,7 +961,7 @@ function SectionBloc({
                     <span className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 p-2 text-center text-[color:var(--menu-texte-doux)] opacity-60">
                       <IconArt name="paysage" className="h-[22%] w-[22%]" />
                       <span className="text-[9px] leading-tight tracking-[0.1em] uppercase">
-                        emplacement libre
+                        {mots.emplacementLibre}
                       </span>
                     </span>
                   )}
@@ -948,7 +979,9 @@ function SectionBloc({
     case "figures":
       return (
         <section>
-          <Titre tint={tint}>{section.title}</Titre>
+          <Titre tint={tint}>
+        <Txt value={section.title} />
+      </Titre>
           <dl className="grid gap-3 @[480px]:grid-cols-3">
             {section.items.map((item, index) => (
               <Panneau key={index} className="p-3">
@@ -968,7 +1001,9 @@ function SectionBloc({
     case "links":
       return (
         <section>
-          <Titre tint={tint}>{section.title}</Titre>
+          <Titre tint={tint}>
+        <Txt value={section.title} />
+      </Titre>
           <Panneau>
             {section.items.map((item, index) => (
               <Ligne
@@ -976,7 +1011,7 @@ function SectionBloc({
                 premiere={index === 0}
                 gauche={
                   <span className="text-[11px] tracking-[0.12em] text-[color:var(--menu-texte-doux)] uppercase">
-                    {item.label}
+                    <Txt value={item.label} />
                   </span>
                 }
                 droite={
@@ -1018,7 +1053,7 @@ function SectionBloc({
             className="rounded-full px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-white uppercase"
             style={{ background: `linear-gradient(160deg, ${tint.from}, ${tint.to})` }}
           >
-            {section.title}
+            <Txt value={section.title} />
           </span>
           <TxtBloc
             value={section.body}

@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import { profile } from "@/content/profile";
+import { useMots } from "@/lib/mots";
 import { useNavigation } from "@/lib/navigation";
 import { AVANT, COQUE, DALLE, PIECES, rapport, rectangleArrondi, textureTexte } from "./mesures";
 
@@ -390,6 +391,7 @@ function HautParleurs() {
 
 function RangeeSysteme() {
   const { basculerMenuHome, basculerSon, sonActif, enVeille, basculerVeille } = useNavigation();
+  const mots = useMots();
   const { y } = PIECES.rangee;
 
   return (
@@ -399,7 +401,7 @@ function RangeeSysteme() {
         <circleGeometry args={[0.07, 16]} />
         <meshPhysicalMaterial color="#8a919c" roughness={0.7} />
       </mesh>
-      <Gravure texte="MIC" position={[-4.0, -0.42, 0.01]} hauteur={0.19} suivi={5} />
+      <Gravure texte={mots.graveMic} position={[-4.0, -0.42, 0.01]} hauteur={0.19} suivi={5} />
 
       {/* HOME : le gros bouton bleu. Il ouvre le menu posé par-dessus l'écran,
           comme sur une console, et le referme au deuxième appui. */}
@@ -421,14 +423,14 @@ function RangeeSysteme() {
           </mesh>
         </Poussoir>
       </group>
-      <Gravure texte="HOME" position={[-1.4, -0.56, 0.01]} hauteur={0.19} suivi={5} />
+      <Gravure texte={mots.graveHome} position={[-1.4, -0.56, 0.01]} hauteur={0.19} suivi={5} />
 
       {/* Témoin de charge : ambre quand la dalle dort. */}
       <mesh position={[1.4, 0.12, 0]}>
         <circleGeometry args={[0.09, 20]} />
         <meshBasicMaterial color={enVeille ? "#fbbf24" : "#34d399"} toneMapped={false} />
       </mesh>
-      <Gravure texte="BATTERIE" position={[1.4, -0.42, 0.01]} hauteur={0.19} suivi={5} />
+      <Gravure texte={mots.graveBatterie} position={[1.4, -0.42, 0.01]} hauteur={0.19} suivi={5} />
 
       {/* Son. */}
       <group position={[3.1, 0.12, 0]}>
@@ -443,7 +445,7 @@ function RangeeSysteme() {
           </mesh>
         </Poussoir>
       </group>
-      <Gravure texte="SON" position={[3.1, -0.42, 0.01]} hauteur={0.19} suivi={5} />
+      <Gravure texte={mots.graveSon} position={[3.1, -0.42, 0.01]} hauteur={0.19} suivi={5} />
 
       {/* Veille. */}
       <group position={[4.7, 0.12, 0]}>
@@ -454,7 +456,7 @@ function RangeeSysteme() {
           </mesh>
         </Poussoir>
       </group>
-      <Gravure texte="VEILLE" position={[4.7, -0.42, 0.01]} hauteur={0.19} suivi={5} />
+      <Gravure texte={mots.graveVeille} position={[4.7, -0.42, 0.01]} hauteur={0.19} suivi={5} />
     </group>
   );
 }

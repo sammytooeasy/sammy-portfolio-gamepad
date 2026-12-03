@@ -1,13 +1,22 @@
 "use client";
 
 import { profile } from "@/content/profile";
+import type { Langue } from "@/lib/langue";
+import { useMots } from "@/lib/mots";
 import { useNavigation } from "@/lib/navigation";
+import { useLangue } from "@/lib/useLangue";
 import { useHorloge } from "@/lib/useHorloge";
 import { useWeather } from "@/lib/useWeather";
 import { CielArt } from "./IconArt";
 
-const formatHeure = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit" });
-const formatJour = new Intl.DateTimeFormat("fr-FR", { weekday: "short", day: "numeric", month: "short" });
+const formatHeure: Record<Langue, Intl.DateTimeFormat> = {
+  en: new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" }),
+  fr: new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit" }),
+};
+const formatJour: Record<Langue, Intl.DateTimeFormat> = {
+  en: new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" }),
+  fr: new Intl.DateTimeFormat("fr-FR", { weekday: "short", day: "numeric", month: "short" }),
+};
 
 /** La vignette du propriétaire, en haut à gauche, comme sur la console. */
 function UserTile() {
@@ -33,6 +42,7 @@ function UserTile() {
 /** Les points de pagination, au centre du bandeau. */
 function PageDots() {
   const { page, nbPages, allerPage } = useNavigation();
+  const mots = useMots();
 
   return (
     <div className="flex items-center gap-1.5">
@@ -41,7 +51,7 @@ function PageDots() {
           key={index}
           type="button"
           onClick={() => allerPage(index)}
-          aria-label={`Page ${index + 1} sur ${nbPages}`}
+          aria-label={`${mots.page} ${index + 1} ${mots.sur} ${nbPages}`}
           aria-current={index === page ? "page" : undefined}
           className={
             "h-[7px] rounded-[2px] transition-all duration-200 " +
@@ -59,13 +69,15 @@ function PageDots() {
 function ClockWeather() {
   const { name, latitude, longitude, timezone } = profile.city;
   const etat = useWeather(latitude, longitude, timezone);
-  const heure = useHorloge(formatHeure);
-  const jour = useHorloge(formatJour);
+  const langue = useLangue();
+  const mots = useMots();
+  const heure = useHorloge(formatHeure[langue]);
+  const jour = useHorloge(formatJour[langue]);
 
   return (
     <div
       className="flex items-center gap-2 rounded-full border border-[color:var(--menu-barre-bord)] bg-[color:var(--menu-barre-fond)] py-[3px] pr-2 pl-2.5 shadow-[0_2px_6px_-2px_rgba(20,40,55,0.3)]"
-      aria-label={`Heure et météo à ${name}`}
+      aria-label={`${mots.heureEtMeteo} ${name}`}
     >
       <span className="flex flex-col items-end leading-none">
         <span className="text-[clamp(10px,1.7cqw,14px)] font-semibold tabular-nums text-[color:var(--menu-texte)]">
@@ -92,7 +104,7 @@ function ClockWeather() {
         </span>
       ) : (
         <span className="text-[clamp(8px,1.2cqw,11px)] text-[color:var(--menu-texte-doux)]">
-          {etat.statut === "chargement" ? "Météo…" : "Météo indispo."}
+          {etat.statut === "chargement" ? mots.meteoChargement : mots.meteoIndispo}
         </span>
       )}
     </div>

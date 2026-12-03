@@ -3,6 +3,13 @@ import { apps } from "@/content/apps";
 import { profile } from "@/content/profile";
 import { tints } from "@/content/tints";
 
+import { LANGUES } from "@/lib/langue";
+
+/** Une image par langue, pré-rendue : rien à calculer à la demande. */
+export function generateStaticParams() {
+  return LANGUES.map((locale) => ({ locale }));
+}
+
 export const alt = `${profile.backdrop} — portfolio`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

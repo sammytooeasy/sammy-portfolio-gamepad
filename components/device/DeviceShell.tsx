@@ -2,7 +2,9 @@
 
 import { MotionConfig } from "framer-motion";
 import type { ReactNode } from "react";
+import { Txt } from "@/components/ui/Txt";
 import { profile } from "@/content/profile";
+import { useMots } from "@/lib/mots";
 import { NavigationProvider } from "@/lib/navigation";
 import { BackdropTitle } from "./BackdropTitle";
 import { GamePad } from "./GamePad";
@@ -18,13 +20,15 @@ import { GamePad } from "./GamePad";
  * et le rendu serveur reste identique au rendu client.
  */
 export function DeviceShell({ children }: { children: ReactNode }) {
+  const mots = useMots();
+
   return (
     <NavigationProvider>
       <a
         href="#dalle-tactile"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:shadow-lg"
       >
-        Aller au contenu de l&apos;écran
+        {mots.allerAuContenu}
       </a>
 
       <MotionConfig reducedMotion="user">
@@ -40,19 +44,23 @@ export function DeviceShell({ children }: { children: ReactNode }) {
 
 /** Rappel des commandes, discret, sous l'appareil. */
 function Legende() {
+  const mots = useMots();
+
   return (
     <p className="relative z-10 hidden text-[11px] text-slate-400 md:block">
-      <span className="font-medium text-slate-500">Flèches</span> déplacer
+      <span className="font-medium text-slate-500">{mots.fleches}</span> {mots.deplacer}
       <span className="mx-1.5 text-slate-300">·</span>
-      <span className="font-medium text-slate-500">Entrée</span> ouvrir
+      <span className="font-medium text-slate-500">{mots.entree}</span> {mots.ouvrirMin}
       <span className="mx-1.5 text-slate-300">·</span>
-      <span className="font-medium text-slate-500">Échap</span> retour
+      <span className="font-medium text-slate-500">{mots.echap}</span> {mots.retourMin}
       <span className="mx-1.5 text-slate-300">·</span>
-      les boutons de la manette font la même chose
+      {mots.memesBoutons}
       <span className="mx-1.5 text-slate-300" aria-hidden="true">
         ·
       </span>
-      <span className="text-slate-400">{profile.independance}</span>
+      <span className="text-slate-400">
+        <Txt value={profile.independance} />
+      </span>
     </p>
   );
 }

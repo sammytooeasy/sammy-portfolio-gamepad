@@ -1,4 +1,5 @@
 import type { Profile } from "./types";
+import { duo } from "./types";
 
 /**
  * Qui tient la manette. Le mot `backdrop` est celui qui s'affiche en géant et
@@ -13,7 +14,10 @@ export const profile: Profile = {
   /** Laisse vide tant que tu n'as pas choisi l'adresse à afficher publiquement. */
   email: "",
 
-  independance: "Projet indépendant, sans affiliation — interface, icônes et sons dessinés ici.",
+  independance: duo(
+    "Independent fan-made project, not affiliated with anyone — interface, icons and sounds drawn here.",
+    "Projet indépendant, sans affiliation — interface, icônes et sons dessinés ici.",
+  ),
 
   city: {
     name: "Paris",

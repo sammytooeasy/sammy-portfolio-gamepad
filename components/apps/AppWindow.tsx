@@ -3,19 +3,26 @@
 import { Sections } from "@/components/apps/Sections";
 import { IconArt } from "@/components/home/IconArt";
 import { Txt } from "@/components/ui/Txt";
+import type { ReactNode } from "react";
 import { tints } from "@/content/tints";
 import type { AppDef } from "@/content/types";
 import { useHorloge } from "@/lib/useHorloge";
+import type { Langue } from "@/lib/langue";
+import { useMots } from "@/lib/mots";
+import { useLangue } from "@/lib/useLangue";
 import { useNavigation } from "@/lib/navigation";
 
-const formatHeure = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit" });
+const formatHeure: Record<Langue, Intl.DateTimeFormat> = {
+  en: new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" }),
+  fr: new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit" }),
+};
 
 /**
  * Une pastille de bouton, comme les logiciels de console en affichent en bas
  * d'écran : le bouton dessiné, puis ce qu'il fait. On n'y met que des
  * commandes qui marchent vraiment dans l'app ouverte.
  */
-function Rappel({ bouton, children }: { bouton: string; children: string }) {
+function Rappel({ bouton, children }: { bouton: string; children: ReactNode }) {
   return (
     <span className="flex items-center gap-1.5">
       <span
@@ -41,8 +48,10 @@ function Rappel({ bouton, children }: { bouton: string; children: string }) {
  */
 export function AppWindow({ app }: { app: AppDef }) {
   const { retour, accueil } = useNavigation();
+  const mots = useMots();
+  const langue = useLangue();
   const tint = tints[app.tint];
-  const heure = useHorloge(formatHeure);
+  const heure = useHorloge(formatHeure[langue]);
 
   return (
     <div className="absolute inset-0 flex flex-col overflow-hidden bg-[image:var(--menu-fond)]">
@@ -65,7 +74,7 @@ export function AppWindow({ app }: { app: AppDef }) {
           >
             B
           </span>
-          Retour
+          {mots.retour}
         </button>
 
         <span
@@ -78,7 +87,7 @@ export function AppWindow({ app }: { app: AppDef }) {
 
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-[clamp(13px,2.1cqw,20px)] leading-tight font-semibold">
-            {app.name}
+            <Txt value={app.name} />
           </h1>
           <p className="truncate text-[clamp(8px,1.2cqw,12px)] leading-tight text-white/85">
             <Txt value={app.tagline} />
@@ -95,15 +104,15 @@ export function AppWindow({ app }: { app: AppDef }) {
         className="relative z-10 flex shrink-0 items-center gap-[4%] border-t border-[color:var(--menu-tuile-bord)]
           bg-[color:var(--menu-barre-fond)] px-[3%] py-[1%] backdrop-blur-sm"
       >
-        <Rappel bouton="B">Retour</Rappel>
-        <Rappel bouton="✛">Défiler</Rappel>
+        <Rappel bouton="B">{mots.retour}</Rappel>
+        <Rappel bouton="✛">{mots.defiler}</Rappel>
         <button
           type="button"
           onClick={accueil}
           className="rounded-full text-[clamp(8px,1.15cqw,11px)] text-[color:var(--menu-texte-doux)]
             underline-offset-4 transition-colors hover:text-[color:var(--menu-accent)] hover:underline"
         >
-          Accueil
+          {mots.accueil}
         </button>
         <span className="ml-auto text-[clamp(8px,1.15cqw,11px)] tabular-nums text-[color:var(--menu-texte-doux)]">
           {heure}

@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { profile } from "@/content/profile";
+import { useMots } from "@/lib/mots";
 import { usePiste } from "@/lib/piste";
 import { Dpad } from "./Dpad";
 import { FaceButtons } from "./FaceButtons";
@@ -20,6 +21,7 @@ import { SystemRow } from "./SystemRow";
  */
 export function GamePadPlat({ children }: { children: ReactNode }) {
   const piste = usePiste();
+  const mots = useMots();
 
   return (
     <div className="relative z-10 h-full w-full md:h-auto md:w-[min(94vw,1320px,168vh)]">
@@ -46,11 +48,11 @@ export function GamePadPlat({ children }: { children: ReactNode }) {
         {/* Sticks. */}
         <Stick
           className="absolute top-[12.5%] left-[4.6%] hidden w-[9.2%] md:block"
-          label="Stick gauche : déplacer la sélection"
+          label={mots.stickGauche}
         />
         <Stick
           className="absolute top-[12.5%] right-[4.6%] hidden w-[9.2%] md:block"
-          label="Stick droit : déplacer la sélection"
+          label={mots.stickDroit}
         />
 
         {/* Croix et boutons. */}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useMots } from "@/lib/mots";
 import { useNavigation } from "@/lib/navigation";
 
 /** Les petites légendes sérigraphiées sous les boutons du bas. */
@@ -34,20 +35,21 @@ function Colonne({
 export function SystemRow({ className = "" }: { className?: string }) {
   const { menuHome, basculerMenuHome, basculerSon, sonActif, enVeille, basculerVeille } =
     useNavigation();
+  const mots = useMots();
 
   return (
     <div className={"flex items-end justify-center gap-[clamp(10px,2.2vw,26px)] " + className}>
-      <Colonne legende="Mic">
+      <Colonne legende={mots.legendeMic}>
         <span
           className="h-[clamp(5px,0.5vw,6px)] w-[clamp(5px,0.5vw,6px)] rounded-full bg-shell-400 shadow-[inset_0_1px_1px_rgba(90,96,108,0.6)]"
           aria-hidden="true"
         />
       </Colonne>
 
-      <Colonne legende="Home">
+      <Colonne legende={mots.legendeHome}>
         <button
           type="button"
-          aria-label={menuHome ? "Fermer le menu HOME" : "Ouvrir le menu HOME"}
+          aria-label={menuHome ? mots.fermerMenuHome : mots.ouvrirMenuHome}
           aria-expanded={menuHome}
           onClick={basculerMenuHome}
           className="flex h-[clamp(26px,2.6vw,34px)] w-[clamp(26px,2.6vw,34px)] items-center justify-center rounded-full
@@ -61,7 +63,7 @@ export function SystemRow({ className = "" }: { className?: string }) {
         </button>
       </Colonne>
 
-      <Colonne legende="Batterie">
+      <Colonne legende={mots.legendeBatterie}>
         <span
           className={
             "h-[clamp(5px,0.5vw,6px)] w-[clamp(5px,0.5vw,6px)] rounded-full transition-colors " +
@@ -73,10 +75,10 @@ export function SystemRow({ className = "" }: { className?: string }) {
         />
       </Colonne>
 
-      <Colonne legende="Son">
+      <Colonne legende={mots.son}>
         <button
           type="button"
-          aria-label={sonActif ? "Couper les sons" : "Activer les sons"}
+          aria-label={sonActif ? mots.couperSon : mots.activerSon}
           aria-pressed={sonActif}
           onClick={basculerSon}
           className={
@@ -109,10 +111,10 @@ export function SystemRow({ className = "" }: { className?: string }) {
         </button>
       </Colonne>
 
-      <Colonne legende="Veille">
+      <Colonne legende={mots.veille}>
         <button
           type="button"
-          aria-label={enVeille ? "Réveiller l'écran" : "Mettre l'écran en veille"}
+          aria-label={enVeille ? mots.reveiller : mots.mettreEnVeille}
           aria-pressed={enVeille}
           onClick={basculerVeille}
           className="flex h-[clamp(23px,2.3vw,30px)] w-[clamp(23px,2.3vw,30px)] items-center justify-center rounded-full

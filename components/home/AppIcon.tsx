@@ -4,7 +4,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { tints } from "@/content/tints";
 import type { AppDef } from "@/content/types";
+import { Txt } from "@/components/ui/Txt";
+import { chemin } from "@/lib/langue";
 import { useNavigation } from "@/lib/navigation";
+import { useLangue } from "@/lib/useLangue";
 import { IconArt } from "./IconArt";
 
 /**
@@ -23,6 +26,7 @@ import { IconArt } from "./IconArt";
  */
 export function AppIcon({ app, index }: { app: AppDef; index: number }) {
   const { curseur, pointer, ouvrir } = useNavigation();
+  const langue = useLangue();
   const tint = tints[app.tint];
   const selectionne = curseur.zone === "grille" && curseur.index === index;
 
@@ -33,7 +37,7 @@ export function AppIcon({ app, index }: { app: AppDef; index: number }) {
 
   return (
     <Link
-      href={`/${app.slug}`}
+      href={chemin(langue, app.slug)}
       data-tuile={app.slug}
       tabIndex={selectionne ? 0 : -1}
       aria-current={selectionne ? "true" : undefined}
@@ -60,7 +64,7 @@ export function AppIcon({ app, index }: { app: AppDef; index: number }) {
             className="pointer-events-none absolute bottom-[calc(100%+4px)] left-1/2 z-30 -translate-x-1/2"
           >
             <span className="relative block rounded-[10px] border border-[color:var(--menu-bulle-bord)] bg-[color:var(--menu-bulle-fond)] px-3 py-1.5 text-[clamp(9px,1.6cqw,15px)] leading-none font-semibold whitespace-nowrap text-[color:var(--menu-bulle-texte)] shadow-[0_6px_14px_-6px_rgba(20,40,55,0.5)]">
-              {app.name}
+              <Txt value={app.name} />
               <span
                 className="absolute top-full left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 border-r border-b border-[color:var(--menu-bulle-bord)] bg-[color:var(--menu-bulle-fond)]"
                 aria-hidden="true"
@@ -93,7 +97,7 @@ export function AppIcon({ app, index }: { app: AppDef; index: number }) {
 
         {/* Bande du haut : le nom de l'app sélectionnée. */}
         <span className={bande + " top-[4.5%]"} aria-hidden="true">
-          {app.name}
+          <Txt value={app.name} />
         </span>
 
         {/* La vignette colorée. */}
@@ -105,7 +109,7 @@ export function AppIcon({ app, index }: { app: AppDef; index: number }) {
           <IconArt name={app.icon} className="h-[58%] w-[58%]" />
           {app.badge ? (
             <span className="absolute top-[6%] right-[6%] rounded-full bg-white/95 px-1.5 py-px text-[clamp(7px,1cqw,9px)] leading-tight font-semibold text-slate-700">
-              {app.badge}
+              <Txt value={app.badge} />
             </span>
           ) : null}
         </span>
@@ -116,7 +120,9 @@ export function AppIcon({ app, index }: { app: AppDef; index: number }) {
         </span>
 
         {/* Le nom reste toujours lisible par les technologies d'assistance. */}
-        <span className="sr-only">{app.name}</span>
+        <span className="sr-only">
+          <Txt value={app.name} />
+        </span>
       </span>
     </Link>
   );

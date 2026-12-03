@@ -1,5 +1,6 @@
 "use client";
 
+import { useMots } from "@/lib/mots";
 import { useNavigation } from "@/lib/navigation";
 
 /**
@@ -18,30 +19,31 @@ export function FaceButtons({ className = "" }: { className?: string }) {
     allerPage,
     slugOuvert,
   } = useNavigation();
+  const mots = useMots();
 
   const boutons = [
     {
       lettre: "X",
       place: "left-[33%] top-0",
-      libelle: sonActif ? "X : couper le son" : "X : activer le son",
+      libelle: sonActif ? mots.xCouperSon : mots.xActiverSon,
       action: basculerSon,
     },
     {
       lettre: "Y",
       place: "left-0 top-[33%]",
-      libelle: "Y : page suivante de l'accueil",
+      libelle: mots.yPageSuivante,
       action: () => allerPage((page + 1) % Math.max(1, nbPages)),
     },
     {
       lettre: "A",
       place: "left-[66%] top-[33%]",
-      libelle: slugOuvert ? "A : valider" : "A : ouvrir l'app sélectionnée",
+      libelle: slugOuvert ? mots.aValider : mots.aOuvrirApp,
       action: valider,
     },
     {
       lettre: "B",
       place: "left-[33%] top-[66%]",
-      libelle: "B : revenir à l'accueil",
+      libelle: mots.bAccueil,
       action: slugOuvert ? retour : accueil,
     },
   ];
@@ -51,7 +53,7 @@ export function FaceButtons({ className = "" }: { className?: string }) {
       <div
         className="relative aspect-square w-full"
         role="group"
-        aria-label="Boutons d'action"
+        aria-label={mots.boutonsAction}
       >
         {boutons.map((bouton) => (
           <button

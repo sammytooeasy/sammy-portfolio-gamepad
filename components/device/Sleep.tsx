@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useMots } from "@/lib/mots";
 import { useNavigation } from "@/lib/navigation";
 
 /**
@@ -10,6 +11,7 @@ import { useNavigation } from "@/lib/navigation";
 export function Sleep() {
   const { enVeille, basculerVeille } = useNavigation();
   const reduit = useReducedMotion();
+  const mots = useMots();
 
   return (
     <AnimatePresence>
@@ -17,7 +19,7 @@ export function Sleep() {
         <motion.button
           type="button"
           onClick={basculerVeille}
-          aria-label="Réveiller l'écran"
+          aria-label={mots.reveiller}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

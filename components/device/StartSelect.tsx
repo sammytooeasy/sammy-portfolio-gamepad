@@ -1,5 +1,6 @@
 "use client";
 
+import { useMots } from "@/lib/mots";
 import { useNavigation } from "@/lib/navigation";
 
 /**
@@ -9,6 +10,8 @@ import { useNavigation } from "@/lib/navigation";
  */
 export function StartSelect({ className = "" }: { className?: string }) {
   const { valider, retour, accueil, slugOuvert } = useNavigation();
+
+  const mots = useMots();
 
   const rond =
     "flex items-center justify-center rounded-full " +
@@ -23,7 +26,7 @@ export function StartSelect({ className = "" }: { className?: string }) {
       <span className="flex flex-col items-center">
         <button
           type="button"
-          aria-label="Start : ouvrir l'app sélectionnée"
+          aria-label={mots.startOuvrir}
           onClick={valider}
           className={rond + " h-[clamp(18px,1.75vw,23px)] w-[clamp(18px,1.75vw,23px)]"}
         >
@@ -39,7 +42,7 @@ export function StartSelect({ className = "" }: { className?: string }) {
       <span className="flex flex-col items-center">
         <button
           type="button"
-          aria-label="Select : revenir à l'écran d'accueil"
+          aria-label={mots.selectAccueil}
           onClick={slugOuvert ? retour : accueil}
           className={rond + " h-[clamp(18px,1.75vw,23px)] w-[clamp(18px,1.75vw,23px)]"}
         >

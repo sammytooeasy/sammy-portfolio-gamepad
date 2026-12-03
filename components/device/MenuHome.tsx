@@ -8,16 +8,21 @@ import { Txt } from "@/components/ui/Txt";
 import { apps, appBySlug } from "@/content/apps";
 import { tints } from "@/content/tints";
 import { rejouer } from "@/lib/demarrage";
+import { useMots } from "@/lib/mots";
+import { autreLangue, cheminAutreLangue, type Langue } from "@/lib/langue";
 import { useNavigation } from "@/lib/navigation";
+import { useLangue } from "@/lib/useLangue";
 import { usePiste } from "@/lib/piste";
 import { useHorloge } from "@/lib/useHorloge";
 
-const formatHeure = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit" });
-const formatDate = new Intl.DateTimeFormat("fr-FR", {
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-});
+const formatHeure: Record<Langue, Intl.DateTimeFormat> = {
+  en: new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" }),
+  fr: new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit" }),
+};
+const formatDate: Record<Langue, Intl.DateTimeFormat> = {
+  en: new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }),
+  fr: new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long" }),
+};
 
 /** « 12 s », « 4 min », « 1 h 07 ». Une vraie durée, pas une estimation. */
 function duree(millisecondes: number): string {
@@ -118,10 +123,12 @@ type PanneauProps = {
 
 function Panneau({ fermer, accueil, ouvrir, appOuverte, ouvertDepuis, recents }: PanneauProps) {
   const { sonActif, basculerSon, basculerVeille } = useNavigation();
+  const mots = useMots();
+  const langue = useLangue();
   const piste = usePiste();
   const pathname = usePathname();
-  const heure = useHorloge(formatHeure);
-  const date = useHorloge(formatDate);
+  const heure = useHorloge(formatHeure[langue]);
+  const date = useHorloge(formatDate[langue]);
   const boite = useRef<HTMLDivElement>(null);
 
   // Relevée à l'ouverture du menu : c'est la durée au moment où on appuie,
@@ -172,7 +179,7 @@ function Panneau({ fermer, accueil, ouvrir, appOuverte, ouvertDepuis, recents }:
       ref={boite}
       role="dialog"
       aria-modal="true"
-      aria-label="Menu HOME"
+      aria-label={mots.menuHome}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -183,7 +190,7 @@ function Panneau({ fermer, accueil, ouvrir, appOuverte, ouvertDepuis, recents }:
       {/* Bandeau : l'heure, comme sur l'accueil. */}
       <div className="flex shrink-0 items-baseline justify-between gap-3">
         <span className="text-[clamp(8px,1.15cqw,11px)] tracking-[0.18em] text-[color:var(--menu-texte-doux)] uppercase">
-          Menu HOME
+          {mots.menuHome}
         </span>
         <span className="flex items-baseline gap-2 text-[color:var(--menu-texte)]">
           <span className="text-[clamp(13px,2cqw,20px)] leading-none font-semibold tabular-nums">
@@ -224,18 +231,18 @@ function Panneau({ fermer, accueil, ouvrir, appOuverte, ouvertDepuis, recents }:
 
             <span className="min-w-0">
               <span className="block text-[clamp(13px,2cqw,20px)] leading-tight font-semibold text-[color:var(--menu-texte)]">
-                {appOuverte ? appOuverte.name : "Écran d'accueil"}
+                {appOuverte ? <Txt value={appOuverte.name} /> : mots.ecranAccueil}
               </span>
               <span className="block text-[clamp(8px,1.15cqw,11px)] leading-snug text-[color:var(--menu-texte-doux)]">
                 {appOuverte ? (
                   <Txt value={appOuverte.tagline} />
                 ) : (
-                  `${apps.length} apps`
+                  `${apps.length} ${mots.apps}`
                 )}
               </span>
               {appOuverte && ouvertDepuis !== null ? (
                 <span className="mt-0.5 block text-[clamp(7px,1cqw,10px)] tracking-[0.1em] text-[color:var(--menu-texte-doux)] uppercase">
-                  ouverte depuis {duree(ouvertureVue - ouvertDepuis)}
+                  {mots.ouverteDepuis} {duree(ouvertureVue - ouvertDepuis)}
                 </span>
               ) : null}
             </span>
@@ -249,7 +256,7 @@ function Panneau({ fermer, accueil, ouvrir, appOuverte, ouvertDepuis, recents }:
                 text-[clamp(9px,1.25cqw,13px)] leading-none font-semibold text-[#05222f]
                 transition-transform hover:scale-[1.03] active:scale-95"
             >
-              Reprendre
+              {mots.reprendre}
             </button>
             {appOuverte ? (
               <button
@@ -259,14 +266,13 @@ function Panneau({ fermer, accueil, ouvrir, appOuverte, ouvertDepuis, recents }:
                   text-[clamp(9px,1.25cqw,13px)] leading-none font-semibold text-[color:var(--menu-texte)]
                   transition-colors hover:border-[color:var(--menu-accent)]"
               >
-                Fermer l&apos;app
+                {mots.fermerApp}
               </button>
             ) : null}
           </div>
 
           <p className="text-[clamp(6.5px,0.95cqw,10px)] leading-snug text-[color:var(--menu-texte-doux)] opacity-80">
-            Rien n&apos;est mis en pause : la page reste chargée derrière ce menu. Une console
-            suspendrait l&apos;app ; un site, non, et autant le dire.
+            {mots.pasDePause}
           </p>
         </motion.div>
 
@@ -280,8 +286,8 @@ function Panneau({ fermer, accueil, ouvrir, appOuverte, ouvertDepuis, recents }:
             shadow-[var(--menu-tuile-ombre)]"
         >
           <Commande
-            legende="Son"
-            etat={sonActif ? "actif" : "coupé"}
+            legende={mots.son}
+            etat={sonActif ? mots.sonActif : mots.sonCoupe}
             actif={sonActif}
             onClick={basculerSon}
           >
@@ -307,7 +313,7 @@ function Panneau({ fermer, accueil, ouvrir, appOuverte, ouvertDepuis, recents }:
             </svg>
           </Commande>
 
-          <Commande legende="Veille" etat="éteindre" onClick={basculerVeille}>
+          <Commande legende={mots.veille} etat={mots.eteindre} onClick={basculerVeille}>
             <svg
               viewBox="0 0 24 24"
               aria-hidden="true"
@@ -321,8 +327,8 @@ function Panneau({ fermer, accueil, ouvrir, appOuverte, ouvertDepuis, recents }:
           </Commande>
 
           <Commande
-            legende="Démarrage"
-            etat="rejouer"
+            legende={mots.demarrage}
+            etat={mots.rejouer}
             onClick={() => {
               fermer();
               accueil();
@@ -335,13 +341,31 @@ function Panneau({ fermer, accueil, ouvrir, appOuverte, ouvertDepuis, recents }:
           </Commande>
 
           <Commande
-            legende="Habillage"
+            legende={mots.habillage}
             etat={piste === "vitrine" ? "vitrine" : "nuit"}
             href={habillageCible}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[48%] w-[48%]">
               <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="1.9" />
               <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" />
+            </svg>
+          </Commande>
+
+          {/* La langue est dans l'adresse : c'est un vrai lien, et la page
+              ouverte suit le lecteur d'une langue a l'autre. */}
+          <Commande
+            legende={mots.langue}
+            etat={autreLangue(langue).toUpperCase()}
+            href={cheminAutreLangue(pathname, piste === "vitrine" ? "?piste=vitrine" : "")}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              className="h-[48%] w-[48%] fill-none stroke-current"
+              strokeWidth="1.7"
+            >
+              <circle cx="12" cy="12" r="8.2" />
+              <path d="M3.8 12h16.4M12 3.8c2.2 2.3 3.3 5 3.3 8.2s-1.1 5.9-3.3 8.2c-2.2-2.3-3.3-5-3.3-8.2S9.8 6.1 12 3.8Z" />
             </svg>
           </Commande>
         </motion.div>
@@ -356,7 +380,7 @@ function Panneau({ fermer, accueil, ouvrir, appOuverte, ouvertDepuis, recents }:
           className="mt-[2.5%] shrink-0"
         >
           <p className="mb-1.5 text-[clamp(7px,1cqw,10px)] tracking-[0.16em] text-[color:var(--menu-texte-doux)] uppercase">
-            Ouvertes dans cet onglet
+            {mots.ouvertesDansCetOnglet}
           </p>
           <ul className="flex flex-wrap gap-1.5">
             {recentes.map((app) => (
@@ -382,7 +406,7 @@ function Panneau({ fermer, accueil, ouvrir, appOuverte, ouvertDepuis, recents }:
                   >
                     <IconArt name={app.icon} className="h-[56%] w-[56%]" />
                   </span>
-                  {app.name}
+                  <Txt value={app.name} />
                 </button>
               </li>
             ))}
@@ -391,13 +415,14 @@ function Panneau({ fermer, accueil, ouvrir, appOuverte, ouvertDepuis, recents }:
       ) : null}
 
       <p className="mt-[2.5%] shrink-0 text-[clamp(7px,1cqw,10px)] text-[color:var(--menu-texte-doux)]">
-        <span className="font-semibold text-[color:var(--menu-texte)]">B</span> ou{" "}
-        <span className="font-semibold text-[color:var(--menu-texte)]">Échap</span> reprendre
+        <span className="font-semibold text-[color:var(--menu-texte)]">B</span> /{" "}
+        <span className="font-semibold text-[color:var(--menu-texte)]">{mots.echap}</span>{" "}
+        {mots.rappelReprendre}
         <span className="mx-1.5 opacity-40" aria-hidden="true">
           ·
         </span>
-        <span className="font-semibold text-[color:var(--menu-texte)]">H</span> ou le bouton HOME
-        de la coque ouvrent et referment ce menu
+        <span className="font-semibold text-[color:var(--menu-texte)]">H</span>{" "}
+        {mots.rappelMenuHome}
       </p>
     </motion.div>
   );

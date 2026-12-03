@@ -14,6 +14,7 @@ import {
 } from "react";
 import { APPS_PAR_PAGE, COLONNES, appBySlug, apps, pageCount } from "@/content/apps";
 import type { AppDef } from "@/content/types";
+import { chemin, langueDuChemin } from "./langue";
 import { resolveDock } from "./links";
 import { mouvementReduit } from "./motion";
 import { abonnerSon, basculerSon, play, sonActif, sonActifServeur } from "./sound";
@@ -109,9 +110,12 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
   const slugOuvert = useMemo(() => {
-    const slug = pathname.replace(/^\//, "");
+    // L'adresse porte la langue en premier : /en/profil, /fr/profil.
+    const slug = pathname.split("/")[2] ?? "";
     return slug && appBySlug(slug) ? slug : null;
   }, [pathname]);
+
+  const langue = langueDuChemin(pathname);
 
   const appOuverte = slugOuvert ? (appBySlug(slugOuvert) ?? null) : null;
 
@@ -207,9 +211,9 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
       // réduit il n'y a rien à couvrir en douceur : on va droit à l'app.
       if (!mouvementReduit()) setLancement({ slug, debut: Date.now() });
       play("open");
-      router.push("/" + slug);
+      router.push(chemin(langue, slug));
     },
-    [router],
+    [langue, router],
   );
 
   // Avec le menu HOME ouvert, B le referme au lieu de quitter l'app : c'est
@@ -218,8 +222,8 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     setMenuHome(false);
     if (!slugOuvert) return;
     play("home");
-    router.push("/");
-  }, [router, slugOuvert]);
+    router.push(chemin(langue));
+  }, [langue, router, slugOuvert]);
 
   const retour = useCallback(() => {
     if (menuHome) {
@@ -228,8 +232,8 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     }
     if (!slugOuvert) return;
     play("back");
-    router.push("/");
-  }, [fermerMenuHome, menuHome, router, slugOuvert]);
+    router.push(chemin(langue));
+  }, [fermerMenuHome, langue, menuHome, router, slugOuvert]);
 
   // Sur l'accueil la croix déplace la sélection ; dans une app elle fait défiler.
   const deplacer = useCallback(

@@ -1,6 +1,7 @@
 "use client";
 
 import { resolveDock } from "@/lib/links";
+import { useMots } from "@/lib/mots";
 import { useNavigation } from "@/lib/navigation";
 import { DockArt } from "./IconArt";
 
@@ -20,9 +21,10 @@ const couleurs: Record<string, string> = {
 export function Dock() {
   const { curseur, pointer } = useNavigation();
   const cibles = resolveDock();
+  const mots = useMots();
 
   return (
-    <nav aria-label="Liens" className="flex items-end justify-center gap-[clamp(14px,4cqw,38px)]">
+    <nav aria-label={mots.liens} className="flex items-end justify-center gap-[clamp(14px,4cqw,38px)]">
       {cibles.map((cible, index) => {
         const selectionne = curseur.zone === "dock" && curseur.index === index;
 
@@ -37,7 +39,7 @@ export function Dock() {
             <span
               key={cible.link.label}
               onMouseEnter={() => pointer({ zone: "dock", index })}
-              title={`${cible.link.label} : adresse à compléter`}
+              title={`${cible.link.label} — ${mots.adresseACompleter}`}
               className="flex"
             >
               <span
@@ -49,7 +51,7 @@ export function Dock() {
                 <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full border border-white bg-amber-400" />
               </span>
               <span className="sr-only">
-                {cible.link.label} : adresse à compléter dans content/profile.ts
+                {cible.link.label} — {mots.adresseACompleter}
               </span>
             </span>
           );
