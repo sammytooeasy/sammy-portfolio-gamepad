@@ -16,7 +16,7 @@ export function AppWindow({ app }: { app: AppDef }) {
   const tint = tints[app.tint];
 
   return (
-    <div className="absolute inset-0 flex flex-col overflow-hidden bg-screen">
+    <div className="absolute inset-0 flex flex-col overflow-hidden bg-[image:var(--menu-fond)]">
       {/* Bandeau coloré de l'app. */}
       <header
         className="relative z-10 flex shrink-0 items-center gap-2.5 px-[3%] py-[1.6%] text-white shadow-[0_2px_10px_-4px_rgba(30,60,80,0.5)]"
@@ -59,7 +59,7 @@ export function AppWindow({ app }: { app: AppDef }) {
         className="screen-scroll relative z-10 min-h-0 flex-1 px-[4%] py-[3%]"
       >
         <Sections sections={app.sections} tint={tint} />
-        <p className="mt-7 pb-1 text-center text-[clamp(8px,1.1cqw,11px)] text-ink-soft/70">
+        <p className="mt-7 pb-1 text-center text-[clamp(8px,1.1cqw,11px)] text-[color:var(--menu-texte-doux)] opacity-70">
           B, Select ou Échap pour revenir à l&apos;accueil
         </p>
       </div>

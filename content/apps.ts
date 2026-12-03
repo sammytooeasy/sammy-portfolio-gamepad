@@ -27,8 +27,15 @@ export const apps: AppDef[] = [
   sammygpt,
 ];
 
-/** Nombre d'icônes par page de l'écran d'accueil (grille 4 × 2). */
-export const APPS_PAR_PAGE = 8;
+/**
+ * La forme de la grille d'accueil. C'est la seule source : la mise en page
+ * comme le déplacement du curseur en découlent.
+ */
+export const COLONNES = 5;
+export const LIGNES = 2;
+
+/** Nombre d'icônes par page de l'écran d'accueil. */
+export const APPS_PAR_PAGE = COLONNES * LIGNES;
 
 export const appBySlug = (slug: string): AppDef | undefined =>
   apps.find((app) => app.slug === slug);

@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
+import { COLONNES } from "@/content/apps";
 import { useNavigation } from "@/lib/navigation";
 import { AppIcon } from "./AppIcon";
 import { Dock } from "./Dock";
@@ -19,10 +20,10 @@ function PageArrow({ sens }: { sens: "gauche" | "droite" }) {
       onClick={() => allerPage(cible)}
       aria-label={sens === "droite" ? "Page suivante" : "Page précédente"}
       className={
-        "absolute top-1/2 z-10 flex h-[40%] w-[6%] -translate-y-1/2 items-center justify-center " +
+        "absolute top-1/2 z-10 flex h-[46%] w-[5.5%] -translate-y-1/2 items-center justify-center " +
         "text-[color:var(--menu-fleche)] transition-transform hover:scale-105 active:scale-95 " +
-        "[filter:drop-shadow(0_2px_4px_rgba(60,95,120,0.55))] " +
-        (sens === "droite" ? "right-0" : "left-0")
+        "[filter:drop-shadow(0_2px_4px_rgba(20,50,70,0.4))] " +
+        (sens === "droite" ? "right-[0.5%]" : "left-[0.5%]")
       }
     >
       <svg
@@ -39,6 +40,49 @@ function PageArrow({ sens }: { sens: "gauche" | "droite" }) {
   );
 }
 
+/**
+ * Le bouton rond du coin, comme sur la console. Ici il coupe et rétablit les
+ * sons : c'est la seule commande de la dalle, les autres sont sur la coque.
+ */
+function BoutonSon() {
+  const { sonActif, basculerSon } = useNavigation();
+
+  return (
+    <button
+      type="button"
+      onClick={basculerSon}
+      aria-pressed={sonActif}
+      aria-label={sonActif ? "Couper les sons" : "Activer les sons"}
+      className="absolute right-[2.5%] bottom-[3%] z-10 flex aspect-square w-[clamp(26px,5cqw,48px)]
+        items-center justify-center rounded-full border border-[color:var(--menu-tuile-bord)]
+        bg-[color:var(--menu-tuile-fond)] text-[color:var(--menu-texte)]
+        backdrop-blur-[var(--menu-tuile-flou)] shadow-[var(--menu-tuile-ombre)]
+        transition-transform duration-150 hover:scale-105 active:scale-95"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[52%] w-[52%] fill-current">
+        <path d="M4 9.5h3.4L12 5.6v12.8L7.4 14.5H4z" />
+        {sonActif ? (
+          <path
+            d="M15.4 8.6a4.6 4.6 0 0 1 0 6.8M17.8 6.2a8 8 0 0 1 0 11.6"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+        ) : (
+          <path
+            d="m16 9.4 5 5.2m0-5.2-5 5.2"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+        )}
+      </svg>
+    </button>
+  );
+}
+
 const grille = {
   entree: { transition: { staggerChildren: 0.035, delayChildren: 0.04 } },
   sortie: { transition: { staggerChildren: 0.015, staggerDirection: -1 } },
@@ -50,7 +94,13 @@ const tuile = {
   sortie: { opacity: 0, y: -10, scale: 0.9, transition: { duration: 0.12 } },
 } as const;
 
-/** L'écran d'accueil, affiché sur la dalle quand aucune app n'est ouverte. */
+const glissement = 54;
+
+/**
+ * L'écran d'accueil, affiché sur la dalle quand aucune app n'est ouverte.
+ * La vignette du propriétaire, les points de page et l'heure flottent en
+ * haut, le dock en bas : la grille garde toute la hauteur pour elle.
+ */
 export function HomeScreen() {
   const { appsDeLaPage, page, curseur, gesteManette, sensPage } = useNavigation();
 
@@ -65,13 +115,18 @@ export function HomeScreen() {
     document.querySelector<HTMLElement>(selecteur)?.focus({ preventScroll: true });
   }, [gesteManette, curseur, appsDeLaPage]);
 
-  const glissement = 54;
-
   return (
-    <div className="flex h-full flex-col gap-[1%] px-[2.8%] pt-[1.8%] pb-[1.4%]">
-      <TopBar />
+    <div className="relative h-full w-full">
+      <div className="absolute inset-x-[2.5%] top-[2.5%] z-10">
+        <TopBar />
+      </div>
 
-      <div className="relative grid min-h-0 flex-1 items-start justify-items-center pt-[6%] md:items-center md:pt-0">
+      {/* En portrait la dalle est très haute : la grille se range sous le
+          bandeau au lieu de flotter au milieu du vide. */}
+      <div
+        className="absolute inset-x-0 top-[9%] bottom-[12%] grid items-start justify-items-center pt-[4%]
+          md:top-[13%] md:bottom-[14%] md:items-center md:pt-0"
+      >
         <PageArrow sens="gauche" />
 
         <AnimatePresence initial={false} mode="popLayout">
@@ -82,7 +137,8 @@ export function HomeScreen() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -glissement * sensPage }}
             transition={{ type: "spring", stiffness: 380, damping: 34 }}
-            className="col-start-1 row-start-1 grid w-full grid-cols-4 justify-items-center gap-x-[3%] gap-y-[5%] px-[6.5%]"
+            style={{ gridTemplateColumns: `repeat(${COLONNES}, minmax(0, 1fr))` }}
+            className="col-start-1 row-start-1 grid w-full justify-items-center gap-x-[2.5%] gap-y-[4%] px-[6%]"
           >
             {appsDeLaPage.map((app, index) => (
               <motion.li
@@ -91,7 +147,7 @@ export function HomeScreen() {
                 initial="repos"
                 animate="entree"
                 exit="sortie"
-                className="w-full max-w-[104px] md:max-w-[min(114px,13vh)]"
+                className="w-full max-w-[86px] md:max-w-[min(124px,16vh)]"
               >
                 <AppIcon app={app} index={index} />
               </motion.li>
@@ -102,7 +158,11 @@ export function HomeScreen() {
         <PageArrow sens="droite" />
       </div>
 
-      <Dock />
+      <div className="absolute inset-x-0 bottom-[3%] z-10 flex justify-center px-[14%]">
+        <Dock />
+      </div>
+
+      <BoutonSon />
     </div>
   );
 }

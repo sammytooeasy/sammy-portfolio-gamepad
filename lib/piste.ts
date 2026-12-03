@@ -3,16 +3,17 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * Les trois directions visuelles du menu, le temps d'en choisir une. La piste
- * se demande dans l'adresse (`?piste=nuit`), elle est posée en attribut sur la
+ * Les deux habillages du menu. « nuit » est celui retenu ; « vitrine » est le
+ * même menu en clair, exactement comme la capture de référence. La piste se
+ * demande dans l'adresse (`?piste=vitrine`), elle est posée en attribut sur la
  * dalle, et tout le menu ne lit ensuite que les variables CSS du bloc
  * correspondant dans `globals.css`.
  */
-export const PISTES = ["vitrine", "nuit", "vitrail"] as const;
+export const PISTES = ["nuit", "vitrine"] as const;
 
 export type Piste = (typeof PISTES)[number];
 
-export const PISTE_PAR_DEFAUT: Piste = "vitrine";
+export const PISTE_PAR_DEFAUT: Piste = "nuit";
 
 /** Aucun abonnement : la piste ne change pas sans rechargement. */
 const sansAbonnement = () => () => {};

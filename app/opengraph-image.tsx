@@ -13,7 +13,7 @@ export const contentType = "image/png";
  * la main quand les teintes changent.
  */
 export default function OpenGraphImage() {
-  const huit = apps.slice(0, 8);
+  const dix = apps.slice(0, 10);
 
   return new ImageResponse(
     (
@@ -113,33 +113,34 @@ export default function OpenGraphImage() {
                 width: 560,
                 height: 315,
                 borderRadius: 14,
-                padding: 22,
-                gap: 18,
+                padding: 20,
+                gap: 13,
                 alignContent: "center",
                 justifyContent: "center",
-                background: "linear-gradient(165deg, #f7fcfe 0%, #eef5f9 52%, #e0edf3 100%)",
+                background: "linear-gradient(168deg, #16263a 0%, #0d1726 55%, #070c15 100%)",
               }}
             >
-              {huit.map((app) => {
+              {dix.map((app) => {
                 const tint = tints[app.tint];
                 return (
                   <div
                     key={app.slug}
                     style={{
-                      width: 104,
-                      height: 104,
-                      borderRadius: 26,
-                      padding: 8,
-                      background: "rgba(255,255,255,0.6)",
-                      border: "1px solid #ffffff",
+                      width: 88,
+                      height: 100,
+                      borderRadius: 20,
+                      padding: 7,
+                      paddingBottom: 13,
+                      background: "rgba(226,244,255,0.12)",
+                      border: "1px solid rgba(255,255,255,0.28)",
                       display: "flex",
                     }}
                   >
                     <div
                       style={{
                         width: "100%",
-                        height: "100%",
-                        borderRadius: 18,
+                        height: 74,
+                        borderRadius: 15,
                         background: `linear-gradient(158deg, ${tint.from}, ${tint.to})`,
                         display: "flex",
                       }}

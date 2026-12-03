@@ -32,8 +32,9 @@ composants.**
 | Fichier | Ce qu'il contient |
 |---|---|
 | `content/profile.ts` | ton nom, le mot géant du fond, ton e-mail, les liens du dock |
-| `content/apps.ts` | l'ordre des icônes et le nombre d'icônes par page |
+| `content/apps.ts` | l'ordre des icônes et la forme de la grille (5 × 2) |
 | `content/tints.ts` | les couleurs des icônes et des bandeaux d'app |
+| `app/globals.css` | les deux habillages de la dalle, en bas du fichier |
 | `content/about.ts`, `projects.ts`, … | une app par fichier |
 | `content/types.ts` | les types, c'est-à-dire ce qui est permis |
 
@@ -93,6 +94,13 @@ glissement, seulement des fondus très courts.
 - Sur grand écran, chaque pièce de la coque est posée en pourcentage dans une
   boîte au ratio 1,9 : la manette garde exactement les mêmes proportions quelle
   que soit la taille de la fenêtre.
+- Le menu ne porte aucune couleur en dur : il lit des variables `--menu-…`
+  posées par l'habillage actif sur la dalle. Deux existent, **nuit** (celui
+  affiché) et **vitrine**, le même menu en clair ; `?piste=vitrine` dans
+  l'adresse bascule de l'un à l'autre.
+- La grille vient de `COLONNES` et `LIGNES` dans `content/apps.ts` : la mise en
+  page comme le déplacement du curseur en découlent, il n'y a pas deux
+  endroits à changer.
 - L'app ouverte se **déduit de l'URL**, jamais d'un état parallèle, donc le
   bouton retour du navigateur fait ce qu'on attend et chaque page est
   pré-rendue.
@@ -102,8 +110,10 @@ glissement, seulement des fondus très courts.
   barre discrète en bas. C'est la **même** dalle : rien n'est dupliqué dans le
   DOM.
 - Les animations du menu — cascade des tuiles, bulle du nom, glissement des
-  pages, ouverture en zoom depuis l'icône, dérive du fond — sont toutes
-  coupées par `prefers-reduced-motion`.
+  pages, ouverture en zoom depuis l'icône, dérive du fond — ne touchent que
+  l'opacité et la transformation : rien n'est remis en page pendant qu'elles
+  jouent. `MotionConfig reducedMotion="user"` les coupe dès que le système le
+  demande, sans changer ce qui est rendu.
 - La météo vient d'**Open-Meteo**, sans clé ni compte.
 
 ## Mettre en ligne

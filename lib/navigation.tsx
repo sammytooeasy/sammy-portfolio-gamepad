@@ -12,13 +12,10 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { APPS_PAR_PAGE, appBySlug, apps, pageCount } from "@/content/apps";
+import { APPS_PAR_PAGE, COLONNES, appBySlug, apps, pageCount } from "@/content/apps";
 import type { AppDef } from "@/content/types";
 import { resolveDock } from "./links";
 import { abonnerSon, basculerSon, play, sonActif, sonActifServeur } from "./sound";
-
-/** La grille d'accueil fait quatre colonnes ; les lignes en découlent. */
-export const COLONNES = 4;
 
 export type Zone = "grille" | "dock";
 export type Curseur = { zone: Zone; index: number };

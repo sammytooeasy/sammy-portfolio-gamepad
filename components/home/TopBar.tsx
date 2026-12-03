@@ -14,8 +14,8 @@ function UserTile() {
   const initiale = profile.firstName.slice(0, 1).toUpperCase();
   return (
     <span className="flex items-center gap-2">
-      <span className="relative flex aspect-square w-[clamp(22px,4cqw,36px)] items-center justify-center rounded-[22%] border border-[color:var(--menu-barre-bord)] bg-[color:var(--menu-barre-fond)] shadow-[0_2px_6px_-2px_rgba(20,40,55,0.3)]">
-        <span className="text-[clamp(10px,2cqw,16px)] leading-none font-extrabold text-[color:var(--menu-accent)]">
+      <span className="relative flex aspect-square w-[clamp(28px,5.4cqw,52px)] items-center justify-center rounded-[22%] border border-[color:var(--menu-barre-bord)] bg-[color:var(--menu-barre-fond)] shadow-[0_2px_6px_-2px_rgba(20,40,55,0.3)]">
+        <span className="text-[clamp(13px,2.6cqw,23px)] leading-none font-extrabold text-[color:var(--menu-accent)]">
           {initiale}
         </span>
         <span
@@ -33,7 +33,6 @@ function UserTile() {
 /** Les points de pagination, au centre du bandeau. */
 function PageDots() {
   const { page, nbPages, allerPage } = useNavigation();
-  if (nbPages < 2) return null;
 
   return (
     <div className="flex items-center gap-1.5">
