@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Tint } from "@/content/tints";
-import type { Section } from "@/content/types";
+import type { Preuve, Section } from "@/content/types";
 import { Txt, TxtBloc } from "@/components/ui/Txt";
 
 /**
@@ -15,6 +15,50 @@ export function Sections({ sections, tint }: { sections: Section[]; tint: Tint }
         <SectionBloc key={index} section={section} tint={tint} />
       ))}
     </div>
+  );
+}
+
+/**
+ * D'où vient l'information. Un résultat rapporté par Sammy ne doit jamais
+ * passer pour un résultat officiel, et un projet en cours ne doit pas passer
+ * pour un projet publié : la pastille le dit sur chaque entrée.
+ */
+const preuves: Record<Preuve, { texte: string; titre: string; classe: string }> = {
+  verifie: {
+    texte: "Vérifié",
+    titre: "Vérifiable directement sur ce site",
+    classe: "border-emerald-400/60 text-emerald-600",
+  },
+  declare: {
+    texte: "Déclaré",
+    titre: "Rapporté par Sammy, sans justificatif publié ici",
+    classe: "border-sky-400/60 text-sky-600",
+  },
+  "en-cours": {
+    texte: "En cours",
+    titre: "Travail en cours, rien n'est publié",
+    classe: "border-violet-400/60 text-violet-500",
+  },
+  prevu: {
+    texte: "À venir",
+    titre: "Rien n'a encore eu lieu : entrée en attente de contenu",
+    classe: "border-amber-400/70 text-amber-600",
+  },
+};
+
+function Statut({ valeur }: { valeur?: Preuve }) {
+  if (!valeur) return null;
+  const preuve = preuves[valeur];
+  return (
+    <span
+      title={preuve.titre}
+      className={
+        "shrink-0 rounded-full border px-1.5 py-px text-[9px] leading-[1.6] font-semibold tracking-[0.08em] uppercase " +
+        preuve.classe
+      }
+    >
+      {preuve.texte}
+    </span>
   );
 }
 
@@ -78,8 +122,9 @@ function SectionBloc({ section, tint }: { section: Section; tint: Tint }) {
                   style={{ background: tint.to }}
                   aria-hidden="true"
                 />
-                <h3 className="text-[15px] leading-tight font-semibold text-[color:var(--menu-texte)]">
+                <h3 className="flex flex-wrap items-center gap-2 text-[15px] leading-tight font-semibold text-[color:var(--menu-texte)]">
                   <Txt value={item.title} />
+                  <Statut valeur={item.statut} />
                 </h3>
                 <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[color:var(--menu-texte-doux)]">
                   {item.org ? <Txt value={item.org} /> : null}
@@ -122,11 +167,14 @@ function SectionBloc({ section, tint }: { section: Section; tint: Tint }) {
                     <h3 className="text-[15px] leading-tight font-semibold text-[color:var(--menu-texte)]">
                       <Txt value={item.title} />
                     </h3>
-                    {item.meta ? (
-                      <span className="shrink-0 text-[11px] text-[color:var(--menu-texte-doux)]">
-                        <Txt value={item.meta} />
-                      </span>
-                    ) : null}
+                    <span className="flex shrink-0 items-center gap-2">
+                      {item.meta ? (
+                        <span className="text-[11px] text-[color:var(--menu-texte-doux)]">
+                          <Txt value={item.meta} />
+                        </span>
+                      ) : null}
+                      <Statut valeur={item.statut} />
+                    </span>
                   </div>
                   {item.subtitle ? (
                     <p className="mt-1 text-xs text-[color:var(--menu-texte-doux)]">
@@ -212,8 +260,9 @@ function SectionBloc({ section, tint }: { section: Section; tint: Tint }) {
                 key={index}
                 className="rounded-xl border border-[color:var(--menu-tuile-bord)] bg-[color:var(--menu-tuile-fond)] p-3 shadow-[var(--menu-tuile-ombre)]"
               >
-                <dt className="text-[10px] tracking-[0.14em] text-[color:var(--menu-texte-doux)] uppercase">
+                <dt className="flex flex-wrap items-center gap-2 text-[10px] tracking-[0.14em] text-[color:var(--menu-texte-doux)] uppercase">
                   <Txt value={item.label} />
+                  <Statut valeur={item.statut} />
                 </dt>
                 <dd className="mt-1 text-sm text-[color:var(--menu-texte)]">
                   <Txt value={item.value} />

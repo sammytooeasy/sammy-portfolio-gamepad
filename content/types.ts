@@ -25,7 +25,12 @@ export type TintKey =
   | "citron"
   | "ocean"
   | "rose"
-  | "graphite";
+  | "graphite"
+  | "indigo"
+  | "emeraude"
+  | "brique"
+  | "sable"
+  | "prune";
 
 export type IconKey =
   | "profil"
@@ -37,12 +42,30 @@ export type IconKey =
   | "chrono"
   | "paysage"
   | "enveloppe"
-  | "etincelle";
+  | "etincelle"
+  | "mii"
+  | "sigma"
+  | "terminal"
+  | "courbe"
+  | "plume"
+  | "trophee"
+  | "livre"
+  | "mallette"
+  | "engrenage";
+
+/**
+ * D'où vient une information, et où elle en est. Le site l'affiche sur chaque
+ * entrée concernée : rien ne doit laisser croire qu'un résultat est officiel
+ * quand il est simplement rapporté par Sammy, ni qu'un projet est publié
+ * quand il est en cours.
+ */
+export type Preuve = "verifie" | "declare" | "en-cours" | "prevu";
 
 /* ---------------------------------------------------------------- sections */
 
 export type TimelineItem = {
   title: Text;
+  statut?: Preuve;
   org?: Text;
   period?: Text;
   place?: Text;
@@ -53,6 +76,7 @@ export type TimelineItem = {
 
 export type CardItem = {
   title: Text;
+  statut?: Preuve;
   subtitle?: Text;
   body?: Text;
   meta?: Text;
@@ -68,7 +92,7 @@ export type GalleryItem = {
   ratio?: "carre" | "portrait" | "paysage";
 };
 
-export type FigureItem = { label: Text; value: Text };
+export type FigureItem = { label: Text; value: Text; statut?: Preuve };
 
 export type LinkItem = {
   label: string;

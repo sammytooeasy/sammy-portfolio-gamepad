@@ -1,0 +1,36 @@
+# Registre des ressources
+
+## Règle
+
+**Aucune ressource extraite d'une console du commerce n'est utilisée, ni
+téléchargée, ni redistribuée dans ce dépôt.** Cela vaut pour les modèles 3D
+de manette trouvés sur les plateformes de modèles, pour les images
+d'interface et pour les sons du système, y compris ceux cités dans le brief.
+Ces fichiers sont des extractions d'une œuvre protégée : les republier ferait
+du site une contrefaçon, quelle que soit la licence affichée par le site qui
+les héberge.
+
+Le site est un projet indépendant, sans affiliation avec Nintendo, et ne
+porte aucune marque, aucun logo et aucun nom de produit qui ne soit le sien.
+
+## Ce que contient le dépôt
+
+| Ressource | Origine | Licence | Où |
+|---|---|---|---|
+| Coque de la manette | Dessinée ici, en CSS et SVG | Projet | `components/device/GamePad.tsx` et voisins |
+| 24 glyphes d'icônes | Dessinés ici, grille 48 × 48 | Projet | `components/home/IconArt.tsx` |
+| 9 pictogrammes météo | Dessinés ici | Projet | `components/home/IconArt.tsx` |
+| Fond du menu | Dégradés CSS et SVG | Projet | `components/device/Wallpaper.tsx` |
+| Bips de l'interface | Synthétisés à la volée (WebAudio) | Projet | `lib/sound.ts` |
+| Image de partage | Générée à la construction (`next/og`) | Projet | `app/opengraph-image.tsx` |
+| Geist, Geist Mono | Vercel, via `next/font` | SIL OFL 1.1 | `app/layout.tsx` |
+| Données météo | Open-Meteo, API publique sans clé | CC BY 4.0 | `lib/weather.ts` |
+
+Aucun fichier binaire d'image, de modèle ou de son n'est versionné à ce jour.
+
+## Si une ressource externe est ajoutée un jour
+
+Elle n'entre dans le dépôt qu'avec, dans ce tableau : son nom, son URL
+d'origine, son auteur, sa licence exacte, l'attribution exigée, l'endroit où
+elle sert, et le droit de redistribution. Aucune ressource payante n'est
+achetée sans l'accord explicite de Sammy.

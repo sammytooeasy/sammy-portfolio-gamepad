@@ -25,4 +25,9 @@ export const tints: Record<TintKey, Tint> = {
   ocean: { from: "#22b8d6", to: "#0d6e94", ink: "#f0fcff", glow: "#3cc9e4" },
   rose: { from: "#ff7ab8", to: "#c2318a", ink: "#fff4fa", glow: "#ff92c6" },
   graphite: { from: "#8b93a7", to: "#555d72", ink: "#f8fafd", glow: "#9aa3b8" },
+  indigo: { from: "#6d7cf7", to: "#3730c4", ink: "#f3f4ff", glow: "#8b96ff" },
+  emeraude: { from: "#34c76a", to: "#12793f", ink: "#f0fff5", glow: "#4cd97f" },
+  brique: { from: "#e0714a", to: "#a8391c", ink: "#fff6f2", glow: "#ec8a66" },
+  sable: { from: "#d9b377", to: "#a37b3c", ink: "#fffaf0", glow: "#e6c795" },
+  prune: { from: "#a85fb4", to: "#6b2a78", ink: "#fdf4ff", glow: "#bd79c8" },
 };

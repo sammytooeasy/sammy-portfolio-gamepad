@@ -1,5 +1,4 @@
 import type { Profile } from "./types";
-import { todo } from "./types";
 
 /**
  * Qui tient la manette. Le mot `backdrop` est celui qui s'affiche en géant et
@@ -9,7 +8,7 @@ export const profile: Profile = {
   firstName: "Sammy",
   backdrop: "Sammy's GamePad",
   deviceName: "GamePad",
-  title: todo("ta ligne de présentation, par exemple « étudiant en X, je fais Y »"),
+  title: "Étudiant en économie et gestion — mathématiques, informatique, finance quantitative",
 
   /** Laisse vide tant que tu n'as pas choisi l'adresse à afficher publiquement. */
   email: "",

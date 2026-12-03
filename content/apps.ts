@@ -1,30 +1,40 @@
-import { about } from "./about";
+import { athletisme } from "./athletisme";
+import { code } from "./code";
 import { competitions } from "./competitions";
 import { contact } from "./contact";
-import { education } from "./education";
-import { experience } from "./experience";
+import { experiences } from "./experiences";
+import { lectures } from "./lectures";
+import { maths } from "./maths";
+import { notes } from "./notes";
+import { parcours } from "./parcours";
 import { photos } from "./photos";
-import { projects } from "./projects";
-import { research } from "./research";
-import { sammygpt } from "./sammygpt";
-import { sport } from "./sport";
+import { profil } from "./profil";
+import { quant } from "./quant";
+import { recherche } from "./recherche";
+import { reglages } from "./reglages";
+import { trophees } from "./trophees";
 import type { AppDef } from "./types";
 
 /**
- * L'ordre de cette liste est l'ordre des icônes sur l'écran d'accueil.
+ * L'ordre de ce tableau est l'ordre des icônes sur l'écran d'accueil.
  * La pagination se fait toute seule : voir APPS_PAR_PAGE.
  */
 export const apps: AppDef[] = [
-  about,
-  projects,
-  research,
-  experience,
-  education,
+  profil,
+  recherche,
+  maths,
+  parcours,
+  code,
+  quant,
   competitions,
-  sport,
+  athletisme,
+  notes,
   photos,
+  trophees,
+  lectures,
+  experiences,
   contact,
-  sammygpt,
+  reglages,
 ];
 
 /**
@@ -32,7 +42,7 @@ export const apps: AppDef[] = [
  * comme le déplacement du curseur en découlent.
  */
 export const COLONNES = 5;
-export const LIGNES = 2;
+export const LIGNES = 3;
 
 /** Nombre d'icônes par page de l'écran d'accueil. */
 export const APPS_PAR_PAGE = COLONNES * LIGNES;

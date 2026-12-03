@@ -125,7 +125,7 @@ export function HomeScreen() {
           bandeau au lieu de flotter au milieu du vide. */}
       <div
         className="absolute inset-x-0 top-[9%] bottom-[12%] grid items-start justify-items-center pt-[4%]
-          md:top-[13%] md:bottom-[14%] md:items-center md:pt-0"
+          md:top-[11.5%] md:bottom-[12%] md:items-center md:pt-0"
       >
         <PageArrow sens="gauche" />
 
@@ -138,7 +138,7 @@ export function HomeScreen() {
             exit={{ opacity: 0, x: -glissement * sensPage }}
             transition={{ type: "spring", stiffness: 380, damping: 34 }}
             style={{ gridTemplateColumns: `repeat(${COLONNES}, minmax(0, 1fr))` }}
-            className="col-start-1 row-start-1 grid w-full justify-items-center gap-x-[2.5%] gap-y-[4%] px-[6%]"
+            className="col-start-1 row-start-1 grid w-full justify-items-center gap-x-[2.2%] gap-y-[2.6%] px-[5%]"
           >
             {appsDeLaPage.map((app, index) => (
               <motion.li
@@ -147,7 +147,7 @@ export function HomeScreen() {
                 initial="repos"
                 animate="entree"
                 exit="sortie"
-                className="w-full max-w-[86px] md:max-w-[min(124px,16vh)]"
+                className="w-full max-w-[78px] md:max-w-[min(102px,10.2vh,5.8vw)]"
               >
                 <AppIcon app={app} index={index} />
               </motion.li>

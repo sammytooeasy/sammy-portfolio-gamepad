@@ -32,10 +32,10 @@ composants.**
 | Fichier | Ce qu'il contient |
 |---|---|
 | `content/profile.ts` | ton nom, le mot géant du fond, ton e-mail, les liens du dock |
-| `content/apps.ts` | l'ordre des icônes et la forme de la grille (5 × 2) |
+| `content/apps.ts` | l'ordre des quinze icônes et la forme de la grille (5 × 3) |
 | `content/tints.ts` | les couleurs des icônes et des bandeaux d'app |
 | `app/globals.css` | les deux habillages de la dalle, en bas du fichier |
-| `content/about.ts`, `projects.ts`, … | une app par fichier |
+| `content/profil.ts`, `recherche.ts`, … | une app par fichier, quinze en tout |
 | `content/types.ts` | les types, c'est-à-dire ce qui est permis |
 
 Chaque app est une liste de **sections typées** : `intro`, `timeline`, `cards`,
@@ -43,6 +43,22 @@ Chaque app est une liste de **sections typées** : `intro`, `timeline`, `cards`,
 ou une fiche projet, c'est éditer un tableau. Ajouter une app, c'est créer un
 fichier et l'ajouter à la liste de `content/apps.ts` : la route, la page et
 l'icône suivent toutes seules.
+
+### D'où vient une information
+
+Chaque ligne de frise, chaque fiche et chaque chiffre peut porter un `statut` :
+
+| Valeur | Ce que le site affiche | Ce que ça veut dire |
+|---|---|---|
+| `verifie` | Vérifié | vérifiable directement sur le site |
+| `declare` | Déclaré | rapporté par toi, sans justificatif publié ici |
+| `en-cours` | En cours | travail en cours, rien n'est publié |
+| `prevu` | À venir | rien n'a encore eu lieu, l'entrée attend son contenu |
+
+C'est la règle de fond du site : une note de concours que tu rapportes ne doit
+jamais passer pour un relevé officiel, et une recherche en cours ne doit jamais
+passer pour une publication. Les notes de la BCE 2026 et les records
+d'athlétisme sont donc en `declare`.
 
 ### Les « à compléter »
 
@@ -115,6 +131,13 @@ glissement, seulement des fondus très courts.
   jouent. `MotionConfig reducedMotion="user"` les coupe dès que le système le
   demande, sans changer ce qui est rendu.
 - La météo vient d'**Open-Meteo**, sans clé ni compte.
+
+## Documents
+
+- `docs/banc-dessai.md` — ce qui a été regardé avant de coder, et ce qui en a
+  été repris.
+- `docs/assets.md` — le registre des ressources. Règle courte : aucune
+  ressource extraite d'une console du commerce n'entre dans ce dépôt.
 
 ## Mettre en ligne
 

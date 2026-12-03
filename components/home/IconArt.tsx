@@ -17,6 +17,85 @@ const trait = {
 } as const;
 
 const glyphes: Record<IconKey, ReactNode> = {
+  // Profil : un visage, pour le distinguer de la silhouette anonyme.
+  mii: (
+    <>
+      <circle cx="24" cy="17" r="8.5" {...trait} />
+      <circle cx="20.8" cy="16" r="1.5" fill="currentColor" stroke="none" />
+      <circle cx="27.2" cy="16" r="1.5" fill="currentColor" stroke="none" />
+      <path d="M20.5 20.5a4.6 4.6 0 0 0 7 0" {...trait} />
+      <path d="M10 39a14 14 0 0 1 28 0" {...trait} />
+    </>
+  ),
+
+  // Mathématiques : la lettre sigma, tracée d'un trait.
+  sigma: (
+    <>
+      <path d="M33 12H15l10.5 12L15 36h18" {...trait} />
+    </>
+  ),
+
+  // Développement : une fenêtre de terminal, chevron et curseur.
+  terminal: (
+    <>
+      <rect x="7" y="11" width="34" height="26" rx="4.5" {...trait} />
+      <path d="M14 20.5 19 25l-5 4.5M24 30h9" {...trait} />
+    </>
+  ),
+
+  // Quantitatif : deux axes et une trajectoire qui monte par paliers.
+  courbe: (
+    <>
+      <path d="M10 9v30h30" {...trait} />
+      <path d="M15 32l6-7 5 4 5-9 6 5" {...trait} />
+    </>
+  ),
+
+  // Notes : une plume posée en diagonale.
+  plume: (
+    <>
+      <path d="M12 37c0-12 8-22 24-25-1 15-9 23-19 23H12Z" {...trait} />
+      <path d="M12 37 24 25" {...trait} />
+    </>
+  ),
+
+  // Trophées : une coupe, ses anses et son socle.
+  trophee: (
+    <>
+      <path d="M16 9h16v9a8 8 0 0 1-16 0V9Z" {...trait} />
+      <path d="M16 12h-5v3a5 5 0 0 0 5 5M32 12h5v3a5 5 0 0 1-5 5" {...trait} />
+      <path d="M24 26v7M17 39h14l-1.5-6h-11L17 39Z" {...trait} />
+    </>
+  ),
+
+  // Lectures : un livre ouvert sur sa reliure.
+  livre: (
+    <>
+      <path d="M24 14v23" {...trait} />
+      <path d="M24 14c-4-3-9-4-14-4v23c5 0 10 1 14 4" {...trait} />
+      <path d="M24 14c4-3 9-4 14-4v23c-5 0-10 1-14 4" {...trait} />
+    </>
+  ),
+
+  // Parcours professionnel : une mallette et sa poignée.
+  mallette: (
+    <>
+      <rect x="8" y="16" width="32" height="22" rx="4" {...trait} />
+      <path d="M18 16v-4a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v4M8 26h32" {...trait} />
+    </>
+  ),
+
+  // Réglages : un engrenage, moyeu et huit dents.
+  engrenage: (
+    <>
+      <circle cx="24" cy="24" r="8" {...trait} />
+      <path
+        d="M35 24h4M31.8 16.2l2.8-2.8M24 13V9M16.2 16.2l-2.8-2.8M13 24H9M16.2 31.8l-2.8 2.8M24 35v4M31.8 31.8l2.8 2.8"
+        {...trait}
+      />
+    </>
+  ),
+
   // À propos : une silhouette réduite à un cercle et une épaule.
   profil: (
     <>

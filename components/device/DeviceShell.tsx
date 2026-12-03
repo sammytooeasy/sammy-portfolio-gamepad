@@ -48,6 +48,10 @@ function Legende() {
       <span className="font-medium text-slate-500">Échap</span> retour
       <span className="mx-1.5 text-slate-300">·</span>
       les boutons de la manette font la même chose
+      <span className="mx-1.5 text-slate-300" aria-hidden="true">
+        ·
+      </span>
+      <span className="text-slate-400">projet indépendant, sans affiliation</span>
     </p>
   );
 }
