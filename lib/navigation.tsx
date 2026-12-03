@@ -15,6 +15,7 @@ import {
 import { APPS_PAR_PAGE, COLONNES, appBySlug, apps, pageCount } from "@/content/apps";
 import type { AppDef } from "@/content/types";
 import { resolveDock } from "./links";
+import { mouvementReduit } from "./motion";
 import { abonnerSon, basculerSon, play, sonActif, sonActifServeur } from "./sound";
 
 export type Zone = "grille" | "dock";
@@ -26,9 +27,13 @@ export type Origine = {
   x: number;
   y: number;
   width: number;
-  /** Largeur de la dalle au moment de la mesure, pour en déduire l'échelle. */
+  /** Taille de la dalle au moment de la mesure, pour en déduire l'échelle. */
   dalleW: number;
+  dalleH: number;
 } | null;
+
+/** Une app qu'on vient de lancer, et l'instant où on a appuyé. */
+export type Lancement = { slug: string; debut: number } | null;
 
 export type Navigation = {
   page: number;
@@ -42,6 +47,9 @@ export type Navigation = {
   /** Compteur des déplacements à la croix, au stick ou au clavier. */
   gesteManette: number;
   origine: Origine;
+  /** L'app en train de se lancer : l'écran de lancement la recouvre. */
+  lancement: Lancement;
+  finirLancement: () => void;
   /** Sens du dernier changement de page, pour l'animation de la grille. */
   sensPage: 1 | -1;
   sonActif: boolean;
@@ -87,7 +95,13 @@ function mesurerIcone(slug: string): Origine {
   if (!tuile || !dalle) return null;
   const t = tuile.getBoundingClientRect();
   const d = dalle.getBoundingClientRect();
-  return { x: t.left - d.left, y: t.top - d.top, width: t.width, dalleW: d.width };
+  return {
+    x: t.left - d.left,
+    y: t.top - d.top,
+    width: t.width,
+    dalleW: d.width,
+    dalleH: d.height,
+  };
 }
 
 export function NavigationProvider({ children }: { children: ReactNode }) {
@@ -109,6 +123,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     return { zone: "grille", index: Math.max(0, index) % APPS_PAR_PAGE };
   });
   const [origine, setOrigine] = useState<Origine>(null);
+  const [lancement, setLancement] = useState<Lancement>(null);
   const [gesteManette, setGesteManette] = useState(0);
   const [sensPage, setSensPage] = useState<1 | -1>(1);
   const [enVeille, setEnVeille] = useState(false);
@@ -175,6 +190,8 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
 
   const pointer = useCallback((suivant: Curseur) => setCurseur(suivant), []);
 
+  const finirLancement = useCallback(() => setLancement(null), []);
+
   const ouvrir = useCallback(
     (slug: string) => {
       const index = apps.findIndex((app) => app.slug === slug);
@@ -186,6 +203,9 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
         debut: Date.now(),
         recents: [slug, ...etat.recents.filter((s) => s !== slug)].slice(0, RECENTS_MAX),
       }));
+      // L'écran de lancement couvre la navigation vers l'app. Sous mouvement
+      // réduit il n'y a rien à couvrir en douceur : on va droit à l'app.
+      if (!mouvementReduit()) setLancement({ slug, debut: Date.now() });
       play("open");
       router.push("/" + slug);
     },
@@ -374,6 +394,8 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     nbPages: pageCount,
     gesteManette,
     origine,
+    lancement,
+    finirLancement,
     sensPage,
     sonActif: son,
     basculerSon,

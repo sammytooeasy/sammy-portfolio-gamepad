@@ -172,6 +172,17 @@ glissement, seulement des fondus très courts.
 - Le menu **attend la fin du démarrage** pour se mettre en place : la cascade
   des tuiles est la première chose qu'on voit quand le voile se lève, pas
   quelque chose qui s'est déjà joué derrière lui.
+- **L'écran de lancement** (`components/device/Lancement.tsx`) s'intercale
+  entre l'icône et l'app : la couleur de l'app jaillit de sa tuile — la même
+  mesure que celle du zoom d'ouverture —, la remplit, porte son nom, puis
+  s'efface. Il ne meuble pas : il **couvre la navigation vers l'app** et s'en
+  va dès qu'elle est arrivée, pas au bout d'un compte à rebours décidé
+  d'avance. Un minimum de 460 ms l'empêche de clignoter quand la route est
+  déjà en cache, un plafond de 2,2 s l'empêche de bloquer la dalle si la
+  navigation se perd, et sa barre est **indéterminée** exprès : elle dit que ça
+  travaille, elle ne prétend pas connaître un pourcentage qu'elle n'a pas.
+  Sous `prefers-reduced-motion` elle ne se joue pas : il n'y a plus rien à
+  couvrir en douceur, on va droit à l'app.
 - **Le menu HOME** (`components/device/MenuHome.tsx`) se pose par-dessus ce
   qui est à l'écran, comme sur une console : il nomme l'app ouverte, dit depuis
   combien de temps elle l'est, donne les quatre commandes rapides — toutes

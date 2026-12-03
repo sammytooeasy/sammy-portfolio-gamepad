@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { mouvementReduit } from "./motion";
 import { play } from "./sound";
 
 /**
@@ -87,14 +88,6 @@ function dejaDemarre(): boolean {
     return window.sessionStorage.getItem(STOCKAGE_DEMARRAGE) === "1";
   } catch {
     // Stockage bloqué : on rejouera le démarrage, ce n'est pas grave.
-    return false;
-  }
-}
-
-function mouvementReduit(): boolean {
-  try {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  } catch {
     return false;
   }
 }
