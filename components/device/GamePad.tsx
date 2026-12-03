@@ -1,119 +1,164 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { profile } from "@/content/profile";
+import { useReducedMotion } from "framer-motion";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, type ReactNode, type RefObject } from "react";
+import { useRendu } from "@/lib/affichage";
+import { useNavigation } from "@/lib/navigation";
 import { usePiste } from "@/lib/piste";
-import { Dpad } from "./Dpad";
-import { FaceButtons } from "./FaceButtons";
-import { ScreenRouter } from "./ScreenRouter";
-import { Sleep } from "./Sleep";
-import { StartSelect } from "./StartSelect";
-import { Stick } from "./Stick";
-import { SystemRow } from "./SystemRow";
-import { Wallpaper } from "./Wallpaper";
+import { ContenuDalle } from "./ContenuDalle";
+import { CAMERA } from "./three/mesures";
+import { GamePadPlat } from "./GamePadPlat";
+import type { Angles } from "./three/SceneManette";
 
 /**
- * La manette-tablette. Sur grand écran, chaque pièce est posée en pourcentage
- * dans une coque au ratio 1,9 : la disposition reste identique quelle que
- * soit la taille de la fenêtre. En portrait, la coque devient une simple
- * colonne, la dalle prend toute la place et les commandes se rangent dans une
- * barre discrète. C'est la même dalle dans les deux cas : rien n'est dupliqué.
+ * Three.js ne part qu'au moment où on en a besoin : il ne pèse rien sur le
+ * premier chargement, et il n'est jamais rendu côté serveur.
+ */
+const SceneManette = dynamic(
+  () => import("./three/SceneManette").then((module) => module.SceneManette),
+  { ssr: false },
+);
+
+/* ------------------------------------------------------------- géométrie */
+
+/**
+ * Où tombe la dalle dans l'image, déduit de la caméra et des cotes de la
+ * coque, une fois pour toutes.
+ *
+ * La caméra voit 2 × recul × tan(champ / 2) unités de haut, et cette
+ * hauteur-là est exactement la hauteur de la boîte. Une unité du modèle vaut
+ * donc ce rapport en pourcentage de la hauteur de la boîte, c'est-à-dire en
+ * `cqh`. Les cotes ci-dessous ne sont que ce calcul appliqué aux mesures de
+ * `three/mesures.ts` : changer la caméra déplace la dalle avec elle.
+ */
+const UNITE =
+  100 / (2 * CAMERA.recul * Math.tan((CAMERA.champ * Math.PI) / 360));
+const cqh = (unites: number) => `${(unites * UNITE).toFixed(3)}cqh`;
+
+const VUE = {
+  perspective: cqh(CAMERA.recul),
+  largeur: cqh(15.1),
+  hauteur: cqh(8.5),
+  /** La dalle est un peu au-dessus du centre de la coque. */
+  montee: cqh(0.2),
+  /** Et un peu en avant : l'épaisseur de la coque plus le verre. */
+  avance: cqh(1.4 / 2 + 0.38 + 0.03),
+} as const;
+
+/* ------------------------------------------------------------ balancement */
+
+const AMPLEUR_MENU = 0.085;
+const AMPLEUR_LECTURE = 0.028;
+const REPOS = 0.00004;
+
+/**
+ * Le balancement au passage de la souris, calculé une seule fois pour les
+ * deux rendus : la géométrie lit les angles, la dalle les applique en CSS.
+ * Ils ne peuvent donc pas se désaligner.
+ *
+ * Faible par nature, et plus faible encore quand une app est ouverte : à ce
+ * moment-là on lit, et un texte qui bouge se lit mal. Coupé net si le système
+ * demande moins de mouvement.
+ */
+function useBalancement(boite: RefObject<HTMLDivElement | null>, ouvert: boolean) {
+  const angles = useRef<Angles>({ x: 0, y: 0 });
+  const reduit = useReducedMotion();
+
+  useEffect(() => {
+    const element = boite.current;
+    if (!element) return;
+
+    if (reduit) {
+      angles.current.x = 0;
+      angles.current.y = 0;
+      element.style.setProperty("--rx", "0deg");
+      element.style.setProperty("--ry", "0deg");
+      return;
+    }
+
+    const ampleur = ouvert ? AMPLEUR_LECTURE : AMPLEUR_MENU;
+    const cible = { x: 0, y: 0 };
+    let image = 0;
+
+    const boucle = () => {
+      const viseeX = -cible.y * ampleur * 0.6;
+      const viseeY = cible.x * ampleur;
+      const reste =
+        Math.abs(viseeX - angles.current.x) + Math.abs(viseeY - angles.current.y);
+
+      angles.current.x += (viseeX - angles.current.x) * 0.08;
+      angles.current.y += (viseeY - angles.current.y) * 0.08;
+
+      // Le sens de rotation autour de l'axe horizontal est inversé entre CSS
+      // et trois dimensions : en CSS un angle positif éloigne le haut.
+      const degres = 180 / Math.PI;
+      element.style.setProperty("--rx", `${-angles.current.x * degres}deg`);
+      element.style.setProperty("--ry", `${angles.current.y * degres}deg`);
+
+      // On s'arrête dès que c'est stabilisé : rien ne tourne pendant que la
+      // page est au repos.
+      image = reste > REPOS ? requestAnimationFrame(boucle) : 0;
+    };
+
+    const suivre = (evenement: PointerEvent) => {
+      cible.x = (evenement.clientX / window.innerWidth - 0.5) * 2;
+      cible.y = (evenement.clientY / window.innerHeight - 0.5) * 2;
+      if (!image) image = requestAnimationFrame(boucle);
+    };
+
+    window.addEventListener("pointermove", suivre);
+    return () => {
+      window.removeEventListener("pointermove", suivre);
+      if (image) cancelAnimationFrame(image);
+    };
+  }, [boite, ouvert, reduit]);
+
+  return angles;
+}
+
+/* ----------------------------------------------------------------- manette */
+
+/**
+ * La manette. Deux rendus, une seule interface : la coque en volume sur grand
+ * écran quand le navigateur a du WebGL, la coquille plate partout ailleurs.
+ * La dalle est le même DOM dans les deux cas, simplement posée par-dessus le
+ * canevas et inclinée avec lui.
  */
 export function GamePad({ children }: { children: ReactNode }) {
+  const rendu = useRendu();
+  const navigation = useNavigation();
   const piste = usePiste();
+  const boite = useRef<HTMLDivElement>(null);
+  const angles = useBalancement(boite, navigation.slugOuvert !== null);
+
+  if (rendu === "plat") return <GamePadPlat>{children}</GamePadPlat>;
 
   return (
-    <div className="relative z-10 h-full w-full md:h-auto md:w-[min(94vw,1320px,168vh)]">
+    <div
+      ref={boite}
+      className="relative z-10 aspect-[1.9] w-[min(96vw,1400px,190vh)] [container-type:size]"
+      style={{ perspective: VUE.perspective }}
+    >
+      <SceneManette navigation={navigation} angles={angles} />
+
+      {/* La dalle, dans le DOM de la page, inclinée du même angle que la
+          coque qu'elle recouvre. */}
       <div
-        className="gloss relative flex h-full flex-col overflow-hidden
-          bg-[linear-gradient(168deg,#ffffff_0%,#fdfdfe_38%,#f1f3f6_68%,#e3e6ec_100%)]
-          md:block md:h-auto md:aspect-[1.9] md:overflow-visible md:rounded-[7%/13%]
-          md:shadow-[0_46px_80px_-34px_rgba(28,38,60,0.45),0_2px_0_rgba(255,255,255,0.95),inset_0_-4px_10px_rgba(28,38,60,0.08),inset_0_2px_3px_rgba(255,255,255,1)]"
+        className="pointer-events-none absolute inset-0 [transform-style:preserve-3d]"
+        style={{ transform: "rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))" }}
       >
-        {/* ---------------------------------------------- pièces du dessus */}
-
-        {/* Barre de la caméra. */}
-        <span
-          className="absolute top-[4.2%] left-1/2 hidden h-[6.2%] w-[27%] -translate-x-1/2 items-center justify-center rounded-full
-            bg-[linear-gradient(180deg,#8d939d_0%,#5f6672_42%,#3f4650_100%)]
-            shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_1px_2px_rgba(28,38,60,0.3)] md:flex"
-          aria-hidden="true"
-        >
-          <span className="flex aspect-square h-[62%] items-center justify-center rounded-full bg-[radial-gradient(circle_at_40%_35%,#6a7280_0%,#20252d_70%)]">
-            <span className="h-[40%] w-[40%] rounded-full bg-[radial-gradient(circle_at_38%_32%,#9fb6d6_0%,#1b2733_75%)]" />
-          </span>
-        </span>
-
-        {/* Sticks. */}
-        <Stick
-          className="absolute top-[12.5%] left-[4.6%] hidden w-[9.2%] md:block"
-          label="Stick gauche : déplacer la sélection"
-        />
-        <Stick
-          className="absolute top-[12.5%] right-[4.6%] hidden w-[9.2%] md:block"
-          label="Stick droit : déplacer la sélection"
-        />
-
-        {/* Croix et boutons. */}
-        <Dpad className="absolute top-[37%] left-[6.6%] hidden w-[9.4%] md:grid" />
-        <FaceButtons className="absolute top-[33%] right-[4.4%] hidden w-[12%] md:block" />
-        <StartSelect className="absolute top-[59%] right-[12.2%] hidden md:flex" />
-
-        {/* Pastille sans contact, purement décorative. */}
-        <span
-          className="absolute top-[63%] left-[9.6%] hidden h-[5.6%] w-[4.4%] rounded-[22%] border-2 border-shell-300 md:block"
-          aria-hidden="true"
-        >
-          <span className="absolute inset-[26%] rounded-[30%] border-2 border-shell-300" />
-        </span>
-
-        {/* Grilles de haut-parleur. */}
-        <span
-          className="absolute bottom-[8%] left-[13.5%] hidden h-[1.6%] w-[2.6%] rounded-full bg-[#5f6672] md:block"
-          aria-hidden="true"
-        />
-        <span
-          className="absolute right-[13.5%] bottom-[8%] hidden h-[1.6%] w-[2.6%] rounded-full bg-[#5f6672] md:block"
-          aria-hidden="true"
-        />
-
-        {/* Le nom gravé sur la coque, à la place d'une marque. */}
-        <span
-          className="absolute bottom-[6.2%] left-[20.5%] hidden text-[clamp(13px,1.5vw,19px)] leading-none font-extrabold tracking-[-0.03em] text-shell-400 md:block"
-          aria-hidden="true"
-        >
-          {profile.deviceName}
-        </span>
-
-        <SystemRow className="absolute bottom-[3.4%] left-1/2 hidden w-[52%] -translate-x-1/2 md:flex" />
-
-        {/* -------------------------------------------------------- dalle */}
         <div
-          className="relative flex min-h-0 flex-1 flex-col
-            md:absolute md:top-[17.2%] md:left-[20.4%] md:block md:w-[59.2%] md:flex-none
-            md:rounded-[2.2%] md:bg-[linear-gradient(170deg,#f4f5f8_0%,#d9dce3_100%)] md:p-[0.7%]
-            md:shadow-[0_3px_8px_rgba(28,38,60,0.22)]"
+          id="dalle-tactile"
+          data-piste={piste}
+          className="glass @container pointer-events-auto absolute top-1/2 left-1/2 overflow-hidden"
+          style={{
+            width: VUE.largeur,
+            height: VUE.hauteur,
+            transform: `translate(-50%, -50%) translateY(-${VUE.montee}) translateZ(${VUE.avance})`,
+          }}
         >
-          <div className="relative flex min-h-0 flex-1 flex-col bg-bezel md:block md:aspect-[16/9] md:flex-none md:rounded-[1.6%]">
-            <div
-              id="dalle-tactile"
-              data-piste={piste}
-              className="glass @container relative min-h-0 flex-1 overflow-hidden bg-screen md:absolute md:inset-[1.1%] md:flex-none md:rounded-[1%]"
-            >
-              <Wallpaper />
-              <div className="relative z-[1] h-full">
-                <ScreenRouter>{children}</ScreenRouter>
-              </div>
-              <Sleep />
-            </div>
-          </div>
-        </div>
-
-        {/* ------------------------------------------- barre du portrait */}
-        <div className="flex shrink-0 items-center justify-between gap-3 border-t border-shell-300/70 bg-shell-100/95 px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
-          <Dpad className="w-14" />
-          <SystemRow className="scale-90" />
-          <FaceButtons className="w-14" />
+          <ContenuDalle>{children}</ContenuDalle>
         </div>
       </div>
     </div>

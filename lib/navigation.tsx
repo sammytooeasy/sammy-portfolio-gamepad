@@ -30,7 +30,7 @@ export type Origine = {
   dalleW: number;
 } | null;
 
-type Navigation = {
+export type Navigation = {
   page: number;
   curseur: Curseur;
   slugOuvert: string | null;
@@ -58,7 +58,7 @@ type Navigation = {
   ouvrir: (slug: string) => void;
 };
 
-const NavigationContext = createContext<Navigation | null>(null);
+export const NavigationContext = createContext<Navigation | null>(null);
 
 export function useNavigation(): Navigation {
   const valeur = useContext(NavigationContext);

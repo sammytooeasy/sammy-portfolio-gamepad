@@ -95,6 +95,10 @@ Trois choses t'attendent en particulier :
 | bouton X, bouton Son | coupe ou active les sons (coupés par défaut) |
 | bouton Y | page suivante de l'accueil |
 | bouton Veille | éteint la dalle ; un clic la rallume |
+| souris sur la page | incline la manette, faiblement, et encore moins quand une app est ouverte |
+
+Les boutons de la coque en volume sont cliquables : ils s'enfoncent et font
+exactement ce que fait leur équivalent au clavier.
 
 Le son n'est jamais joué sans une action explicite, et le choix est retenu
 dans le navigateur. `prefers-reduced-motion` est respecté : plus de zoom ni de
@@ -103,7 +107,26 @@ glissement, seulement des fondus très courts.
 ## Comment c'est bâti
 
 - **Next.js 16** en App Router, **TypeScript** strict, **Tailwind v4**,
-  **Framer Motion**.
+  **Framer Motion**, **Three.js** via React Three Fiber et drei.
+- La coque est **modélisée**, pas dessinée : `components/device/three/`. Toutes
+  les cotes sont dans `mesures.ts`, en centimètres, et chaque pièce s'y réfère —
+  déplacer un bouton, c'est changer un nombre. Aucun modèle n'est téléchargé ;
+  l'éclairage non plus, ce sont cinq panneaux lumineux construits dans la scène.
+- **La dalle n'est pas dans le canevas.** Elle reste dans le DOM de la page et
+  se pose par-dessus, inclinée du même angle que la coque. C'est ce qui garde
+  les liens, le routeur, le clavier et les technologies d'assistance intacts :
+  une interface rendue dans une racine React détachée les perdrait tous. Un
+  seul calcul d'angle sert aux deux, donc ils ne peuvent pas se désaligner.
+- Le placement de la dalle se **déduit de la caméra** (`CAMERA` dans
+  `mesures.ts`) : reculer la caméra déplace la dalle avec elle, sans retoucher
+  un seul pourcentage à la main.
+- **Trois dimensions seulement quand ça a du sens** : à partir de 768 px et si
+  le navigateur a du WebGL. En portrait et sans WebGL, c'est la coquille plate
+  de `GamePadPlat.tsx` — même dalle, même contenu. Three.js est chargé à la
+  demande et n'est jamais rendu côté serveur, donc il ne pèse pas sur le
+  premier affichage.
+- Le canevas est en **rendu à la demande** : il ne dessine que pendant le
+  balancement, et s'arrête dès que la page est au repos.
 - La coquille (`components/device/DeviceShell.tsx`) ne se remonte jamais d'une
   page à l'autre : la dalle garde son état et l'ouverture peut s'animer depuis
   l'icône.

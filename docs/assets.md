@@ -17,7 +17,9 @@ porte aucune marque, aucun logo et aucun nom de produit qui ne soit le sien.
 
 | Ressource | Origine | Licence | Où |
 |---|---|---|---|
-| Coque de la manette | Dessinée ici, en CSS et SVG | Projet | `components/device/GamePad.tsx` et voisins |
+| Coque en volume | Modélisée ici, géométrie par géométrie | Projet | `components/device/three/` |
+| Coque plate | Dessinée ici, en CSS et SVG | Projet | `components/device/GamePadPlat.tsx` |
+| Éclairage de la scène | Cinq panneaux construits dans la scène | Projet | `components/device/three/SceneManette.tsx` |
 | 24 glyphes d'icônes | Dessinés ici, grille 48 × 48 | Projet | `components/home/IconArt.tsx` |
 | 9 pictogrammes météo | Dessinés ici | Projet | `components/home/IconArt.tsx` |
 | Fond du menu | Dégradés CSS et SVG | Projet | `components/device/Wallpaper.tsx` |
@@ -26,7 +28,11 @@ porte aucune marque, aucun logo et aucun nom de produit qui ne soit le sien.
 | Geist, Geist Mono | Vercel, via `next/font` | SIL OFL 1.1 | `app/layout.tsx` |
 | Données météo | Open-Meteo, API publique sans clé | CC BY 4.0 | `lib/weather.ts` |
 
-Aucun fichier binaire d'image, de modèle ou de son n'est versionné à ce jour.
+Aucun fichier binaire d'image, de modèle ou de son n'est versionné à ce jour,
+et la coque en volume n'en charge aucun à l'exécution : ni fichier `.glb`, ni
+texture, ni image d'environnement HDR. Les bibliothèques `three`,
+`@react-three/fiber` et `@react-three/drei` sont du code sous licence MIT, pas
+des ressources.
 
 ## Si une ressource externe est ajoutée un jour
 
