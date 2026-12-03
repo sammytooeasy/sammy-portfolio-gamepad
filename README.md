@@ -149,6 +149,7 @@ Trois choses t'attendent en particulier :
 | Entrée, bouton A, bouton + | ouvre l'app sélectionnée |
 | Échap, bouton B, bouton − | revient à l'accueil |
 | bouton HOME, touche H | ouvre et referme le menu HOME, par-dessus ce qui est à l'écran |
+| manette : croix et stick | déplacent · A ouvre · B revient · X le son · Y et gâchettes les pages · guide le menu HOME |
 | B, Échap, le menu HOME ouvert | le referment et reprennent où on en était |
 | bouton X, bouton Son | coupe ou active les sons (coupés par défaut) |
 | bouton Y | page suivante de l'accueil |
@@ -186,6 +187,24 @@ glissement, seulement des fondus très courts.
   premier affichage.
 - Le canevas est en **rendu à la demande** : il ne dessine que pendant le
   balancement, et s'arrête dès que la page est au repos.
+- **Une manette physique pilote le site** (`lib/manette.ts`). L'API Gamepad ne
+  prévient de rien : elle ne donne qu'un instantané qu'il faut relire soi-même,
+  image par image. Toute la difficulté est là. Les boutons n'ont pas de fronts
+  — un bouton tenu est « enfoncé » à chaque image, et ouvrir une app soixante
+  fois par seconde n'est pas ce qu'on veut —, et le stick n'a même pas de
+  boutons, il a une position. On lui fabrique donc des fronts avec un seuil et
+  une hystérésis (0,55 pour déclencher, 0,35 pour relâcher, sinon la main qui
+  tremble produit vingt déplacements), et maintenu il répète comme une touche :
+  une fois, une pause de 400 ms, puis toutes les 150 ms.
+- **Elle ne contourne rien** : elle tire sur les mêmes actions que le clavier
+  et que les boutons de la coque, donc la machine à états la garde comme le
+  reste. Elle ne peut pas faire ce que le clavier ne pourrait pas.
+- **Les boutons de la coque s'enfoncent avec les vrais** : A, B, X, Y et la
+  croix suivent ce qui est tenu sur la manette. C'est le même appareil des deux
+  côtés.
+- La boucle ne tourne **que lorsqu'une manette est branchée** : sans ça, elle
+  réveillerait le navigateur soixante fois par seconde pour ne rien lire. Et le
+  menu HOME dit quelle manette est détectée, ou qu'il n'y en a pas.
 - **Le moteur sonore** (`lib/sound.ts`) est entièrement synthétisé : aucun
   fichier audio, donc rien d'emprunté à personne et rien à télécharger. La
   réverbération elle-même est fabriquée à partir de bruit qui décroît, ce qui

@@ -81,6 +81,9 @@ export const UI = {
 
   /* ------------------------------------------------------------ bandeau */
   liens: duo("Links", "Liens"),
+  manette: duo("Controller", "Manette"),
+  manetteAucune: duo("none detected", "aucune détectée"),
+  manetteNonStandard: duo("non-standard layout", "disposition non standard"),
   heureEtMeteo: duo("Time and weather in", "Heure et météo à"),
   meteoChargement: duo("Weather…", "Météo…"),
   meteoIndispo: duo("No weather", "Météo indispo."),

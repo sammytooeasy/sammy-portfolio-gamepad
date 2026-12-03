@@ -1,5 +1,6 @@
 "use client";
 
+import { NUMEROS, useManetteEtat } from "@/lib/manette";
 import { useMots } from "@/lib/mots";
 import { useNavigation, type Direction } from "@/lib/navigation";
 
@@ -25,6 +26,7 @@ const branches: Branche[] = [
 export function Dpad({ className = "" }: { className?: string }) {
   const { deplacer } = useNavigation();
   const mots = useMots();
+  const { tenus } = useManetteEtat();
 
   const relief =
     "bg-[linear-gradient(170deg,#fbfbfc_0%,#eceef2_45%,#dadde4_100%)] " +
@@ -43,7 +45,14 @@ export function Dpad({ className = "" }: { className?: string }) {
           type="button"
           aria-label={mots[branche.libelle]}
           onClick={() => deplacer(branche.direction)}
-          className={relief + " " + branche.aire + " " + branche.coins}
+          className={
+            relief +
+            " " +
+            branche.aire +
+            " " +
+            branche.coins +
+            (tenus.includes(NUMEROS.croix[branche.libelle]) ? " brightness-90" : "")
+          }
         />
       ))}
       {/* Le moyeu, légèrement creusé. */}

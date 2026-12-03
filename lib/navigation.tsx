@@ -17,6 +17,7 @@ import type { AppDef } from "@/content/types";
 import { etatConsole, permis, type Etat } from "./console";
 import { useDemarrage } from "./demarrage";
 import { chemin, langueDuChemin } from "./langue";
+import { useManette } from "./manette";
 import { resolveDock } from "./links";
 import { mouvementReduit } from "./motion";
 import { abonnerSon, basculerSon, play, sonActif, sonActifServeur } from "./sound";
@@ -367,6 +368,21 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
 
   // Les mêmes actions au clavier qu'avec les boutons de la manette. Le ref
   // garde la dernière version des actions sans réinstaller l'écouteur.
+  /**
+   * La manette physique tire sur les mêmes cordes que le clavier et que les
+   * boutons de la coque — donc la machine à états la garde elle aussi, et
+   * elle ne peut rien faire que le clavier ne pourrait pas.
+   */
+  useManette({
+    deplacer,
+    valider,
+    retour,
+    basculerSon,
+    basculerMenuHome,
+    pageSuivante: () => allerPage((page + 1) % Math.max(1, pageCount)),
+    pagePrecedente: () => allerPage((page - 1 + pageCount) % Math.max(1, pageCount)),
+  });
+
   const actions = useRef({ deplacer, valider, retour, accueil, basculerMenuHome, menuHome });
   useEffect(() => {
     actions.current = { deplacer, valider, retour, accueil, basculerMenuHome, menuHome };

@@ -8,6 +8,7 @@ import { Txt } from "@/components/ui/Txt";
 import { apps, appBySlug } from "@/content/apps";
 import { tints } from "@/content/tints";
 import { rejouer } from "@/lib/demarrage";
+import { useManetteEtat } from "@/lib/manette";
 import { useMots } from "@/lib/mots";
 import { autreLangue, cheminAutreLangue, type Langue } from "@/lib/langue";
 import { useNavigation } from "@/lib/navigation";
@@ -125,6 +126,7 @@ function Panneau({ fermer, accueil, ouvrir, appOuverte, ouvertDepuis, recents }:
   const { sonActif, basculerSon, basculerVeille } = useNavigation();
   const mots = useMots();
   const langue = useLangue();
+  const manette = useManetteEtat();
   const piste = usePiste();
   const pathname = usePathname();
   const heure = useHorloge(formatHeure[langue]);
@@ -273,6 +275,17 @@ function Panneau({ fermer, accueil, ouvrir, appOuverte, ouvertDepuis, recents }:
 
           <p className="text-[clamp(6.5px,0.95cqw,10px)] leading-snug text-[color:var(--menu-texte-doux)] opacity-80">
             {mots.pasDePause}
+          </p>
+
+          {/* Ce que l'appareil voit vraiment branche, pas ce qu'il espère. */}
+          <p className="flex flex-wrap items-baseline gap-x-1.5 text-[clamp(6.5px,0.95cqw,10px)] leading-snug text-[color:var(--menu-texte-doux)]">
+            <span className="tracking-[0.12em] uppercase">{mots.manette}</span>
+            <span className={manette.branchee ? "text-[color:var(--menu-accent)]" : ""}>
+              {manette.branchee ? manette.nom : mots.manetteAucune}
+            </span>
+            {manette.branchee && !manette.standard ? (
+              <span className="opacity-70">— {mots.manetteNonStandard}</span>
+            ) : null}
           </p>
         </motion.div>
 

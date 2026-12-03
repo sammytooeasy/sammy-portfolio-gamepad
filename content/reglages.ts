@@ -77,6 +77,14 @@ export const reglages: AppDef = {
           commande: duo("system", "système"),
         },
         {
+          nom: duo("Controller", "Manette"),
+          detail: duo(
+            "A physical controller drives the site: sticks and D-pad move, A opens, B goes back, X mutes, Y and the shoulders change page, the guide button opens the HOME menu. The on-screen buttons press down with the real ones. The HOME menu says which controller is detected.",
+            "Une manette physique pilote le site : sticks et croix déplacent, A ouvre, B revient, X coupe le son, Y et les gâchettes changent de page, le bouton guide ouvre le menu HOME. Les boutons de la coque s'enfoncent avec les vrais. Le menu HOME dit quelle manette est détectée.",
+          ),
+          commande: duo("plug it in", "branche-la"),
+        },
+        {
           nom: duo("Sleep", "Veille"),
           detail: duo(
             "Turns the screen off; a click wakes it.",
