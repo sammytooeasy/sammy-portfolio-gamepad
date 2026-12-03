@@ -32,7 +32,8 @@ function Colonne({
  * sont de vrais boutons.
  */
 export function SystemRow({ className = "" }: { className?: string }) {
-  const { accueil, basculerSon, sonActif, enVeille, basculerVeille } = useNavigation();
+  const { menuHome, basculerMenuHome, basculerSon, sonActif, enVeille, basculerVeille } =
+    useNavigation();
 
   return (
     <div className={"flex items-end justify-center gap-[clamp(10px,2.2vw,26px)] " + className}>
@@ -46,8 +47,9 @@ export function SystemRow({ className = "" }: { className?: string }) {
       <Colonne legende="Home">
         <button
           type="button"
-          aria-label="Revenir à l'écran d'accueil"
-          onClick={accueil}
+          aria-label={menuHome ? "Fermer le menu HOME" : "Ouvrir le menu HOME"}
+          aria-expanded={menuHome}
+          onClick={basculerMenuHome}
           className="flex h-[clamp(26px,2.6vw,34px)] w-[clamp(26px,2.6vw,34px)] items-center justify-center rounded-full
             bg-[radial-gradient(circle_at_50%_30%,#8fd8f5_0%,#2ba7e0_55%,#1b7fb8_100%)]
             shadow-[0_0_0_clamp(2px,0.22vw,3px)_rgba(255,255,255,0.9),0_2px_5px_rgba(80,120,150,0.5),inset_0_1px_1px_rgba(255,255,255,0.8)]

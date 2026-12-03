@@ -389,7 +389,7 @@ function HautParleurs() {
 }
 
 function RangeeSysteme() {
-  const { accueil, basculerSon, sonActif, enVeille, basculerVeille } = useNavigation();
+  const { basculerMenuHome, basculerSon, sonActif, enVeille, basculerVeille } = useNavigation();
   const { y } = PIECES.rangee;
 
   return (
@@ -401,13 +401,14 @@ function RangeeSysteme() {
       </mesh>
       <Gravure texte="MIC" position={[-4.0, -0.42, 0.01]} hauteur={0.19} suivi={5} />
 
-      {/* Accueil : le gros bouton bleu. */}
+      {/* HOME : le gros bouton bleu. Il ouvre le menu posé par-dessus l'écran,
+          comme sur une console, et le referme au deuxième appui. */}
       <group position={[-1.4, 0.14, 0]}>
         <mesh position-z={-0.01}>
           <circleGeometry args={[0.56, 36]} />
           <meshPhysicalMaterial color="#ffffff" roughness={0.3} clearcoat={1} />
         </mesh>
-        <Poussoir enfoncement={0.05} action={accueil}>
+        <Poussoir enfoncement={0.05} action={basculerMenuHome}>
           <mesh rotation={[Math.PI / 2, 0, 0]} position-z={0.07}>
             <cylinderGeometry args={[0.44, 0.44, 0.14, 36]} />
             <meshPhysicalMaterial

@@ -117,7 +117,8 @@ Trois choses t'attendent en particulier :
 | flèches, croix, sticks | déplacent la sélection |
 | Entrée, bouton A, bouton + | ouvre l'app sélectionnée |
 | Échap, bouton B, bouton − | revient à l'accueil |
-| bouton Home | revient à l'accueil |
+| bouton HOME, touche H | ouvre et referme le menu HOME, par-dessus ce qui est à l'écran |
+| B, Échap, le menu HOME ouvert | le referment et reprennent où on en était |
 | bouton X, bouton Son | coupe ou active les sons (coupés par défaut) |
 | bouton Y | page suivante de l'accueil |
 | bouton Veille | éteint la dalle ; un clic la rallume |
@@ -171,6 +172,18 @@ glissement, seulement des fondus très courts.
 - Le menu **attend la fin du démarrage** pour se mettre en place : la cascade
   des tuiles est la première chose qu'on voit quand le voile se lève, pas
   quelque chose qui s'est déjà joué derrière lui.
+- **Le menu HOME** (`components/device/MenuHome.tsx`) se pose par-dessus ce
+  qui est à l'écran, comme sur une console : il nomme l'app ouverte, dit depuis
+  combien de temps elle l'est, donne les quatre commandes rapides — toutes
+  réelles — et rappelle les apps déjà ouvertes dans cet onglet. C'est une vraie
+  boîte de dialogue modale : le focus y entre à l'ouverture, la tabulation
+  tourne dedans, et il revient d'où il venait à la fermeture. Il ne prétend pas
+  suspendre l'app : une page web ne se suspend pas, et le menu l'écrit plutôt
+  que de laisser croire le contraire.
+- La durée d'ouverture et la liste des apps récentes sont relevées à la
+  première image et à chaque ouverture. Le bouton retour du navigateur n'y
+  passe pas : c'est noté dans le code, à reprendre le jour où ce suivi vivra
+  dans un dépôt externe comme le son et le démarrage.
 - Une app ouverte a le châssis d'un logiciel de console, pas d'une page web :
   bandeau à la couleur de l'app avec le gros bouton **B Retour** à gauche, et
   barre de rappel des boutons en bas avec l'heure. Les rappels ne listent que

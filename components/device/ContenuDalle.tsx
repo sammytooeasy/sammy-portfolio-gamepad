@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Demarrage } from "./Demarrage";
+import { MenuHome } from "./MenuHome";
 import { ScreenRouter } from "./ScreenRouter";
 import { Sleep } from "./Sleep";
 import { Wallpaper } from "./Wallpaper";
@@ -17,6 +18,7 @@ export function ContenuDalle({ children }: { children: ReactNode }) {
       <div className="relative z-[1] h-full">
         <ScreenRouter>{children}</ScreenRouter>
       </div>
+      <MenuHome />
       <Sleep />
       <Demarrage />
     </>

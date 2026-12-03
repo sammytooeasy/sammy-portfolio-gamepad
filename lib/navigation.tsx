@@ -46,6 +46,14 @@ export type Navigation = {
   sensPage: 1 | -1;
   sonActif: boolean;
   basculerSon: () => void;
+  /** Le menu HOME, par-dessus ce qui est à l'écran. */
+  menuHome: boolean;
+  basculerMenuHome: () => void;
+  fermerMenuHome: () => void;
+  /** Quand l'app ouverte a été ouverte, pour que le menu HOME puisse le dire. */
+  ouvertDepuis: number | null;
+  /** Les apps ouvertes dans cet onglet, la plus récente d'abord. */
+  recents: string[];
   /** Dalle éteinte : le bouton d'alimentation de la coque. */
   enVeille: boolean;
   basculerVeille: () => void;
@@ -67,6 +75,9 @@ export function useNavigation(): Navigation {
 }
 
 const pageDe = (index: number) => Math.floor(index / APPS_PAR_PAGE);
+
+/** Combien d'apps le menu HOME garde en mémoire dans cet onglet. */
+const RECENTS_MAX = 5;
 
 /** Mesure l'icône d'une app par rapport à la dalle tactile. */
 function mesurerIcone(slug: string): Origine {
@@ -101,6 +112,37 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   const [gesteManette, setGesteManette] = useState(0);
   const [sensPage, setSensPage] = useState<1 | -1>(1);
   const [enVeille, setEnVeille] = useState(false);
+  const [menuHome, setMenuHome] = useState(false);
+
+  /**
+   * Depuis quand l'app ouverte l'est, et les apps déjà ouvertes dans cet
+   * onglet. Relevé au changement d'adresse, donc valable aussi pour une app
+   * atteinte par un lien direct ou par le bouton retour du navigateur.
+   *
+   * Relevé à la première image — ce qui couvre un lien direct vers une app —
+   * puis à chaque ouverture. Le bouton retour du navigateur n'y passe pas : il
+   * change l'adresse sans passer par `ouvrir`, et la durée affichée reste
+   * alors celle de l'ouverture précédente. À reprendre quand ce suivi vivra
+   * dans un dépôt externe, comme le son et le démarrage.
+   */
+  const [suivi, setSuivi] = useState<{ debut: number | null; recents: string[] }>(() => ({
+    debut: slugOuvert ? Date.now() : null,
+    recents: slugOuvert ? [slugOuvert] : [],
+  }));
+
+  const basculerMenuHome = useCallback(() => {
+    setMenuHome((ouvert) => {
+      play(ouvert ? "back" : "home");
+      return !ouvert;
+    });
+  }, []);
+
+  const fermerMenuHome = useCallback(() => {
+    setMenuHome((ouvert) => {
+      if (ouvert) play("back");
+      return false;
+    });
+  }, []);
 
   // Coupé par défaut : le serveur rend toujours « coupé », le client relit le
   // choix retenu une fois monté.
@@ -140,23 +182,34 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
       setOrigine(mesurerIcone(slug));
       setPage(pageDe(index));
       setCurseur({ zone: "grille", index: index % APPS_PAR_PAGE });
+      setSuivi((etat) => ({
+        debut: Date.now(),
+        recents: [slug, ...etat.recents.filter((s) => s !== slug)].slice(0, RECENTS_MAX),
+      }));
       play("open");
       router.push("/" + slug);
     },
     [router],
   );
 
+  // Avec le menu HOME ouvert, B le referme au lieu de quitter l'app : c'est
+  // ce que fait une console, et c'est ce qu'on attend d'un menu posé par-dessus.
   const accueil = useCallback(() => {
+    setMenuHome(false);
     if (!slugOuvert) return;
     play("home");
     router.push("/");
   }, [router, slugOuvert]);
 
   const retour = useCallback(() => {
+    if (menuHome) {
+      fermerMenuHome();
+      return;
+    }
     if (!slugOuvert) return;
     play("back");
     router.push("/");
-  }, [router, slugOuvert]);
+  }, [fermerMenuHome, menuHome, router, slugOuvert]);
 
   // Sur l'accueil la croix déplace la sélection ; dans une app elle fait défiler.
   const deplacer = useCallback(
@@ -253,9 +306,9 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
 
   // Les mêmes actions au clavier qu'avec les boutons de la manette. Le ref
   // garde la dernière version des actions sans réinstaller l'écouteur.
-  const actions = useRef({ deplacer, valider, retour, accueil });
+  const actions = useRef({ deplacer, valider, retour, accueil, basculerMenuHome, menuHome });
   useEffect(() => {
-    actions.current = { deplacer, valider, retour, accueil };
+    actions.current = { deplacer, valider, retour, accueil, basculerMenuHome, menuHome };
   });
 
   useEffect(() => {
@@ -279,6 +332,24 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
         actif !== document.body &&
         actif.closest("a, button, input, textarea, select") !== null;
       if (surUnControle && (event.key === "Enter" || event.key === " ")) return;
+
+      // H ouvre et referme le menu HOME, où qu'on soit.
+      if (event.key === "h" || event.key === "H") {
+        event.preventDefault();
+        actions.current.basculerMenuHome();
+        return;
+      }
+
+      // Le menu HOME ouvert, il garde le clavier pour lui : Échap le referme,
+      // la tabulation circule dedans, et la croix ne déplace pas un curseur
+      // que personne ne voit.
+      if (actions.current.menuHome) {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          actions.current.retour();
+        }
+        return;
+      }
 
       const action = touches[event.key];
       if (!action) return;
@@ -306,6 +377,11 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     sensPage,
     sonActif: son,
     basculerSon,
+    menuHome,
+    basculerMenuHome,
+    fermerMenuHome,
+    ouvertDepuis: suivi.debut,
+    recents: suivi.recents,
     enVeille,
     basculerVeille,
     allerPage,
