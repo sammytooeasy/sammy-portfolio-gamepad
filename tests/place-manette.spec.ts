@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { apps, remplissage } from "../content/apps";
 import { NUMEROS } from "../lib/manette";
-import { allumer, attendreEtat, brancherManette } from "./outils";
+import { allumer, attendreEtat, brancherManette, sansWebGL } from "./outils";
 
 test.describe("la place", () => {
   test("montre un jeton par app, et aucun ne sort de la dalle", async ({ page }) => {
@@ -132,22 +132,43 @@ test.describe("la manette", () => {
   });
 
   test("le bouton de la coque s'enfonce avec le vrai", async ({ page }) => {
+    /**
+     * Deux précautions, et chacune a sa raison.
+     *
+     * On force la coque plate : c'est la seule où les boutons existent dans
+     * le DOM — en volume ce sont des objets du canevas. Sans ça le test
+     * serait sauté sur grand écran, c'est-à-dire la moitié du temps.
+     *
+     * Et on regarde la **croix**, pas le bouton A. A ouvre une app : la page
+     * navigue pendant qu'on vérifie la classe, et l'assertion court après un
+     * élément qui vient de disparaître. La croix, elle, déplace un curseur et
+     * laisse la page en place.
+     */
+    await sansWebGL(page);
     await brancherManette(page);
     await allumer(page);
     await attendreEtat(page, "menu");
 
-    // La coque plate porte les boutons dessinés ; en volume ce sont des
-    // objets du canevas, qu'on ne peut pas interroger depuis le DOM.
-    const boutonA = page.locator('button[aria-label*="A:"], button[aria-label*="A :"]').first();
-    if ((await boutonA.count()) === 0) test.skip();
+    const droite = page.locator('button[aria-label="Right"], button[aria-label="Droite"]').first();
+    await expect(droite).toHaveCount(1);
 
     await page.evaluate(() => {
       const p = (window as unknown as { __pad: Gamepad }).__pad;
-      (p.buttons as unknown as { pressed: boolean; value: number }[])[0] = {
+      (p.buttons as unknown as { pressed: boolean; value: number }[])[15] = {
         pressed: true,
         value: 1,
       };
     });
-    await expect(boutonA).toHaveClass(/brightness-90/, { timeout: 2000 });
+    await expect(droite).toHaveClass(/brightness-90/, { timeout: 3000 });
+
+    // Relâchée, elle remonte.
+    await page.evaluate(() => {
+      const p = (window as unknown as { __pad: Gamepad }).__pad;
+      (p.buttons as unknown as { pressed: boolean; value: number }[])[15] = {
+        pressed: false,
+        value: 0,
+      };
+    });
+    await expect(droite).not.toHaveClass(/brightness-90/, { timeout: 3000 });
   });
 });

@@ -424,11 +424,15 @@ référence qui périme toutes les minutes ne sert à rien.
 
 ## Mettre en ligne
 
-Le projet se déploie sur Vercel sans configuration. Une seule variable est
-utile, pour que l'image Open Graph porte une URL absolue :
+**Rien n'est déployé**, et rien ne le sera sans l'accord de Sammy.
 
-```
-NEXT_PUBLIC_SITE_URL=https://ton-domaine.fr
-```
+Le projet se déploie sur Vercel sans configuration : il n'y a **aucune
+variable d'environnement à poser**, parce que rien n'appelle de service qui
+demande une clé. La marche à suivre, ce qu'il reste à faire côté compte
+GitHub et Vercel, et ce qu'il vaut mieux écrire avant d'appuyer, sont dans
+[`docs/mise-en-ligne.md`](./docs/mise-en-ligne.md).
 
-Sans elle, l'URL est déduite du déploiement Vercel.
+Le site publie un `robots.txt` et un `sitemap.xml` construits depuis
+`/content` : l'accueil, les quinze apps et les textes longs, dans les deux
+langues, chacun déclarant son équivalent par `hreflang`. Ajouter une app ou
+un texte les met à jour sans qu'on y pense.

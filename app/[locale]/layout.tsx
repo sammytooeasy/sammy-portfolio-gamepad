@@ -5,6 +5,7 @@ import "../globals.css";
 import { DeviceShell } from "@/components/device/DeviceShell";
 import { profile } from "@/content/profile";
 import { chemin, estLangue, LANGUES, texteNu, type Langue } from "@/lib/langue";
+import { siteUrl } from "@/lib/site";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -24,17 +25,6 @@ const description = (langue: Langue) =>
   langue === "fr"
     ? `Le portfolio de ${profile.firstName}, présenté comme une console à deux écrans : chaque section est une app de l'écran d'accueil.`
     : `${profile.firstName}'s portfolio, built as a two-screen console: every section is an app on the home screen.`;
-
-/**
- * L'adresse publique du site, pour que l'image Open Graph porte une URL
- * absolue. Sur Vercel elle est déduite du déploiement ; en local on retombe
- * sur le serveur de développement.
- */
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3210");
 
 export const viewport: Viewport = {
   themeColor: "#0d1222",
