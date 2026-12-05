@@ -37,10 +37,18 @@ export const notes: AppDef = {
       ],
     },
     {
+      kind: "textes",
+      title: duo("Long texts", "Textes longs"),
+      legende: duo(
+        "Written as .mdx files in content/textes/, one per language. Each one has its own address.",
+        "Écrits en .mdx dans content/textes/, un par langue. Chacun a sa propre adresse.",
+      ),
+    },
+    {
       kind: "note",
       body: duo(
-        "Search, tags, reading time, a table of contents, formulas and code highlighting will come when the texts move to MDX.",
-        "La recherche, les étiquettes, le temps de lecture, le sommaire, les formules et la coloration du code arriveront avec le passage des textes en MDX.",
+        "Long texts are MDX now: headings, lists, quotes, code and formulas all work. Search, tags, reading time and a table of contents are still to come.",
+        "Les textes longs sont en MDX : titres, listes, citations, code et formules marchent. La recherche, les étiquettes, le temps de lecture et le sommaire restent à faire.",
       ),
     },
   ],

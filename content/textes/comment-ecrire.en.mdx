@@ -1,0 +1,41 @@
+This text is the **template** shipped with the site. It is not Sammy's: it
+explains how to write one, and it is meant to be deleted once you have
+written your own.
+
+## Where texts live
+
+A text is an `.mdx` file in `content/textes/`, one per language:
+
+- `content/textes/my-text.en.mdx`
+- `content/textes/my-text.fr.mdx`
+
+Then one entry in `content/textes.ts`, saying which app it belongs to, its
+title, its summary and its date. The address follows on its own:
+`/en/notes/my-text`.
+
+## What you can write
+
+Ordinary Markdown. Headings, lists, quotes, code:
+
+```python
+import numpy as np
+
+def poisson(lmbda, k):
+    return np.exp(-lmbda) * lmbda**k / np.math.factorial(k)
+```
+
+> A quote goes behind a chevron, as in an e-mail.
+
+And **formulas**, between dollars, exactly as in the rest of the content:
+$\sigma^2 = \mathbb{E}[X^2] - \mathbb{E}[X]^2$ inline, or alone on their own
+line:
+
+$$
+\hat{\beta} = (X^\top X)^{-1} X^\top y
+$$
+
+## What stays true here as elsewhere
+
+Nothing you have not done should appear as done. A text in progress says so
+in its summary; a reported result says it is reported. The rest of the site
+holds that rule, and a long text does not escape it.

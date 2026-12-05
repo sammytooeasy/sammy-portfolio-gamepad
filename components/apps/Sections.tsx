@@ -14,7 +14,11 @@ import type {
   Section,
   Text,
 } from "@/content/types";
+import Link from "next/link";
+import { textesDe } from "@/content/textes";
 import { rejouer } from "@/lib/demarrage";
+import { chemin } from "@/lib/langue";
+import { useLangue } from "@/lib/useLangue";
 import { useMots } from "@/lib/mots";
 import { useNavigation } from "@/lib/navigation";
 import {
@@ -617,6 +621,80 @@ function Etagere({
   );
 }
 
+/* ------------------------------------------------------------------ textes */
+
+/**
+ * Les textes longs d'une app.
+ *
+ * Rien ici ne vient du fichier de l'app : la liste est tirée de
+ * `content/textes.ts`, le registre des `.mdx`. Un texte se déclare donc à un
+ * seul endroit, et il apparaît dans son app sans qu'on ait à l'y recopier.
+ */
+function Textes({
+  section,
+  tint,
+  slug,
+}: {
+  section: Extract<Section, { kind: "textes" }>;
+  tint: Tint;
+  slug: string;
+}) {
+  const mots = useMots();
+  const langue = useLangue();
+  const liste = textesDe(slug);
+
+  if (liste.length === 0) return null;
+
+  return (
+    <section>
+      <Titre tint={tint}>
+        <Txt value={section.title} />
+      </Titre>
+      <Legende valeur={section.legende} />
+
+      <ul className="flex flex-col gap-2">
+        {liste.map((texte) => (
+          <li key={texte.slug}>
+            <Panneau className="transition-colors hover:border-[color:var(--menu-accent)]">
+              <Link
+                href={`${chemin(langue, slug)}/${texte.slug}`}
+                className="flex items-start gap-3 rounded-2xl p-3 outline-offset-4"
+              >
+                <Vignette
+                  icone="plume"
+                  tint={tint}
+                  className="aspect-square w-[clamp(30px,4.8cqw,46px)] shrink-0 rounded-[24%]"
+                />
+
+                <span className="min-w-0 flex-1">
+                  <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                    <span className="text-[clamp(11px,1.6cqw,15px)] leading-tight font-semibold text-[color:var(--menu-texte)]">
+                      <Txt value={texte.titre} />
+                    </span>
+                    <span className="text-[10px] text-[color:var(--menu-texte-doux)]">
+                      <Txt value={texte.date} />
+                    </span>
+                  </span>
+                  <span className="mt-1 block text-[clamp(9px,1.25cqw,13px)] leading-relaxed text-[color:var(--menu-texte-doux)]">
+                    <Txt value={texte.resume} />
+                  </span>
+                </span>
+
+                <span
+                  className="shrink-0 self-center rounded-full border border-[color:var(--menu-accent)] px-2.5 py-1
+                    text-[clamp(8px,1.1cqw,11px)] leading-none font-semibold text-[color:var(--menu-accent)]"
+                >
+                  {mots.lire}
+                </span>
+              </Link>
+            </Panneau>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 /* ---------------------------------------------------------------- réglages */
 
 /** Le seul interrupteur de cette page, et il marche vraiment. */
@@ -780,7 +858,13 @@ export function Sections({ app, tint }: { app: AppDef; tint: Tint }) {
         <Fiche section={fiche} tint={tint} icone={app.icon} />
         <div className="flex flex-col gap-5">
           {reste.map((section, index) => (
-            <SectionBloc key={index} section={section} tint={tint} icone={app.icon} />
+            <SectionBloc
+              key={index}
+              section={section}
+              tint={tint}
+              icone={app.icon}
+              slug={app.slug}
+            />
           ))}
         </div>
       </div>
@@ -790,7 +874,13 @@ export function Sections({ app, tint }: { app: AppDef; tint: Tint }) {
   return (
     <div className="flex flex-col gap-5">
       {app.sections.map((section, index) => (
-        <SectionBloc key={index} section={section} tint={tint} icone={app.icon} />
+        <SectionBloc
+          key={index}
+          section={section}
+          tint={tint}
+          icone={app.icon}
+          slug={app.slug}
+        />
       ))}
     </div>
   );
@@ -800,10 +890,12 @@ function SectionBloc({
   section,
   tint,
   icone,
+  slug,
 }: {
   section: Section;
   tint: Tint;
   icone: IconKey;
+  slug: string;
 }) {
   const mots = useMots();
 
@@ -828,6 +920,9 @@ function SectionBloc({
 
     case "etagere":
       return <Etagere section={section} tint={tint} />;
+
+    case "textes":
+      return <Textes section={section} tint={tint} slug={slug} />;
 
     case "intro":
       return (

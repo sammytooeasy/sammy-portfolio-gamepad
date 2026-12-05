@@ -1,9 +1,24 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { resoudre } from "@/lib/langue";
 import { useMots } from "@/lib/mots";
 import { useLangue } from "@/lib/useLangue";
 import { isTodo, type Text } from "@/content/types";
+
+/**
+ * KaTeX pèse plus de deux cent cinquante kilo-octets, et la plupart des pages
+ * n'ont pas une seule formule. On ne le charge donc que là où il y en a une.
+ *
+ * Le rendu serveur reste entier : `next/dynamic` compose le MathML à la
+ * construction, et le paquet n'est récupéré par le navigateur que pour
+ * reprendre la main sur une page qui en contient. Les autres ne le voient
+ * jamais passer.
+ */
+const Formules = dynamic(() => import("@/components/ui/Formule").then((m) => m.Formules));
+
+/** Détection volontairement bête, pour ne pas avoir à importer KaTeX ici. */
+const peutContenirUneFormule = (texte: string) => texte.includes("$");
 
 /**
  * Affiche un texte du dossier /content, dans la langue de la page.
@@ -20,7 +35,12 @@ export function Txt({ value, className }: { value: Text; className?: string }) {
   if (isTodo(value)) return <ACompleter hint={value.todo} className={className} />;
 
   const { texte, aTraduire } = resoudre(value, langue);
-  if (!aTraduire) return <span className={className}>{texte}</span>;
+  if (!aTraduire)
+    return (
+      <span className={className}>
+        {peutContenirUneFormule(texte) ? <Formules valeur={texte} /> : texte}
+      </span>
+    );
 
   return (
     <span className={className} lang="fr">
@@ -30,7 +50,7 @@ export function Txt({ value, className }: { value: Text; className?: string }) {
       >
         {mots.aTraduire}
       </span>
-      {texte}
+      {peutContenirUneFormule(texte) ? <Formules valeur={texte} /> : texte}
     </span>
   );
 }

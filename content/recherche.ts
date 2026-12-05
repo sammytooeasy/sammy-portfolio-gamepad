@@ -40,7 +40,10 @@ export const recherche: AppDef = {
             },
             {
               label: duo("Method", "Méthode"),
-              valeur: duo("Poisson count models", "Modèles de comptage de Poisson"),
+              valeur: duo(
+                "Poisson count models, $P(Y=k)=\\dfrac{\\lambda^{k}e^{-\\lambda}}{k!}$",
+                "Modèles de comptage de Poisson, $P(Y=k)=\\dfrac{\\lambda^{k}e^{-\\lambda}}{k!}$",
+              ),
               icone: "sigma",
               statut: "en-cours",
             },
@@ -113,7 +116,9 @@ export const recherche: AppDef = {
           titre: duo("Econometric methodology", "Méthodologie économétrique"),
           source: duo("Poisson count models", "Modèles de comptage de Poisson"),
           statut: "en-cours",
-          corps: todo("spécification, variables, traitement de la surdispersion, tests"),
+          corps: todo(
+            "spécification, variables, traitement de la surdispersion, tests. Les formules s'écrivent entre dollars : $\\mathbb{E}[Y\\mid X]=\\lambda$",
+          ),
         },
         {
           titre: duo("Implementation", "Mise en œuvre"),

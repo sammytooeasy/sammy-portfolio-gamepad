@@ -41,12 +41,26 @@ function Rappel({ bouton, children }: { bouton: string; children: ReactNode }) {
 }
 
 /**
- * Une app ouverte, plein écran sur la dalle. Le châssis est celui d'un
- * logiciel de console et non d'une page web : un bandeau à la couleur de
- * l'app avec le gros bouton de retour à gauche, le contenu au milieu, et une
- * barre de rappel des boutons en bas avec l'heure.
+ * Le châssis d'un logiciel de console, et non d'une page web : un bandeau à la
+ * couleur de l'app avec le gros bouton de retour à gauche, le contenu au
+ * milieu, une barre de rappel des boutons en bas avec l'heure.
+ *
+ * Il sert aussi bien à une app qu'à un texte long ouvert depuis une app :
+ * `titre`, `sousTitre` et `surRetour` sont tout ce qui change entre les deux.
  */
-export function AppWindow({ app }: { app: AppDef }) {
+export function Chassis({
+  app,
+  titre,
+  sousTitre,
+  surRetour,
+  children,
+}: {
+  app: AppDef;
+  titre: ReactNode;
+  sousTitre: ReactNode;
+  surRetour?: () => void;
+  children: ReactNode;
+}) {
   const { retour, accueil } = useNavigation();
   const mots = useMots();
   const langue = useLangue();
@@ -63,7 +77,7 @@ export function AppWindow({ app }: { app: AppDef }) {
       >
         <button
           type="button"
-          onClick={retour}
+          onClick={surRetour ?? retour}
           className="flex shrink-0 items-center gap-2 rounded-full border border-white/50 bg-white/20
             py-[0.5em] pr-[1.1em] pl-[0.6em] text-[clamp(9px,1.35cqw,13px)] leading-none font-semibold
             text-white backdrop-blur-sm transition-colors hover:bg-white/35"
@@ -87,16 +101,16 @@ export function AppWindow({ app }: { app: AppDef }) {
 
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-[clamp(13px,2.1cqw,20px)] leading-tight font-semibold">
-            <Txt value={app.name} />
+            {titre}
           </h1>
           <p className="truncate text-[clamp(8px,1.2cqw,12px)] leading-tight text-white/85">
-            <Txt value={app.tagline} />
+            {sousTitre}
           </p>
         </div>
       </header>
 
       <div id="contenu-app" className="screen-scroll relative z-10 min-h-0 flex-1 px-[4%] py-[3%]">
-        <Sections app={app} tint={tint} />
+        {children}
       </div>
 
       {/* Barre de rappel des boutons. */}
@@ -119,5 +133,14 @@ export function AppWindow({ app }: { app: AppDef }) {
         </span>
       </footer>
     </div>
+  );
+}
+
+/** Une app ouverte, plein écran sur la dalle. */
+export function AppWindow({ app }: { app: AppDef }) {
+  return (
+    <Chassis app={app} titre={<Txt value={app.name} />} sousTitre={<Txt value={app.tagline} />}>
+      <Sections app={app} tint={tints[app.tint]} />
+    </Chassis>
   );
 }

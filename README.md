@@ -187,6 +187,24 @@ glissement, seulement des fondus très courts.
   premier affichage.
 - Le canevas est en **rendu à la demande** : il ne dessine que pendant le
   balancement, et s'arrête dès que la page est au repos.
+- **Les formules s'écrivent entre dollars**, partout dans /content :
+  `$\lambda^k$` en ligne, `$$ … $$` en bloc. Elles marchent donc dans une
+  intro, une ligne de fiche, une page de carnet, sans que /content ait à
+  connaître un type de plus. KaTeX compose en **MathML**, pas en HTML : le
+  navigateur s'en charge avec ses propres polices, donc pas de feuille de
+  style ni de vingt-trois fichiers de police à embarquer, et les lecteurs
+  d'écran lisent des mathématiques au lieu d'ânonner des lettres.
+- **KaTeX n'est chargé que par les pages qui en ont une.** Il pèse plus de
+  deux cent cinquante kilo-octets et la plupart des pages n'ont pas une
+  formule. Le rendu serveur reste entier — le MathML est dans le HTML servi —
+  et le paquet n'est récupéré que pour reprendre la main sur une page qui en
+  contient. Vérifié par un test.
+- **Les textes longs sont des `.mdx`** (`content/textes/`), un par langue, avec
+  un registre qui ne contient que leurs métadonnées — titre, résumé, date, app.
+  Cette séparation n'est pas cosmétique : elle permet à la suite de tests, qui
+  tourne dans Node et ne compile pas le MDX, de lire le registre, et à une app
+  de lister ses textes sans embarquer leur contenu. Chaque texte a son adresse,
+  `/en/notes/mon-texte`, et le bouton B y ramène à l'app, pas à l'accueil.
 - **Une manette physique pilote le site** (`lib/manette.ts`). L'API Gamepad ne
   prévient de rien : elle ne donne qu'un instantané qu'il faut relire soi-même,
   image par image. Toute la difficulté est là. Les boutons n'ont pas de fronts

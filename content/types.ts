@@ -235,6 +235,11 @@ export type Section =
   | { kind: "carnet"; title: Text; legende?: Text; items: PageItem[] }
   | { kind: "vitrine"; title: Text; legende?: Text; items: SocleItem[] }
   | { kind: "etagere"; title: Text; legende?: Text; items: OuvrageItem[] }
+  /**
+   * La liste des textes longs de l'app. Elle n'a pas d'items : ils viennent
+   * de content/textes.ts, pour qu'un texte ne soit jamais déclaré deux fois.
+   */
+  | { kind: "textes"; title: Text; legende?: Text }
   | { kind: "note"; body: Text }
   | { kind: "soon"; title: Text; body: Text };
 

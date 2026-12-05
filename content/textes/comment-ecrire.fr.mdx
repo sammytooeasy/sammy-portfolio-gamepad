@@ -1,0 +1,41 @@
+Ce texte est le **gabarit** livré avec le site. Il n'est pas de Sammy : il
+explique comment en écrire un, et il a vocation à être supprimé une fois que
+tu auras écrit le tien.
+
+## Où vivent les textes
+
+Un texte est un fichier `.mdx` dans `content/textes/`, un par langue :
+
+- `content/textes/mon-texte.fr.mdx`
+- `content/textes/mon-texte.en.mdx`
+
+Puis une entrée dans `content/textes.ts`, qui dit à quelle app il appartient,
+son titre, son résumé et sa date. L'adresse suit toute seule :
+`/fr/notes/mon-texte`.
+
+## Ce qu'on peut écrire
+
+Du Markdown ordinaire. Des titres, des listes, des citations, du code :
+
+```python
+import numpy as np
+
+def poisson(lmbda, k):
+    return np.exp(-lmbda) * lmbda**k / np.math.factorial(k)
+```
+
+> Une citation se met entre chevrons, comme dans un courriel.
+
+Et des **formules**, entre dollars, exactement comme dans le reste du
+contenu : $\sigma^2 = \mathbb{E}[X^2] - \mathbb{E}[X]^2$ en ligne, ou seules
+sur leur ligne :
+
+$$
+\hat{\beta} = (X^\top X)^{-1} X^\top y
+$$
+
+## Ce qui reste vrai ici comme ailleurs
+
+Rien de ce que tu n'as pas fait ne doit apparaître comme fait. Un texte en
+cours se signale dans son résumé ; un résultat rapporté se dit rapporté. Le
+reste du site tient cette règle, et un texte long n'y échappe pas.

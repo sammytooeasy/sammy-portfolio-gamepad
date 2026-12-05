@@ -61,8 +61,8 @@ export const maths: AppDef = {
     {
       kind: "note",
       body: duo(
-        "Formula rendering (KaTeX), numbered statements and interactive visualisations are not in place yet: that is this app's next layer.",
-        "Le rendu des formules (KaTeX), la numérotation des énoncés et les visualisations interactives ne sont pas encore en place : c'est la prochaine couche de cette app.",
+        "Formulas are typeset wherever /content puts them between dollars: $e^{i\\pi}+1=0$ inline, and on their own line $$\\int_{0}^{\\infty}e^{-x^{2}}\\,\\mathrm{d}x=\\frac{\\sqrt{\\pi}}{2}$$ Numbered statements and interactive visualisations are still to come.",
+        "Les formules se composent partout où /content en met entre dollars : $e^{i\\pi}+1=0$ en ligne, et seules sur leur ligne $$\\int_{0}^{\\infty}e^{-x^{2}}\\,\\mathrm{d}x=\\frac{\\sqrt{\\pi}}{2}$$ La numérotation des énoncés et les visualisations interactives restent à faire.",
       ),
     },
   ],

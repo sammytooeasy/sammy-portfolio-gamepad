@@ -115,6 +115,14 @@ export const UI = {
     "Écrit en français, pas encore traduit",
   ),
 
+  /* ------------------------------------------------------------ textes */
+  gabarit: duo("Template", "Gabarit"),
+  gabaritDetail: duo(
+    "This text ships with the site and is not Sammy's. Delete it once you have written your own.",
+    "Ce texte est livré avec le site et n'est pas de Sammy. Supprime-le une fois que tu auras écrit le tien.",
+  ),
+  lire: duo("Read", "Lire"),
+
   /* ------------------------------------------------------------- place */
   place: duo("Plaza", "Place"),
   placeLegende: duo(
